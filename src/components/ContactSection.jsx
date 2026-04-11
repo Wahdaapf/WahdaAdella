@@ -1,71 +1,112 @@
-import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, ArrowUpRight } from "lucide-react";
-
-const contacts = [
-    { icon: Mail, label: "Email", value: "email@example.com", href: "mailto:email@example.com" },
-    { icon: Github, label: "GitHub", value: "github.com/username", href: "https://github.com/username" },
-    { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/username", href: "https://linkedin.com/in/username" },
-];
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { Mail, Github, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
 
 const ContactSection = () => {
-    return (
-        <section id="contact" className="min-h-screen flex items-center justify-center py-32 px-6 relative">
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  const socials = [
+    { icon: Github, label: "GitHub", href: "#" },
+    { icon: Linkedin, label: "LinkedIn", href: "#" },
+    { icon: Twitter, label: "Twitter", href: "#" },
+    { icon: Mail, label: "Email", href: "mailto:hello@example.com" },
+  ];
+
+  return (
+    <section id="contact" className="relative py-24 md:py-40 overflow-hidden" ref={ref}>
+      {/* Large background text */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 0.02 } : {}}
+        transition={{ duration: 1 }}
+        className="absolute bottom-10 right-0 font-heading text-[8rem] md:text-[12rem] font-bold text-foreground whitespace-nowrap select-none pointer-events-none"
+      >
+        SAY HELLO
+      </motion.p>
+
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="max-w-2xl">
+          {/* Header */}
+          <div className="flex items-center gap-4 mb-6">
             <motion.div
-                className="container mx-auto max-w-6xl w-full"
-                initial={{ opacity: 0, y: 50, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ amount: 0.4, once: false }}
-                transition={{
-                    duration: 0.45,
-                    ease: [0.22, 1, 0.36, 1]
-                }}
-            >
-                <div className="grid grid-cols-12 gap-6 md:gap-8">
-                    {/* Label */}
-                    <motion.div
-                        className="col-span-12 md:col-span-3"
-                    >
-                        <p className="text-xs tracking-[0.4em] uppercase text-primary font-heading mb-2">03</p>
-                        <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Kontak</h2>
-                    </motion.div>
+              initial={{ width: 0 }}
+              animate={inView ? { width: 60 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="h-[1px] bg-coral"
+            />
+            <p className="font-heading text-xs tracking-[0.3em] uppercase text-coral">Contact</p>
+          </div>
 
-                    {/* CTA text — shifted */}
-                    <motion.div
-                        className="col-span-12 md:col-span-5 md:col-start-4 md:mt-8"
-                    >
-                        <h3 className="font-heading text-3xl md:text-5xl font-bold text-foreground leading-tight mb-4">
-                            Mari <span className="text-gradient">Terhubung</span>
-                        </h3>
-                        <p className="text-muted-foreground text-base">
-                            Tertarik berkolaborasi atau ingin berdiskusi? Jangan ragu untuk menghubungi saya.
-                        </p>
-                    </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 40 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="font-heading text-4xl md:text-6xl font-bold leading-tight mb-6"
+          >
+            <span className="text-foreground">Send a Message</span>
+            <br />
+            <span className="text-gradient-ocean">In a Bottle</span>
+          </motion.h2>
 
-                    {/* Contact links — overlapping column */}
-                    <motion.div
-                        className="col-span-12 md:col-span-4 md:col-start-9 md:-mt-4 space-y-3"
-                    >
-                        {contacts.map(({ icon: Icon, label, value, href }) => (
-                            <a
-                                key={label}
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-4 p-4 rounded-xl bg-card/60 border border-border hover:border-primary/40 transition-all group"
-                            >
-                                <Icon className="w-4 h-4 text-primary shrink-0" />
-                                <div className="flex-1 min-w-0">
-                                    <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground font-heading block">{label}</span>
-                                    <span className="text-foreground text-sm truncate block">{value}</span>
-                                </div>
-                                <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
-                            </a>
-                        ))}
-                    </motion.div>
-                </div>
-            </motion.div>
-        </section>
-    );
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="font-body text-muted-foreground text-base md:text-lg leading-relaxed mb-12"
+          >
+            Tertarik untuk berkolaborasi? Mari kita ciptakan sesuatu yang indah bersama.
+            Kirim pesan dan mari menyelam ke dalam proyek berikutnya.
+          </motion.p>
+
+          {/* CTA button */}
+          <motion.a
+            href="mailto:hello@example.com"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            whileHover={{ scale: 1.05, boxShadow: "0 0 50px hsl(345 65% 65% / 0.3)" }}
+            whileTap={{ scale: 0.97 }}
+            className="font-heading inline-flex items-center gap-3 px-10 py-5 rounded-full bg-primary text-primary-foreground font-semibold tracking-wide glow-coral text-base md:text-lg"
+          >
+            <Mail size={20} />
+            Hubungi Saya
+            <ArrowUpRight size={18} />
+          </motion.a>
+
+          {/* Social links */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="flex gap-3 mt-12"
+          >
+            {socials.map((s, i) => (
+              <motion.a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={inView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ duration: 0.4, delay: 1 + i * 0.1, type: "spring" }}
+                whileHover={{ scale: 1.15, y: -3 }}
+                className="w-12 h-12 rounded-full glass-card flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+              >
+                <s.icon size={18} />
+              </motion.a>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="container mx-auto px-6 md:px-12 mt-24 pt-8 border-t border-border/20">
+        <p className="font-body text-sm text-muted-foreground">
+          © 2026 Portfolio. Crafted with 🪸 from the deep.
+        </p>
+      </div>
+    </section>
+  );
 };
 
 export default ContactSection;
