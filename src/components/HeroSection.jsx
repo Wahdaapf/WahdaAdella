@@ -146,13 +146,19 @@ const HeroSection = () => {
         transition={{ delay: 2, duration: 2.5, ease: "easeOut" }}
       />
 
-      {/* Floating jellyfish */}
+      {/* Floating jellyfish - Increased population */}
       {mounted && (
         <>
           <FloatingJellyfish delay={1} x="8%" y="15%" size={60} />
           <FloatingJellyfish delay={1.8} x="80%" y="20%" size={45} />
           <FloatingJellyfish delay={2.5} x="65%" y="55%" size={35} />
           <FloatingJellyfish delay={3} x="15%" y="60%" size={28} />
+          <FloatingJellyfish delay={1.4} x="20%" y="30%" size={40} />
+          <FloatingJellyfish delay={2.2} x="85%" y="65%" size={32} />
+          <FloatingJellyfish delay={3.5} x="45%" y="10%" size={25} />
+          <FloatingJellyfish delay={4.2} x="70%" y="75%" size={50} />
+          <FloatingJellyfish delay={0.5} x="90%" y="40%" size={20} />
+          <FloatingJellyfish delay={5} x="5%" y="80%" size={45} />
         </>
       )}
 

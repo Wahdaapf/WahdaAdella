@@ -4,7 +4,7 @@ import { Mail, Github, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
 
 const ContactSection = () => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: false, margin: "-100px" });
 
   const socials = [
     { icon: Github, label: "GitHub", href: "#" },
@@ -15,15 +15,17 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="relative py-24 md:py-40 overflow-hidden" ref={ref}>
-      {/* Large background text */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 0.02 } : {}}
-        transition={{ duration: 1 }}
-        className="absolute bottom-10 right-0 font-heading text-[8rem] md:text-[12rem] font-bold text-foreground whitespace-nowrap select-none pointer-events-none"
-      >
-        SAY HELLO
-      </motion.p>
+      {/* Infinite scrolling background text */}
+      <div className="absolute bottom-10 left-0 w-full overflow-hidden pointer-events-none select-none opacity-[0.02]">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+          className="flex whitespace-nowrap font-heading text-[10rem] md:text-[15rem] font-bold"
+        >
+          <span className="pr-24">SAY HELLO ✦ SAY HELLO ✦ SAY HELLO ✦</span>
+          <span className="pr-24">SAY HELLO ✦ SAY HELLO ✦ SAY HELLO ✦</span>
+        </motion.div>
+      </div>
 
       <div className="container mx-auto px-6 md:px-12">
         <div className="max-w-2xl">

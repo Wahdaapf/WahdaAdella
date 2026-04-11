@@ -134,19 +134,22 @@ const ProjectCard = ({
 
 const ProjectsSection = () => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: false, margin: "-80px" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const xShift = useTransform(scrollYProgress, [0, 1], [100, -100]);
 
   return (
     <section id="projects" className="relative py-24 md:py-40 overflow-hidden" ref={ref}>
-      {/* Large background text */}
-      <motion.p
-        style={{ x: xShift }}
-        className="absolute top-8 left-0 font-heading text-[8rem] md:text-[14rem] font-bold text-foreground/[0.02] whitespace-nowrap select-none pointer-events-none"
-      >
-        PROJECTS ✦ PROJECTS ✦ PROJECTS
-      </motion.p>
+      {/* Infinite scrolling background text */}
+      <div className="absolute top-8 left-0 w-full overflow-hidden pointer-events-none select-none opacity-[0.02]">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          className="flex whitespace-nowrap font-heading text-[10rem] md:text-[18rem] font-bold"
+        >
+          <span className="pr-20">PROJECTS ✦ PROJECTS ✦ PROJECTS ✦ PROJECTS ✦</span>
+          <span className="pr-20">PROJECTS ✦ PROJECTS ✦ PROJECTS ✦ PROJECTS ✦</span>
+        </motion.div>
+      </div>
 
       <div className="container mx-auto px-6 md:px-12">
         {/* Header */}
