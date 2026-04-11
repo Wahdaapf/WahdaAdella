@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Font ──────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ─── Design Tokens ────────────────────────────────────── */
+:root {
+  --background: 240 10% 5%;
+  /* #0b0b0f */
+  --foreground: 0 0% 95%;
+  /* #f2f2f2 */
+  --primary: 270 80% 70%;
+  /* violet-400 */
+  --muted: 240 6% 14%;
+  /* #1e1e24 */
+  --muted-foreground: 240 5% 55%;
+  /* #898995 */
+  --card: 240 8% 10%;
+  /* #161619 */
+  --border: 240 6% 18%;
+  /* #27272f */
+
+  --gradient-hero:
+    radial-gradient(ellipse 80% 60% at 50% 0%,
+      hsl(270 80% 20% / 0.55) 0%,
+      hsl(240 10% 5% / 0) 70%),
+    hsl(240 10% 5%);
+
+  --gradient-accent:
+    linear-gradient(90deg, hsl(270 80% 65%), hsl(200 90% 60%));
+}
+
+/* ─── Base Reset ────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ─── Custom Utilities ──────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}
