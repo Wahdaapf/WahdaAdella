@@ -55,8 +55,12 @@ const ProjectCard = ({
       className="group relative cursor-pointer"
     >
       <motion.div
-        className={`relative glass-card rounded-3xl p-8 md:p-10 overflow-hidden bg-gradient-to-br ${project.gradient}`}
-        whileHover={{ y: -8, transition: { duration: 0.3 } }}
+        className={`relative glass-card rounded-[2.5rem] p-8 md:p-12 overflow-hidden bg-gradient-to-br ${project.gradient} transition-all duration-500`}
+        whileHover={{ 
+          y: -12, 
+          boxShadow: "0 40px 80px -20px rgba(0,0,0,0.6)",
+          borderColor: "rgba(255,255,255,0.2)"
+        }}
       >
         {/* Background glow on hover */}
         <motion.div

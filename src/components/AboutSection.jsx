@@ -8,7 +8,6 @@ const AboutSection = () => {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
-  const yParallax = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
   const skillCategories = [
     {
@@ -26,163 +25,125 @@ const AboutSection = () => {
         { name: "PostgreSQL", level: 88 },
         { name: "MySQL / MongoDB", level: 92 },
         { name: "Firebase", level: 94 },
-        { name: "Vercel / Cloud Setup", level: 85 }
-      ]
-    },
-    {
-      title: "Frontend & Mobile",
-      skills: [
-        { name: "React.js", level: 80 },
-        { name: "Tailwind CSS", level: 95 },
-        { name: "Flutter", level: 75 }
+        { name: "Serverless Arch", level: 85 }
       ]
     }
   ];
 
   return (
-    <section id="about" className="relative py-24 md:py-40 overflow-hidden" ref={ref}>
-      {/* Floating decorative circles */}
-      <motion.div
-        style={{ rotate }}
-        className="absolute -right-32 top-20 w-64 h-64 rounded-full border border-coral/5"
-      />
-      <motion.div
-        style={{ y: yParallax }}
-        className="absolute -left-20 bottom-20 w-40 h-40 rounded-full bg-bioluminescent/5 blur-3xl opacity-20"
-      />
+    <section id="about" className="relative py-32 md:py-48 overflow-hidden" ref={ref}>
+      {/* Decorative Orbs */}
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-64 h-64 bg-cyan-500/5 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
-        >
-          <div className="flex items-center gap-4 mb-6">
+        <div className="grid lg:grid-cols-2 gap-24 items-center">
+          
+          {/* Left Side: Creative Photo & Stats */}
+          <div className="relative">
             <motion.div
-              initial={{ width: 0 }}
-              animate={inView ? { width: 60 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="h-[1px] bg-coral"
-            />
-            <p className="font-heading text-xs tracking-[0.3em] uppercase text-coral">About Me</p>
-          </div>
-          <h2 className="font-heading text-4xl md:text-6xl font-bold leading-tight">
-            <motion.span
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="block text-foreground"
+              initial={{ opacity: 0, x: -50 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10"
             >
-              Architecting Robust
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.5 }}
-              className="block text-gradient-ocean"
-            >
-              Backend Systems
-            </motion.span>
-          </h2>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-16 items-start">
-          {/* Left - Photo & Bio */}
-          <div className="flex flex-col gap-10">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
-              animate={inView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="relative w-48 h-48 md:w-64 md:h-64"
-            >
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-coral/40 via-transparent to-ocean-light/40 blur-xl opacity-50" />
-              <div className="relative h-full w-full rounded-3xl overflow-hidden glass-card p-1">
-                <img
+              {/* Profile Image with Complex Frame */}
+              <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-[2.5rem] overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep via-transparent to-transparent z-10 opacity-60 group-hover:opacity-20 transition-opacity duration-700" />
+                <motion.img
                   src={profileImg}
                   alt="Wahda Adella"
-                  className="w-full h-full object-cover rounded-2xl"
+                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
                 />
-              </div>
-              
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 w-12 h-12 rounded-full glass-card flex items-center justify-center text-xl shadow-xl border border-white/10"
-              >
-                ⚓
-              </motion.div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg mb-6">
-                I am a **Backend Developer** specialized in building scalable APIs and robust backend systems 
-                using **Laravel, AdonisJS, and Firebase**.
-              </p>
-              <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg mb-6">
-                I have successfully delivered production-ready applications supporting **100+ active users** 
-                with complex business logic and real-time synchronization.
-              </p>
-              <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg">
-                My core focus lies in performance optimization, efficient data management, 
-                and writing clean, maintainable code.
-              </p>
-
-              {/* Floating jellyfish indicator */}
-              <motion.div
-                animate={{ y: [0, -15, 0], rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="mt-12 text-6xl"
-              >
-                🪼
-              </motion.div>
-            </motion.div>
-          </div>
-
-          {/* Right - Skills Organized by Categories */}
-          <div className="space-y-12">
-            {skillCategories.map((cat, catIdx) => (
-              <div key={cat.title} className="space-y-5">
-                <h3 className="font-heading text-sm uppercase tracking-widest text-coral font-semibold">
-                  {cat.title}
-                </h3>
-                <div className="grid gap-5">
-                  {cat.skills.map((skill, i) => (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, x: 40 }}
-                      animate={inView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ duration: 0.6, delay: 0.4 + (catIdx * 0.2) + (i * 0.1) }}
-                      className="group"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-heading text-sm text-foreground">
-                          {skill.name}
-                        </span>
-                        <span className="font-heading text-xs text-coral-glow/80">{skill.level}%</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-muted/30 overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={inView ? { width: `${skill.level}%` } : {}}
-                          transition={{ duration: 1.5, delay: 0.8 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                          className="h-full rounded-full"
-                          style={{
-                            background: "linear-gradient(90deg, hsl(345, 65%, 65%), hsl(190, 100%, 70%))",
-                          }}
-                        />
-                      </div>
-                    </motion.div>
+                
+                {/* Floating Tags over Image */}
+                <div className="absolute bottom-8 left-8 right-8 z-20 flex flex-wrap gap-3">
+                  {["Creative", "Problem Solver", "Reliable"].map(tag => (
+                    <span key={tag} className="px-4 py-2 rounded-full glass-card text-[10px] uppercase tracking-widest font-bold text-white/90">
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
-            ))}
+
+              {/* Background Geometric Decoration */}
+              <motion.div
+                style={{ rotate }}
+                className="absolute -top-12 -left-12 w-48 h-48 border border-primary/20 rounded-full border-dashed -z-10"
+              />
+              <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-primary/10 blur-[80px] -z-10" />
+            </motion.div>
+
+            {/* Exp Stats */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ delay: 0.5 }}
+              className="absolute -bottom-12 -left-6 md:left-0 z-20 glass-card p-8 rounded-3xl"
+            >
+              <div className="text-4xl md:text-5xl font-bold text-gradient-coral mb-1">3+</div>
+              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">Years of<br/>Experience</div>
+            </motion.div>
           </div>
+
+          {/* Right Side: Bio & Skills */}
+          <div className="space-y-12">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <div className="h-[2px] w-12 bg-primary" />
+                <span className="text-xs uppercase tracking-[0.4em] text-coral font-bold">Biography</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8">
+                Building Digital <br/>
+                <span className="text-gradient-ocean">Foundations</span>
+              </h2>
+              <div className="space-y-6 text-lg text-muted-foreground/90 leading-relaxed font-light">
+                <p>
+                  I am <span className="text-white font-medium italic">Wahda Adella Putri Febriana</span>, a Backend Developer driven by the precision of code and the logic of scalable systems. 
+                </p>
+                <p>
+                  With expertise in <span className="text-coral font-medium">Laravel, AdonisJS, and Firebase</span>, I bridge the gap between complex business requirements and high-performance technical execution.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Skill Blocks */}
+            <div className="space-y-8">
+              {skillCategories.map((cat, idx) => (
+                <div key={cat.title} className="space-y-6">
+                  <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/40">{cat.title}</h4>
+                  <div className="grid grid-cols-2 gap-x-12 gap-y-6">
+                    {cat.skills.map((skill, sIdx) => (
+                      <motion.div 
+                        key={skill.name}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={inView ? { opacity: 1, y: 0 } : {}}
+                        transition={{ delay: 0.8 + (idx * 0.2) + (sIdx * 0.1) }}
+                      >
+                        <div className="flex justify-between items-center mb-3">
+                          <span className="text-sm font-medium text-white/80">{skill.name}</span>
+                          <span className="text-[10px] text-coral">{skill.level}%</span>
+                        </div>
+                        <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
+                          <motion.div 
+                            initial={{ width: 0 }}
+                            animate={inView ? { width: `${skill.level}%` } : {}}
+                            transition={{ duration: 1.5, delay: 1 }}
+                            className="h-full bg-gradient-to-r from-primary to-ocean-light"
+                          />
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

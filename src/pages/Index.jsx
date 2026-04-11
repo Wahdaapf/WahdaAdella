@@ -7,7 +7,7 @@ import Bubbles from "@/components/Bubbles";
 
 const Index = () => {
   return (
-    <div className="relative bg-ocean-gradient min-h-screen overflow-x-hidden">
+    <div className="relative bg-ocean-gradient min-h-screen overflow-x-hidden grain-overlay">
       <Bubbles />
       <Navbar />
       <HeroSection />
