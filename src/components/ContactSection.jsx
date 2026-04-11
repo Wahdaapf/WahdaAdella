@@ -10,7 +10,7 @@ const ContactSection = () => {
     { icon: Github, label: "GitHub", href: "#" },
     { icon: Linkedin, label: "LinkedIn", href: "#" },
     { icon: Twitter, label: "Twitter", href: "#" },
-    { icon: Mail, label: "Email", href: "mailto:hello@example.com" },
+    { icon: Mail, label: "Email", href: "mailto:wahdaadella.ba@gmail.com" },
   ];
 
   return (
@@ -57,13 +57,13 @@ const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="font-body text-muted-foreground text-base md:text-lg leading-relaxed mb-12"
           >
-            Tertarik untuk berkolaborasi? Mari kita ciptakan sesuatu yang indah bersama.
-            Kirim pesan dan mari menyelam ke dalam proyek berikutnya.
+            Interested in collaborating? Let's create something beautiful together.
+            Send a message and let's dive into our next project.
           </motion.p>
 
           {/* CTA button */}
           <motion.a
-            href="mailto:hello@example.com"
+            href="mailto:wahdaadella.ba@gmail.com"
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.7 }}
@@ -72,7 +72,7 @@ const ContactSection = () => {
             className="font-heading inline-flex items-center gap-3 px-10 py-5 rounded-full bg-primary text-primary-foreground font-semibold tracking-wide glow-coral text-base md:text-lg"
           >
             <Mail size={20} />
-            Hubungi Saya
+            Contact Me
             <ArrowUpRight size={18} />
           </motion.a>
 

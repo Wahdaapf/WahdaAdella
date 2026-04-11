@@ -4,34 +4,34 @@ import { ExternalLink, ArrowRight } from "lucide-react";
 
 const projects = [
   {
-    title: "Coral Reef Studio",
-    description: "Platform kreatif untuk desainer yang terinspirasi oleh keindahan bawah laut.",
-    tags: ["React", "Framer Motion", "Tailwind"],
-    emoji: "🪸",
+    title: "Showroom Management System",
+    description: "A comprehensive showroom system for 100+ users with role-based access control (admin, unit, repair). Features complex transaction workflows and real-time notifications.",
+    tags: ["Firebase", "Firestore", "React", "Serverless"],
+    emoji: "🚗",
     gradient: "from-coral/20 to-coral-glow/10",
     accent: "coral",
   },
   {
-    title: "Tidal Wave App",
-    description: "Aplikasi produktivitas dengan flow yang natural seperti ombak laut.",
-    tags: ["TypeScript", "Next.js", "Prisma"],
-    emoji: "🌊",
+    title: "Cinema Web Application",
+    description: "A dynamic cinema web application built with React for the frontend and AdonisJS on the backend. Integrated with SQL databases for schedule and booking management.",
+    tags: ["React", "AdonisJS", "SQL", "Tailwind"],
+    emoji: "🎬",
     gradient: "from-ocean-light/20 to-bioluminescent/10",
     accent: "ocean",
   },
   {
-    title: "Pearl Dashboard",
-    description: "Dashboard analytics yang elegan dengan data visualization yang memukau.",
-    tags: ["D3.js", "React", "GraphQL"],
-    emoji: "🐚",
+    title: "School Management System",
+    description: "Developed backend features and RESTful APIs using Laravel to support full-stack operations for a school management ecosystem.",
+    tags: ["Laravel", "REST API", "Frontend Support"],
+    emoji: "🏫",
     gradient: "from-coral-soft/20 to-coral/10",
     accent: "coral",
   },
   {
-    title: "Jellyfish Social",
-    description: "Platform sosial media dengan UI yang mengambang dan interaktif.",
-    tags: ["React Native", "Firebase", "Motion"],
-    emoji: "🪼",
+    title: "Data Synchronization Hub",
+    description: "Managed RESTful API integration and data synchronization between frontend and backend systems at ExpInc, significantly improving application reliability.",
+    tags: ["RESTful API", "Data Sync", "Agile", "Reliability"],
+    emoji: "🔄",
     gradient: "from-bioluminescent/20 to-seafoam/10",
     accent: "ocean",
   },
@@ -71,7 +71,7 @@ const ProjectCard = ({
 
         {/* Number */}
         <motion.span
-          className="font-heading text-7xl md:text-8xl font-bold absolute -top-2 -right-2 opacity-[0.04] select-none"
+          className="font-heading text-7xl md:text-8xl font-bold absolute -top-2 -right-2 opacity-[0.04] select-none text-foreground"
           animate={{ scale: hovered ? 1.1 : 1 }}
           transition={{ duration: 0.3 }}
         >
@@ -99,7 +99,7 @@ const ProjectCard = ({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="font-heading text-xs px-3 py-1 rounded-full bg-muted/50 text-muted-foreground"
+              className="font-heading text-xs px-3 py-1 rounded-full bg-muted/30 text-muted-foreground border border-white/5"
             >
               {tag}
             </span>
@@ -117,14 +117,10 @@ const ProjectCard = ({
               isOcean ? "text-bioluminescent" : "text-coral"
             }`}
           >
-            View Project
+            Explore Case Study
           </span>
           <motion.div animate={{ x: hovered ? 5 : 0 }} transition={{ duration: 0.2 }}>
-            {hovered ? (
-              <ArrowRight size={14} className={isOcean ? "text-bioluminescent" : "text-coral"} />
-            ) : (
-              <ExternalLink size={14} className={isOcean ? "text-bioluminescent" : "text-coral"} />
-            )}
+            <ArrowRight size={14} className={isOcean ? "text-bioluminescent" : "text-coral"} />
           </motion.div>
         </motion.div>
       </motion.div>

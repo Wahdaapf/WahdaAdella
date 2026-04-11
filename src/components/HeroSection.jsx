@@ -16,14 +16,14 @@ const letterVariants = {
   }),
 };
 
-const AnimatedText = ({ text, className }) => (
+const AnimatedText = ({ text, className, skipAnimation }) => (
   <span className={`inline-flex overflow-hidden ${className}`}>
     {text.split("").map((char, i) => (
       <motion.span
         key={i}
         custom={i}
         variants={letterVariants}
-        initial="hidden"
+        initial={skipAnimation ? "visible" : "hidden"}
         animate="visible"
         className="inline-block"
         style={{ perspective: 500 }}
@@ -34,13 +34,13 @@ const AnimatedText = ({ text, className }) => (
   </span>
 );
 
-const FloatingJellyfish = ({ delay, x, y, size }) => (
+const FloatingJellyfish = ({ delay, x, y, size, skipAnimation }) => (
   <motion.div
     className="absolute pointer-events-none"
     style={{ left: x, top: y }}
-    initial={{ opacity: 0, scale: 0 }}
-    animate={{ opacity: [0, 0.7, 0.5, 0.7, 0.5], scale: 1 }}
-    transition={{ delay, duration: 2, ease: "easeOut" }}
+    initial={skipAnimation ? { opacity: 0.5, scale: 1 } : { opacity: 0, scale: 0 }}
+    animate={{ opacity: [0.5, 0.7, 0.5, 0.7, 0.5], scale: 1 }}
+    transition={{ delay: skipAnimation ? 0 : delay, duration: 2, ease: "easeOut" }}
   >
     <motion.div
       animate={{
@@ -48,7 +48,7 @@ const FloatingJellyfish = ({ delay, x, y, size }) => (
         x: [0, 10, -5, 15, 0],
         rotate: [0, 5, -3, 8, 0],
       }}
-      transition={{ duration: 8 + delay, repeat: Infinity, ease: "easeInOut" }}
+      transition={{ duration: 8 + (skipAnimation ? 0 : delay), repeat: Infinity, ease: "easeInOut" }}
     >
       <svg width={size} height={size * 1.4} viewBox="0 0 80 112" fill="none">
         {/* Bell */}
@@ -89,7 +89,7 @@ const FloatingJellyfish = ({ delay, x, y, size }) => (
   </motion.div>
 );
 
-const HeroSection = () => {
+const HeroSection = ({ skipAnimation }) => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const springX = useSpring(mouseX, { stiffness: 50, damping: 20 });
@@ -134,31 +134,31 @@ const HeroSection = () => {
         style={{
           background: "linear-gradient(180deg, hsl(345 65% 65% / 0.15), transparent 60%)",
         }}
-        animate={{ scaleY: [0, 1], opacity: [0, 1] }}
-        transition={{ delay: 1.5, duration: 2, ease: "easeOut" }}
+        animate={{ scaleY: skipAnimation ? 1 : [0, 1], opacity: skipAnimation ? 1 : [0, 1] }}
+        transition={{ delay: skipAnimation ? 0 : 1.5, duration: 2, ease: "easeOut" }}
       />
       <motion.div
         className="absolute top-0 right-[40%] w-[1px] h-[70%] origin-top"
         style={{
           background: "linear-gradient(180deg, hsl(190 100% 70% / 0.1), transparent 70%)",
         }}
-        animate={{ scaleY: [0, 1], opacity: [0, 1] }}
-        transition={{ delay: 2, duration: 2.5, ease: "easeOut" }}
+        animate={{ scaleY: skipAnimation ? 1 : [0, 1], opacity: skipAnimation ? 1 : [0, 1] }}
+        transition={{ delay: skipAnimation ? 0 : 2, duration: 2.5, ease: "easeOut" }}
       />
 
       {/* Floating jellyfish - Increased population */}
       {mounted && (
         <>
-          <FloatingJellyfish delay={1} x="8%" y="15%" size={60} />
-          <FloatingJellyfish delay={1.8} x="80%" y="20%" size={45} />
-          <FloatingJellyfish delay={2.5} x="65%" y="55%" size={35} />
-          <FloatingJellyfish delay={3} x="15%" y="60%" size={28} />
-          <FloatingJellyfish delay={1.4} x="20%" y="30%" size={40} />
-          <FloatingJellyfish delay={2.2} x="85%" y="65%" size={32} />
-          <FloatingJellyfish delay={3.5} x="45%" y="10%" size={25} />
-          <FloatingJellyfish delay={4.2} x="70%" y="75%" size={50} />
-          <FloatingJellyfish delay={0.5} x="90%" y="40%" size={20} />
-          <FloatingJellyfish delay={5} x="5%" y="80%" size={45} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={1} x="8%" y="15%" size={60} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={1.8} x="80%" y="20%" size={45} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={2.5} x="65%" y="55%" size={35} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={3} x="15%" y="60%" size={28} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={1.4} x="20%" y="30%" size={40} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={2.2} x="85%" y="65%" size={32} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={3.5} x="45%" y="10%" size={25} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={4.2} x="70%" y="75%" size={50} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={0.5} x="90%" y="40%" size={20} />
+          <FloatingJellyfish skipAnimation={skipAnimation} delay={5} x="5%" y="80%" size={45} />
         </>
       )}
 
@@ -179,36 +179,36 @@ const HeroSection = () => {
         <div className="flex flex-col items-start max-w-4xl">
           {/* Small intro line */}
           <motion.div
-            initial={{ width: 0 }}
+            initial={{ width: skipAnimation ? "80px" : 0 }}
             animate={{ width: "80px" }}
-            transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+            transition={{ delay: skipAnimation ? 0 : 0.3, duration: 0.8, ease: "easeOut" }}
             className="h-[2px] bg-gradient-to-r from-coral to-coral-glow mb-6"
           />
 
           <motion.p
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: skipAnimation ? 1 : 0, x: skipAnimation ? 0 : -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
+            transition={{ delay: skipAnimation ? 0 : 0.5, duration: 0.6 }}
             className="font-heading text-xs md:text-sm tracking-[0.4em] uppercase text-coral-soft mb-4"
           >
-            Creative Developer & Designer
+            Backend Developer
           </motion.p>
 
           {/* Giant creative title */}
           <div className="mb-8">
             <div className="overflow-hidden">
-              <h1 className="font-heading text-[clamp(1rem,10vw,8rem)] font-bold leading-[0.9] tracking-tight">
-                <AnimatedText text="Diving" className="text-gradient-coral" />
+              <h1 className="font-heading text-[clamp(1rem,8vw,6rem)] font-bold leading-[0.9] tracking-tight">
+                <AnimatedText skipAnimation={skipAnimation} text="Wahda" className="text-gradient-coral" />
               </h1>
             </div>
             <div className="overflow-hidden flex items-end gap-4 md:gap-6">
-              <h1 className="font-heading text-[clamp(1rem,10vw,8rem)] font-bold leading-[0.9] tracking-tight">
-                <AnimatedText text="Deep" className="text-foreground" />
+              <h1 className="font-heading text-[clamp(1rem,8vw,6rem)] font-bold leading-[0.9] tracking-tight">
+                <AnimatedText skipAnimation={skipAnimation} text="Wahda Adella" className="text-foreground" />
               </h1>
               <motion.span
-                initial={{ opacity: 0, scale: 0, rotate: -180 }}
+                initial={{ opacity: skipAnimation ? 1 : 0, scale: skipAnimation ? 1 : 0, rotate: skipAnimation ? 0 : -180 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ delay: 1.8, duration: 0.8, type: "spring" }}
+                transition={{ delay: skipAnimation ? 0 : 1.8, duration: 0.8, type: "spring" }}
                 className="text-4xl md:text-6xl mb-2 md:mb-4 inline-block"
               >
                 🪼
@@ -216,32 +216,32 @@ const HeroSection = () => {
             </div>
             <div className="overflow-hidden mt-1">
               <motion.p
-                initial={{ y: 60, opacity: 0 }}
+                initial={{ y: skipAnimation ? 0 : 60, opacity: skipAnimation ? 1 : 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: skipAnimation ? 0 : 1.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="font-heading text-lg md:text-2xl text-muted-foreground font-light italic ml-1"
               >
-                into the ocean of <span className="text-gradient-ocean font-medium not-italic">design</span>
+                architecting the ocean of <span className="text-gradient-ocean font-medium not-italic">backend systems</span>
               </motion.p>
             </div>
           </div>
 
           {/* Description with stagger */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: skipAnimation ? 1 : 0, y: skipAnimation ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.8, duration: 0.6 }}
+            transition={{ delay: skipAnimation ? 0 : 1.8, duration: 0.6 }}
             className="font-body text-base md:text-lg text-muted-foreground max-w-lg leading-relaxed mb-10"
           >
-            Crafting digital experiences that flow like ocean currents —
-            beautiful, immersive, and unforgettable.
+            Developing scalable APIs and robust backend logic with Laravel, AdonisJS, and Firebase —
+            where performance meets clean code.
           </motion.p>
 
           {/* Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: skipAnimation ? 1 : 0, y: skipAnimation ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.1, duration: 0.6 }}
+            transition={{ delay: skipAnimation ? 0 : 2.1, duration: 0.6 }}
             className="flex flex-wrap gap-4"
           >
             <motion.a

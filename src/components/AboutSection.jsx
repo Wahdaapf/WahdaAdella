@@ -10,13 +10,33 @@ const AboutSection = () => {
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
   const yParallax = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
-  const skills = [
-    { name: "UI/UX Design", icon: "🐚", level: 90 },
-    { name: "React / Next.js", icon: "🪸", level: 95 },
-    { name: "TypeScript", icon: "🐠", level: 88 },
-    { name: "Motion Design", icon: "🦑", level: 85 },
-    { name: "Figma", icon: "🐙", level: 92 },
-    { name: "Tailwind CSS", icon: "🌊", level: 96 },
+  const skillCategories = [
+    {
+      title: "Backend Development",
+      skills: [
+        { name: "Laravel", level: 95 },
+        { name: "AdonisJS", level: 90 },
+        { name: "Express.js", level: 85 },
+        { name: "REST API Design", level: 96 }
+      ]
+    },
+    {
+      title: "Databases & Cloud",
+      skills: [
+        { name: "PostgreSQL", level: 88 },
+        { name: "MySQL / MongoDB", level: 92 },
+        { name: "Firebase", level: 94 },
+        { name: "Vercel / Cloud Setup", level: 85 }
+      ]
+    },
+    {
+      title: "Frontend & Mobile",
+      skills: [
+        { name: "React.js", level: 80 },
+        { name: "Tailwind CSS", level: 95 },
+        { name: "Flutter", level: 75 }
+      ]
+    }
   ];
 
   return (
@@ -28,11 +48,11 @@ const AboutSection = () => {
       />
       <motion.div
         style={{ y: yParallax }}
-        className="absolute -left-20 bottom-20 w-40 h-40 rounded-full bg-bioluminescent/5 blur-3xl"
+        className="absolute -left-20 bottom-20 w-40 h-40 rounded-full bg-bioluminescent/5 blur-3xl opacity-20"
       />
 
       <div className="container mx-auto px-6 md:px-12">
-        {/* Section header - creative */}
+        {/* Section header */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
@@ -55,7 +75,7 @@ const AboutSection = () => {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="block text-foreground"
             >
-              Swimming Through
+              Architecting Robust
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 40 }}
@@ -63,12 +83,12 @@ const AboutSection = () => {
               transition={{ duration: 0.7, delay: 0.5 }}
               className="block text-gradient-ocean"
             >
-              Creativity
+              Backend Systems
             </motion.span>
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-16 items-start">
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-16 items-start">
           {/* Left - Photo & Bio */}
           <div className="flex flex-col gap-10">
             <motion.div
@@ -81,16 +101,15 @@ const AboutSection = () => {
               <div className="relative h-full w-full rounded-3xl overflow-hidden glass-card p-1">
                 <img
                   src={profileImg}
-                  alt="Profile"
-                  className="w-full h-full object-cover rounded-2xl grayscale-[20%] group-hover:grayscale-0 transition-all duration-500"
+                  alt="Wahda Adella"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
               </div>
               
-              {/* Decorative small "bubble" icon */}
               <motion.div 
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 w-12 h-12 rounded-full glass-card flex items-center justify-center text-xl"
+                className="absolute -top-4 -right-4 w-12 h-12 rounded-full glass-card flex items-center justify-center text-xl shadow-xl border border-white/10"
               >
                 ⚓
               </motion.div>
@@ -101,14 +120,17 @@ const AboutSection = () => {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg mb-8">
-                Saya adalah seorang creative developer yang terinspirasi oleh keindahan lautan.
-                Seperti arus laut yang mengalir dengan elegan, saya merancang pengalaman digital
-                yang immersive dan memukau.
+              <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg mb-6">
+                I am a **Backend Developer** specialized in building scalable APIs and robust backend systems 
+                using **Laravel, AdonisJS, and Firebase**.
+              </p>
+              <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg mb-6">
+                I have successfully delivered production-ready applications supporting **100+ active users** 
+                with complex business logic and real-time synchronization.
               </p>
               <p className="font-body text-muted-foreground leading-[1.8] text-base md:text-lg">
-                Setiap project adalah petualangan baru di kedalaman kreativitas.
-                Menggabungkan estetika visual yang kuat dengan code yang bersih dan performant.
+                My core focus lies in performance optimization, efficient data management, 
+                and writing clean, maintainable code.
               </p>
 
               {/* Floating jellyfish indicator */}
@@ -122,35 +144,43 @@ const AboutSection = () => {
             </motion.div>
           </div>
 
-          {/* Right - Skills with creative bars */}
-          <div className="space-y-5">
-            {skills.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: 40 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
-                className="group"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-heading text-sm text-foreground flex items-center gap-2">
-                    <span className="text-lg group-hover:animate-float inline-block">{skill.icon}</span>
-                    {skill.name}
-                  </span>
-                  <span className="font-heading text-xs text-coral">{skill.level}%</span>
+          {/* Right - Skills Organized by Categories */}
+          <div className="space-y-12">
+            {skillCategories.map((cat, catIdx) => (
+              <div key={cat.title} className="space-y-5">
+                <h3 className="font-heading text-sm uppercase tracking-widest text-coral font-semibold">
+                  {cat.title}
+                </h3>
+                <div className="grid gap-5">
+                  {cat.skills.map((skill, i) => (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, x: 40 }}
+                      animate={inView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ duration: 0.6, delay: 0.4 + (catIdx * 0.2) + (i * 0.1) }}
+                      className="group"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-heading text-sm text-foreground">
+                          {skill.name}
+                        </span>
+                        <span className="font-heading text-xs text-coral-glow/80">{skill.level}%</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-muted/30 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={inView ? { width: `${skill.level}%` } : {}}
+                          transition={{ duration: 1.5, delay: 0.8 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                          className="h-full rounded-full"
+                          style={{
+                            background: "linear-gradient(90deg, hsl(345, 65%, 65%), hsl(190, 100%, 70%))",
+                          }}
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
-                <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={inView ? { width: `${skill.level}%` } : {}}
-                    transition={{ duration: 1.2, delay: 0.8 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full rounded-full"
-                    style={{
-                      background: "linear-gradient(90deg, hsl(345, 65%, 65%), hsl(190, 100%, 70%))",
-                    }}
-                  />
-                </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
