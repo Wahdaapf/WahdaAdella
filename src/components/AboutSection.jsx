@@ -13,19 +13,18 @@ const AboutSection = () => {
     {
       title: "Backend Development",
       skills: [
-        { name: "Laravel", level: 95 },
-        { name: "AdonisJS", level: 90 },
-        { name: "Express.js", level: 85 },
-        { name: "REST API Design", level: 96 }
+        { name: "Laravel", level: "Advanced" },
+        { name: "AdonisJS", level: "Intermediate" },
+        { name: "Express.js", level: "Intermediate" },
+        { name: "REST API Design", level: "Intermediate" }
       ]
     },
     {
       title: "Databases & Cloud",
       skills: [
-        { name: "PostgreSQL", level: 88 },
-        { name: "MySQL / MongoDB", level: 92 },
-        { name: "Firebase", level: 94 },
-        { name: "Serverless Arch", level: 85 }
+        { name: "PostgreSQL", level: "Intermediate" },
+        { name: "MySQL / MongoDB", level: "Advanced" },
+        { name: "Firebase", level: "Advanced" }
       ]
     }
   ];
@@ -38,7 +37,7 @@ const AboutSection = () => {
 
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid lg:grid-cols-2 gap-20 lg:gap-24 items-center">
-          
+
           {/* Left Side: Photo & Stats */}
           <div className="relative mb-24 lg:mb-0">
             <motion.div
@@ -55,7 +54,7 @@ const AboutSection = () => {
                   alt="Wahda Adella"
                   className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-1000"
                 />
-                
+
                 {/* Floating Tags - Moved to TOP for mobile to avoid overlap */}
                 <div className="absolute top-6 left-6 right-6 md:top-auto md:bottom-10 md:left-10 md:right-10 z-20 flex flex-wrap gap-2 md:gap-3">
                   {["Creative", "Problem Solver"].map(tag => (
@@ -80,8 +79,8 @@ const AboutSection = () => {
               transition={{ delay: 0.5 }}
               className="absolute -bottom-12 -left-2 md:-bottom-12 md:left-0 z-20 glass-card p-6 md:p-8 rounded-[1.5rem] md:rounded-3xl shadow-2xl"
             >
-              <div className="text-3xl md:text-5xl font-bold text-gradient-coral mb-0.5 md:mb-1">3+</div>
-              <div className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold leading-tight">Years of<br/>Experience</div>
+              <div className="text-3xl md:text-5xl font-bold text-gradient-coral mb-0.5 md:mb-1">3</div>
+              <div className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold leading-tight">Years of<br />Experience</div>
             </motion.div>
           </div>
 
@@ -97,15 +96,15 @@ const AboutSection = () => {
                 <span className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-coral font-bold">Biography</span>
               </div>
               <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold font-heading leading-tight mb-6 md:mb-8 text-white">
-                Building Digital <br className="hidden md:block"/>
+                Building Digital <br className="hidden md:block" />
                 <span className="text-gradient-ocean">Foundations</span>
               </h2>
               <div className="space-y-6 text-base md:text-lg text-muted-foreground/90 leading-relaxed font-light">
                 <p>
-                  I am <span className="text-white font-medium italic">Wahda Adella Putri Febriana</span>, a Backend Developer driven by the precision of code and the logic of scalable systems. 
+                  I am <span className="text-white font-medium italic">Wahda Adella Putri Febriana</span>, a Backend Developer focused on building scalable APIs and reliable backend systems
                 </p>
                 <p>
-                  With expertise in <span className="text-coral font-medium">Laravel, AdonisJS, and Firebase</span>, I bridge the gap between complex requirements and high-performance execution.
+                  With expertise in <span className="text-coral font-medium">Laravel, AdonisJS, and Firebase</span>, I work on translating business needs into efficient and maintainable backend solutions.
                 </p>
               </div>
             </motion.div>
@@ -117,7 +116,7 @@ const AboutSection = () => {
                   <h4 className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] font-bold text-white/40">{cat.title}</h4>
                   <div className="grid grid-cols-2 gap-x-6 md:gap-x-12 gap-y-6">
                     {cat.skills.map((skill, sIdx) => (
-                      <motion.div 
+                      <motion.div
                         key={skill.name}
                         initial={{ opacity: 0, y: 10 }}
                         animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -125,10 +124,10 @@ const AboutSection = () => {
                       >
                         <div className="flex justify-between items-center mb-2.5 md:mb-3">
                           <span className="text-xs md:text-sm font-medium text-white/80">{skill.name}</span>
-                          <span className="text-[9px] md:text-[10px] text-coral">{skill.level}%</span>
+                          <span className="text-[9px] md:text-[10px] text-coral">{skill.level}</span>
                         </div>
                         <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
-                          <motion.div 
+                          <motion.div
                             initial={{ width: 0 }}
                             animate={inView ? { width: `${skill.level}%` } : {}}
                             transition={{ duration: 1.5, delay: 0.8 }}

@@ -5,15 +5,16 @@ import { ExternalLink, ArrowRight } from "lucide-react";
 const projects = [
   {
     title: "Showroom Management System",
-    description: "A comprehensive showroom system for 100+ users with role-based access control (admin, unit, repair). Features complex transaction workflows and real-time notifications.",
+    description: "A showroom management system used by 100+ users with role-based access (admin, unit, repair).",
     tags: ["Firebase", "Firestore", "React", "Serverless"],
     emoji: "🚗",
     gradient: "from-coral/20 to-coral-glow/10",
     accent: "coral",
+    url: "https://bintang-mobil-sidoarjo-katalog.vercel.app/",
   },
   {
     title: "Cinema Web Application",
-    description: "A dynamic cinema web application built with React for the frontend and AdonisJS on the backend. Integrated with SQL databases for schedule and booking management.",
+    description: "A cinema web application built with React and AdonisJS, integrated with SQL database for scheduling and booking.",
     tags: ["React", "AdonisJS", "SQL", "Tailwind"],
     emoji: "🎬",
     gradient: "from-ocean-light/20 to-bioluminescent/10",
@@ -21,20 +22,12 @@ const projects = [
   },
   {
     title: "School Management System",
-    description: "Developed backend features and RESTful APIs using Laravel to support full-stack operations for a school management ecosystem.",
+    description: "Developed backend features and REST APIs using Laravel for a school management system.",
     tags: ["Laravel", "REST API", "Frontend Support"],
     emoji: "🏫",
     gradient: "from-coral-soft/20 to-coral/10",
     accent: "coral",
-  },
-  {
-    title: "Data Synchronization Hub",
-    description: "Managed RESTful API integration and data synchronization between frontend and backend systems at ExpInc, significantly improving application reliability.",
-    tags: ["RESTful API", "Data Sync", "Agile", "Reliability"],
-    emoji: "🔄",
-    gradient: "from-bioluminescent/20 to-seafoam/10",
-    accent: "ocean",
-  },
+  }
 ];
 
 const ProjectCard = ({
@@ -52,31 +45,35 @@ const ProjectCard = ({
       transition={{ duration: 0.7, delay: 0.2 + index * 0.15, ease: [0.22, 1, 0.36, 1] }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      className="group relative cursor-pointer"
+      onTapStart={() => setHovered(true)}
+      onTap={() => setTimeout(() => setHovered(false), 500)}
+      className={`group relative ${project.url ? "cursor-pointer" : "cursor-default"}`}
     >
       <motion.div
         className={`relative glass-card rounded-[2.5rem] p-8 md:p-12 overflow-hidden bg-gradient-to-br ${project.gradient} transition-all duration-500`}
-        whileHover={{ 
-          y: -12, 
+        whileHover={{
+          y: -12,
           boxShadow: "0 40px 80px -20px rgba(0,0,0,0.6)",
           borderColor: "rgba(255,255,255,0.2)"
         }}
+        whileTap={{ scale: 0.98, y: -4 }}
+        onClick={() => project.url && window.open(project.url, "_blank", "noopener,noreferrer")}
       >
-        {/* Background glow on hover */}
+        {/* Background glow on hover/tap */}
         <motion.div
           className="absolute inset-0 opacity-0"
           animate={{ opacity: hovered ? 1 : 0 }}
           style={{
             background: isOcean
-              ? "radial-gradient(circle at 80% 80%, hsl(190 100% 70% / 0.1), transparent 60%)"
-              : "radial-gradient(circle at 80% 80%, hsl(345 65% 65% / 0.1), transparent 60%)",
+              ? "radial-gradient(circle at 80% 80%, hsl(190 100% 70% / 0.15), transparent 60%)"
+              : "radial-gradient(circle at 80% 80%, hsl(345 65% 65% / 0.15), transparent 60%)",
           }}
         />
 
         {/* Number */}
         <motion.span
           className="font-heading text-7xl md:text-8xl font-bold absolute -top-2 -right-2 opacity-[0.04] select-none text-foreground"
-          animate={{ scale: hovered ? 1.1 : 1 }}
+          animate={{ scale: hovered ? 1.1 : 1, opacity: hovered ? 0.08 : 0.04 }}
           transition={{ duration: 0.3 }}
         >
           0{index + 1}
@@ -91,7 +88,7 @@ const ProjectCard = ({
           {project.emoji}
         </motion.span>
 
-        <h3 className="font-heading text-xl md:text-2xl font-bold text-foreground mb-3 relative z-10">
+        <h3 className="font-heading text-xl md:text-2xl font-bold text-foreground mb-3 relative z-10 transition-colors group-hover:text-white">
           {project.title}
         </h3>
         <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6 relative z-10">
@@ -103,30 +100,29 @@ const ProjectCard = ({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="font-heading text-xs px-3 py-1 rounded-full bg-muted/30 text-muted-foreground border border-white/5"
+              className="font-heading text-[10px] px-3 py-1 rounded-full bg-white/5 text-muted-foreground border border-white/5"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        {/* Link */}
-        <motion.div
-          className="flex items-center gap-2 relative z-10"
-          animate={{ x: hovered ? 5 : 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <span
-            className={`font-heading text-sm font-medium ${
-              isOcean ? "text-bioluminescent" : "text-coral"
-            }`}
+        {/* Link indicator */}
+        {project.url && (
+          <motion.div
+            className="flex items-center gap-2 relative z-10"
+            animate={{ x: hovered ? 8 : 0 }}
+            transition={{ duration: 0.3 }}
           >
-            Explore Case Study
-          </span>
-          <motion.div animate={{ x: hovered ? 5 : 0 }} transition={{ duration: 0.2 }}>
-            <ArrowRight size={14} className={isOcean ? "text-bioluminescent" : "text-coral"} />
+            <span
+              className={`font-heading text-xs uppercase tracking-widest font-bold ${isOcean ? "text-ocean-light" : "text-coral"
+                }`}
+            >
+              Explore
+            </span>
+            <ArrowRight size={14} className={isOcean ? "text-ocean-light" : "text-coral"} />
           </motion.div>
-        </motion.div>
+        )}
       </motion.div>
     </motion.div>
   );
@@ -135,7 +131,6 @@ const ProjectCard = ({
 const ProjectsSection = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: false, margin: "-80px" });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
   return (
     <section id="projects" className="relative py-24 md:py-40 overflow-hidden" ref={ref}>
@@ -166,14 +161,14 @@ const ProjectsSection = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="h-[1px] bg-coral"
             />
-            <p className="font-heading text-xs tracking-[0.3em] uppercase text-coral">Projects</p>
+            <p className="font-heading text-xs tracking-[0.3em] uppercase text-coral">Portfolio</p>
           </div>
           <h2 className="font-heading text-4xl md:text-6xl font-bold leading-tight">
             <motion.span
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="block text-foreground"
+              className="block text-white"
             >
               Treasures From
             </motion.span>
@@ -188,14 +183,14 @@ const ProjectsSection = () => {
           </h2>
         </motion.div>
 
-        {/* Grid with offset */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          <div className="space-y-6 md:space-y-8">
+        {/* Grid */}
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+          <div className="space-y-8 md:space-y-12">
             {projects.filter((_, i) => i % 2 === 0).map((p, i) => (
               <ProjectCard key={p.title} project={p} index={i * 2} inView={inView} />
             ))}
           </div>
-          <div className="space-y-6 md:space-y-8 md:mt-16">
+          <div className="space-y-8 md:space-y-12 md:mt-24">
             {projects.filter((_, i) => i % 2 !== 0).map((p, i) => (
               <ProjectCard key={p.title} project={p} index={i * 2 + 1} inView={inView} />
             ))}

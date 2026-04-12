@@ -122,7 +122,7 @@ const HeroSection = ({ skipAnimation }) => {
             className="font-heading text-sm md:text-base tracking-[0.5em] uppercase text-coral font-semibold mb-6 flex items-center gap-4"
           >
             <span className="w-12 h-[1px] bg-primary shadow-lg" />
-            Backend Developer & Architect
+            Backend Developer
           </motion.p>
 
           <h1 className="font-heading font-bold leading-[1.1] tracking-tight mb-8">
@@ -176,8 +176,7 @@ const HeroSection = ({ skipAnimation }) => {
             transition={{ delay: 1.6, duration: 0.8 }}
             className="font-body text-lg md:text-2xl text-muted-foreground/80 max-w-2xl leading-relaxed mb-12"
           >
-            Crafting <span className="text-white font-medium">high-performance APIs</span> and
-            robust systems power seamless digital experiences.
+            Building <span className="text-white font-medium">scalable APIs</span> and <span className="text-white font-medium">backend systems</span> for real-world applications.
           </motion.p>
 
           <motion.div

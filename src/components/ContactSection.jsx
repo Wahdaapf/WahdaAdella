@@ -46,9 +46,8 @@ const ContactSection = () => {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="font-heading text-4xl md:text-6xl font-bold leading-tight mb-6"
           >
-            <span className="text-foreground">Send a Message</span>
-            <br />
-            <span className="text-gradient-ocean">In a Bottle</span>
+            <span className="text-foreground">Let’s Work</span>
+            <span className="text-gradient-ocean"> Together</span>
           </motion.h2>
 
           <motion.p
@@ -57,8 +56,7 @@ const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="font-body text-muted-foreground text-base md:text-lg leading-relaxed mb-12"
           >
-            Interested in collaborating? Let's create something beautiful together.
-            Send a message and let's dive into our next project.
+            Open for collaboration or backend development opportunities. Feel free to reach out.
           </motion.p>
 
           {/* CTA button */}
@@ -68,7 +66,7 @@ const ContactSection = () => {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.7 }}
             whileHover={{ scale: 1.05, boxShadow: "0 0 50px hsl(345 65% 65% / 0.3)" }}
-            whileTap={{ scale: 0.97 }}
+            whileTap={{ scale: 0.95 }}
             className="font-heading inline-flex items-center gap-3 px-10 py-5 rounded-full bg-primary text-primary-foreground font-semibold tracking-wide glow-coral text-base md:text-lg"
           >
             <Mail size={20} />
