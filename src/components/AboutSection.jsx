@@ -129,7 +129,7 @@ const AboutSection = () => {
                         <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
-                            animate={inView ? { width: `${skill.level}%` } : {}}
+                            animate={inView ? { width: skill.level == 'Advanced' ? `95%` : `80%` } : {}}
                             transition={{ duration: 1.5, delay: 0.8 }}
                             className="h-full bg-gradient-to-r from-primary to-ocean-light"
                           />

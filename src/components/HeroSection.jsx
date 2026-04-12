@@ -132,7 +132,7 @@ const HeroSection = ({ skipAnimation }) => {
                 className="text-[clamp(2.5rem,10vw,7rem)] text-foreground"
                 skipAnimation={skipAnimation}
               />
-              <div className="inline-flex items-center gap-4 md:gap-8">
+              <div className="inline-flex items-center md:gap-4">
 
                 <motion.span
                   initial={skipAnimation ? { scale: 1 } : { scale: 0, rotate: -45 }}
