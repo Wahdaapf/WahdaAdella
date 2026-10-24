@@ -205,12 +205,12 @@ export default function Hero() {
                       initial={{ scale: 0.9, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.5 }}
-                      className="absolute bottom-[calc(100%-64px)] left-[60px] sm:left-[90px] lg:left-[115px] xl:left-[130px] z-30 pointer-events-none select-none"
+                                             className="absolute bottom-[calc(100%-13px)] sm:bottom-[calc(100%-18px)] lg:bottom-[calc(100%-22px)] xl:bottom-[calc(100%-24px)] left-[101px] sm:left-[118px] lg:left-[105px] xl:left-[132px] z-30 pointer-events-none select-none"
                     >
                       <img
                         src="/images/chibi-character.png"
                         alt="Wahda Chibi Character"
-                        className="w-[450px] h-[450px] sm:w-[530px] sm:h-[530px] lg:w-[620px] lg:h-[620px] xl:w-[650px] xl:h-[650px] object-contain filter drop-shadow-2xl pointer-events-auto hover:scale-105 transition-transform"
+                                                 className="max-w-none w-[194px] h-[194px] sm:w-[256px] sm:h-[256px] lg:w-[316px] lg:h-[316px] xl:w-[353px] xl:h-[353px] object-contain filter drop-shadow-2xl pointer-events-auto hover:scale-105 transition-transform"
                       />
                     </motion.div>
 
