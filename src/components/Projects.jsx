@@ -4,13 +4,13 @@ import { FolderGit2, ExternalLink, Github, CheckCircle, Sparkles } from 'lucide-
 import { projects } from '../data/projects';
 
 export default function Projects() {
-  const [selectedTech, setSelectedTech] = useState('Semua');
+  const [selectedTech, setSelectedTech] = useState('All');
 
   // Extract unique tech tags from all projects
-  const allTechs = ['Semua', ...new Set(projects.flatMap((p) => p.technologies))];
+  const allTechs = ['All', ...new Set(projects.flatMap((p) => p.technologies))];
 
   const filteredProjects =
-    selectedTech === 'Semua'
+    selectedTech === 'All'
       ? projects
       : projects.filter((p) => p.technologies.includes(selectedTech));
 
@@ -26,13 +26,13 @@ export default function Projects() {
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-300">
             <FolderGit2 className="w-3.5 h-3.5" />
-            <span>Proyek & Portofolio</span>
+            <span>Projects &amp; Portfolio</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Karya Pilihan & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">Implementasi Nyata</span>
+            Featured Projects &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">Real-World Builds</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Galeri proyek frontend interaktif yang menampilkan solusi digital, arsitektur kode bersih, dan pengalaman visual modern.
+            Curated fullstack applications showcasing clean architecture, modern APIs, database design, and intuitive user experiences.
           </p>
         </div>
 

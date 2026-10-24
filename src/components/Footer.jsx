@@ -26,23 +26,23 @@ export default function Footer() {
             </div>
             <span className="hidden sm:inline text-slate-600">|</span>
             <p className="text-xs text-slate-400">
-              © {currentYear} {profileData.name}. Hak Cipta Dilindungi. Dibuat dengan React.js, Tailwind CSS, dan Animasi.
+              © {currentYear} {profileData.name}. All rights reserved. Built with React.js, Tailwind CSS, &amp; Framer Motion.
             </p>
           </div>
 
           {/* Quick links & Back to top button */}
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1 text-xs text-slate-400">
-              <span>Dirancang dengan</span>
+              <span>Crafted with</span>
               <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline-block" />
-              <span>untuk pengalaman web terbaik</span>
+              <span>for modern web experiences</span>
             </div>
 
             <button
               onClick={scrollToTop}
               className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-purple-500/50 hover:bg-slate-800 transition-all flex items-center justify-center group"
-              title="Kembali ke atas"
-              aria-label="Kembali ke atas"
+              title="Back to top"
+              aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
             </button>

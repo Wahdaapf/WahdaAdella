@@ -6,32 +6,32 @@ import { profileData } from '../data/profile';
 const pillars = [
   {
     icon: Layers,
-    title: "Komponen Modular & Bersih",
-    desc: "Menerapkan prinsip clean code dan arsitektur komponen reusable untuk kemudahan maintenance serta skalabilitas.",
+    title: "Modular & Clean Architecture",
+    desc: "Applying clean code principles, scalable RESTful API designs, and reusable components for maintainability and scalability.",
     color: "from-purple-500/20 to-purple-500/5",
     border: "group-hover:border-purple-500/40",
     iconColor: "text-purple-400"
   },
   {
     icon: Target,
-    title: "Performa & Aksesibilitas",
-    desc: "Mengutamakan kecepatan muat halaman, skor Lighthouse tinggi, serta kepatuhan standar semantik web.",
+    title: "Performance & Scalability",
+    desc: "Prioritizing fast execution speeds, optimized database queries, secure authentication, and robust cloud deployments.",
     color: "from-cyan-500/20 to-cyan-500/5",
     border: "group-hover:border-cyan-500/40",
     iconColor: "text-cyan-400"
   },
   {
     icon: Heart,
-    title: "Desain Berorientasi Pengguna",
-    desc: "Memastikan transisi halus, tata letak responsif, serta hierarki visual yang jelas untuk pengalaman navigasi yang nyaman.",
+    title: "User-Centric Fullstack Design",
+    desc: "Ensuring smooth navigation, responsive mobile-first UI layouts, and intuitive digital experiences across all devices.",
     color: "from-pink-500/20 to-pink-500/5",
     border: "group-hover:border-pink-500/40",
     iconColor: "text-pink-400"
   },
   {
     icon: Compass,
-    title: "Adaptif & Selalu Belajar",
-    desc: "Terus memperbarui wawasan terhadap perkembangan ekosistem frontend, framework modern, dan best practices industri.",
+    title: "Adaptive & Continuous Learner",
+    desc: "Constantly exploring modern backend and frontend ecosystems, new frameworks, and industry software best practices.",
     color: "from-amber-500/20 to-amber-500/5",
     border: "group-hover:border-amber-500/40",
     iconColor: "text-amber-400"
@@ -50,13 +50,13 @@ export default function About() {
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-300">
             <User className="w-3.5 h-3.5" />
-            <span>Tentang Saya</span>
+            <span>About Me</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Ringkasan Profil & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Minat Profesional</span>
+            Profile Overview & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Professional Journey</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Mengenal lebih dekat dedikasi dan filosofi kerja saya dalam merancang produk digital yang ramah pengguna.
+            Get to know my dedication, technical philosophies, and drive to build scalable software solutions.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function About() {
             <div className="glass-card rounded-2xl p-7 sm:p-8 space-y-5">
               <h3 className="text-xl font-bold text-white flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block" />
-                Mewujudkan Gagasan Menjadi Antarmuka Nyata
+                Transforming Ideas Into Robust Digital Realities
               </h3>
 
               {profileData.about.paragraphs.map((p, index) => (
@@ -85,24 +85,24 @@ export default function About() {
 
               <div className="pt-4 border-t border-slate-800 space-y-3">
                 <p className="text-xs font-semibold tracking-wider uppercase text-slate-400">
-                  Fokus Keahlian & Minat
+                  Core Focus & Specializations
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>Single Page Applications (SPA)</span>
+                    <span>Fullstack Web & API Architecture</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>Responsive UI / Mobile First</span>
+                    <span>Frontend Engineering (React, Tailwind)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>Interactivity & Micro-Animations</span>
+                    <span>Backend Systems (NestJS, Laravel)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>Optimasi Web Performance</span>
+                    <span>Relational & NoSQL Databases</span>
                   </div>
                 </div>
               </div>

@@ -1,26 +1,26 @@
 export const profileData = {
   name: "Wahda Adella",
-  role: "Frontend Developer & UI/UX Enthusiast",
-  headline: "Membangun antarmuka web modern, responsif, dan interaktif dengan performa optimal.",
-  shortBio: "Halo! Saya adalah seorang Frontend Developer yang berfokus pada pengembangan website interaktif, desain yang intuitif, serta kode yang bersih dan scalable.",
+  role: "Fullstack Developer",
+  headline: "Building scalable fullstack applications, robust backends, and responsive user experiences.",
+  shortBio: "5th-semester Information Technology student with a strong passion for software engineering, end-to-end development, and creative problem-solving.",
   about: {
     paragraphs: [
-      "Saya memiliki ketertarikan mendalam dalam memadukan estetika desain visual dengan implementasi kode teknis berkualitas tinggi. Berpengalaman dalam merancang dan mengembangkan antarmuka website yang responsif di berbagai perangkat.",
-      "Fokus utama saya mencakup ekosistem modern JavaScript, khususnya React.js dan Tailwind CSS, serta penerapan animasi antarmuka yang memperkaya pengalaman pengguna tanpa mengorbankan performa dan aksesibilitas.",
-      "Saya selalu antusias mempelajari teknologi web terkini, berkontribusi dalam tim kolaboratif, serta menyelesaikan permasalahan nyata melalui solusi digital yang elegan."
+      "I am a 5th-semester Information Technology student with a strong passion and expertise in software engineering, specifically as a Fullstack Developer. I possess a deep enthusiasm for continuously learning new technologies and exploring the ever-evolving programming landscape.",
+      "I feel genuinely challenged and motivated when solving complex programming problems and architecting creative, effective, and scalable digital solutions.",
+      "My keen interest in technology and coding drives me to continuously sharpen my skills, adapt rapidly to modern software trends, and expand my practical experience as a versatile software engineer."
     ],
     highlights: [
-      { label: "Tahun Pengalaman", value: "2+" },
-      { label: "Proyek Selesai", value: "15+" },
-      { label: "Sertifikat & Pelatihan", value: "8+" },
-      { label: "Kepuasan Klien / Tim", value: "100%" }
+      { label: "Education Level", value: "Sem 5" },
+      { label: "Projects Completed", value: "15+" },
+      { label: "Tech Stack Tools", value: "20+" },
+      { label: "Commitment", value: "100%" }
     ]
   },
   contact: {
     email: "wahda.adella@example.com",
     phone: "+62 812-3456-7890",
     location: "Indonesia",
-    availability: "Tersedia untuk Freelance & Full-time",
+    availability: "Available for Internships & Projects",
     socials: [
       { name: "GitHub", url: "https://github.com", icon: "Github" },
       { name: "LinkedIn", url: "https://linkedin.com", icon: "Linkedin" },

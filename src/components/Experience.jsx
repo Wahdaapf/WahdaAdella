@@ -15,13 +15,13 @@ export default function Experience() {
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-300">
             <Briefcase className="w-3.5 h-3.5" />
-            <span>Pengalaman Profesional & Organisasi</span>
+            <span>Professional &amp; Leadership Journey</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Rekam Jejak & <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400">Pengalaman Kerja</span>
+            Career Track &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400">Work Experience</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Perjalanan karir, magang, dan peran dalam organisasi yang membentuk pemahaman teknis serta kepemimpinan tim.
+            Professional internships, development roles, and organizational leadership building technical excellence and team collaboration.
           </p>
         </div>
 

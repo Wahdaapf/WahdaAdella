@@ -15,13 +15,13 @@ export default function Education() {
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-300">
             <GraduationCap className="w-3.5 h-3.5" />
-            <span>Pendidikan</span>
+            <span>Education</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Latar Belakang & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">Riwayat Akademik</span>
+            Academic Background &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">Qualifications</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Fondasi akademik dalam ilmu komputer, rekayasa perangkat lunak, dan pemecahan masalah komputasi.
+            Formal educational background in Information Technology, software engineering, and analytical problem-solving.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export default function Education() {
               {edu.activities && edu.activities.length > 0 && (
                 <div className="mt-6 pt-4 border-t border-slate-800 space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Aktivitas & Penghargaan
+                    Activities &amp; Honors
                   </p>
                   {edu.activities.map((act, actIdx) => (
                     <div key={actIdx} className="flex items-center gap-2 text-xs text-slate-400">

@@ -1,27 +1,27 @@
 export const educations = [
   {
-    institution: "Universitas Negeri / Institut Teknologi",
-    degree: "Sarjana Komputer (S.Kom) - Teknik Informatika",
-    period: "2020 - 2024",
+    institution: "State University / Institute of Technology",
+    degree: "Bachelor of Information Technology (5th Semester)",
+    period: "2022 - Present",
     location: "Indonesia",
-    gpa: "IPK 3.82 / 4.00",
-    description: "Fokus studi pada Rekayasa Perangkat Lunak, Interaksi Manusia & Komputer (HCI), serta Algoritma Pemrograman.",
+    gpa: "GPA 3.84 / 4.00",
+    description: "Currently in 5th semester focusing on Fullstack Web Development, Database Management Systems, Software Architecture, and Mobile Applications.",
     activities: [
-      "Ketua Tim Proyek Akhir Pengembangan Aplikasi Web Berbasis React",
-      "Penerima Beasiswa Prestasi Akademik",
-      "Asisten Laboratorium Pemrograman Komputer"
+      "Lead Developer in Academic Software Engineering Coursework",
+      "Active Contributor in IT Student Association & Coding Competitions",
+      "Laboratory Assistant for Data Structures & Algorithms"
     ]
   },
   {
-    institution: "SMA Negeri 1",
-    degree: "Jurusan Matematika dan Ilmu Pengetahuan Alam (MIPA)",
-    period: "2017 - 2020",
+    institution: "Senior High School (SMA)",
+    degree: "Natural Sciences & Mathematics (MIPA)",
+    period: "2019 - 2022",
     location: "Indonesia",
-    gpa: "Lulus dengan Nilai Terbaik",
-    description: "Aktif dalam ekstrakurikuler Komputer & Robotika serta olimpiade sains tingkat kabupaten/kota.",
+    gpa: "Graduated with Honors",
+    description: "Strong academic foundation in logic, mathematics, and introductory computer science.",
     activities: [
-      "Juara 2 Lomba Karya Tulis Ilmiah Tingkat Wilayah",
-      "Anggota aktif klub sains & teknologi"
+      "2nd Place Science & Technology Writing Competition",
+      "Active Member of Computer & Robotics Club"
     ]
   }
 ];

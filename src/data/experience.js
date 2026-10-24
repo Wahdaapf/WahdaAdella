@@ -1,43 +1,43 @@
 export const experiences = [
   {
-    role: "Junior Frontend Developer",
-    company: "Inovasi Digital Studio",
+    role: "Fullstack Developer Intern",
+    company: "Digital Studio Innovations",
     location: "Jakarta, Indonesia",
-    period: "2024 - Sekarang",
-    type: "Full-time",
-    description: "Mengembangkan antarmuka aplikasi web berbasis React.js dan Tailwind CSS, berkolaborasi dengan desainer UI/UX serta mengoptimalkan performa frontend.",
+    period: "2024 - Present",
+    type: "Internship",
+    description: "Developing fullstack web applications using React.js, NestJS, and PostgreSQL, collaborating on RESTful API design and responsive UI components.",
     achievements: [
-      "Mengembangkan lebih dari 10 komponen UI modular yang dapat digunakan kembali untuk mempercepat siklus development tim hingga 25%.",
-      "Mengintegrasikan REST API dengan penanganan status error dan loading state yang interaktif.",
-      "Meningkatkan skor Lighthouse website klien dari 68 ke 94 melalui optimasi aset dan clean coding."
+      "Engineered reusable UI components and backend service modules, accelerating development cycles by 25%.",
+      "Designed relational database schemas with indexed queries, ensuring fast response times.",
+      "Conducted code reviews and participated in agile sprints to deliver production-ready features."
     ],
-    technologies: ["React.js", "Tailwind CSS", "JavaScript ES6+", "REST API", "Git"]
+    technologies: ["React.js", "NestJS", "TypeScript", "PostgreSQL", "Tailwind CSS", "Git"]
   },
   {
-    role: "Frontend Developer Intern",
+    role: "Junior Web Developer",
     company: "Tech Kreasi Nusantara",
     location: "Bandung, Indonesia",
     period: "2023 - 2024",
-    type: "Magang",
-    description: "Membantu tim inti dalam slicing desain Figma menjadi kode web yang responsif dan semantik serta melakukan uji coba lintas browser.",
+    type: "Freelance / Project-based",
+    description: "Built web solutions using Laravel and MySQL with responsive frontend interfaces and automated server deployments.",
     achievements: [
-      "Mengimplementasikan desain landing page interaktif dengan transisi halus menggunakan CSS & Framer Motion.",
-      "Memperbaiki bug layout pada perangkat mobile dan tablet sehingga tampilan konsisten.",
-      "Aktif berpartisipasi dalam stand-up harian dan code review bersama senior engineers."
+      "Delivered interactive web portals for educational and community clients.",
+      "Optimized query performance and asset pipelines for fast page load speeds.",
+      "Integrated secure authentication and role-based permissions."
     ],
-    technologies: ["React", "HTML5/CSS3", "Tailwind CSS", "Figma", "Git"]
+    technologies: ["PHP", "Laravel", "MySQL", "JavaScript", "Bootstrap", "Vercel"]
   },
   {
-    role: "Koordinator Divisi IT & Publikasi",
-    company: "Himpunan Mahasiswa Teknologi Informasi",
-    location: "Kampus",
-    period: "2022 - 2023",
-    type: "Organisasi",
-    description: "Memimpin tim media dan teknologi untuk memelihara portal web acara tahunan serta mengelola publikasi digital kampus.",
+    role: "IT & Media Division Coordinator",
+    company: "Information Technology Student Association",
+    location: "University Campus",
+    period: "2023 - 2024",
+    type: "Organization",
+    description: "Led technical operations and digital portal maintenance for campus seminars, workshops, and student events.",
     achievements: [
-      "Membangun portal informasi pendaftaran seminar dan workshop yang diakses oleh lebih dari 1.200 peserta.",
-      "Mengkoordinir 6 anggota tim dalam pembuatan materi grafis dan dokumentasi digital."
+      "Built registration and event ticketing platform utilized by over 1,500 active participants.",
+      "Mentored junior members in web development fundamentals and collaborative Git workflows."
     ],
-    technologies: ["Web Development", "Team Leadership", "UI Design", "Event Management"]
+    technologies: ["Fullstack Development", "Team Leadership", "Git", "REST APIs"]
   }
 ];

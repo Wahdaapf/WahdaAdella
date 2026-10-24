@@ -1,41 +1,69 @@
 export const skillCategories = [
   {
-    category: "Frontend Development",
+    category: "Languages",
     skills: [
-      { name: "React.js", level: "Lanjutan", icon: "Code2" },
-      { name: "JavaScript (ES6+)", level: "Lanjutan", icon: "FileCode" },
-      { name: "HTML5 & Semantic Web", level: "Lanjutan", icon: "Layout" },
-      { name: "CSS3 & Modern Layouts", level: "Lanjutan", icon: "Palette" },
-      { name: "Tailwind CSS", level: "Lanjutan", icon: "Sparkles" },
-      { name: "Framer Motion", level: "Menengah", icon: "Activity" },
+      { name: "JavaScript", level: "Proficient", icon: "FileCode" },
+      { name: "TypeScript", level: "Proficient", icon: "Code2" },
+      { name: "Java", level: "Intermediate", icon: "Cpu" },
+      { name: "PHP", level: "Proficient", icon: "Terminal" },
+      { name: "SQL", level: "Proficient", icon: "Database" },
     ]
   },
   {
-    category: "Tools & Ekosistem",
+    category: "Frontend",
     skills: [
-      { name: "Vite", level: "Lanjutan", icon: "Zap" },
-      { name: "Git & GitHub", level: "Lanjutan", icon: "GitBranch" },
-      { name: "npm / Yarn", level: "Lanjutan", icon: "Package" },
-      { name: "VS Code", level: "Lanjutan", icon: "Terminal" },
-      { name: "Postman / REST APIs", level: "Menengah", icon: "Globe" },
-      { name: "Vercel / Netlify", level: "Lanjutan", icon: "Cloud" },
+      { name: "React.js", level: "Advanced", icon: "Code2" },
+      { name: "Tailwind CSS", level: "Advanced", icon: "Sparkles" },
+      { name: "Bootstrap", level: "Proficient", icon: "Layout" },
+      { name: "Material UI (MUI)", level: "Proficient", icon: "Palette" },
     ]
   },
   {
-    category: "Desain & Pendekatan",
+    category: "Backend",
     skills: [
-      { name: "Responsive Web Design", level: "Lanjutan", icon: "Smartphone" },
-      { name: "Figma (UI/UX Design)", level: "Menengah", icon: "Figma" },
-      { name: "Web Accessibility (a11y)", level: "Menengah", icon: "Eye" },
-      { name: "Performance Optimization", level: "Menengah", icon: "Gauge" },
-      { name: "Clean & Modular Code", level: "Lanjutan", icon: "CheckCircle2" },
-      { name: "Component-Driven Dev", level: "Lanjutan", icon: "Layers" },
+      { name: "Node.js", level: "Proficient", icon: "Server" },
+      { name: "NestJS", level: "Proficient", icon: "Layers" },
+      { name: "Laravel", level: "Proficient", icon: "Terminal" },
+      { name: "AdonisJS", level: "Proficient", icon: "Zap" },
+    ]
+  },
+  {
+    category: "Mobile",
+    skills: [
+      { name: "Flutter", level: "Intermediate", icon: "Smartphone" },
+    ]
+  },
+  {
+    category: "Database",
+    skills: [
+      { name: "PostgreSQL", level: "Proficient", icon: "Database" },
+      { name: "MySQL", level: "Proficient", icon: "Database" },
+      { name: "MongoDB", level: "Proficient", icon: "HardDrive" },
+    ]
+  },
+  {
+    category: "Cloud & Deployment",
+    skills: [
+      { name: "Vercel", level: "Proficient", icon: "Cloud" },
+      { name: "Firebase", level: "Proficient", icon: "Cloud" },
+      { name: "PM2", level: "Proficient", icon: "Server" },
+    ]
+  },
+  {
+    category: "Tools & Others",
+    skills: [
+      { name: "Git & GitHub", level: "Advanced", icon: "GitBranch" },
+      { name: "RESTful APIs", level: "Advanced", icon: "Globe" },
+      { name: "Machine Learning", level: "Intermediate", icon: "Activity" },
     ]
   }
 ];
 
 export const allSkillsList = [
-  "React.js", "JavaScript", "Tailwind CSS", "HTML5", "CSS3",
-  "Framer Motion", "Vite", "Git", "GitHub", "Figma", "REST API",
-  "Responsive Design", "Clean Architecture", "UI/UX Design"
+  "Java", "JavaScript", "TypeScript", "PHP", "SQL",
+  "React.js", "Bootstrap", "Tailwind CSS", "MUI",
+  "Laravel", "AdonisJS", "NestJS", "Node.js",
+  "Flutter", "MySQL", "PostgreSQL", "MongoDB",
+  "Firebase", "Vercel", "PM2", "Git", "GitHub",
+  "REST API", "Machine Learning"
 ];

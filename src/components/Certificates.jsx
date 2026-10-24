@@ -15,13 +15,13 @@ export default function Certificates() {
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-300">
             <Award className="w-3.5 h-3.5" />
-            <span>Sertifikasi & Lisensi</span>
+            <span>Certifications &amp; Licenses</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Sertifikat & <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400">Pencapaian Profesional</span>
+            Certificates &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400">Professional Credentials</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Pengakuan kompetensi resmi dari institusi dan platform teknologi ternama untuk memvalidasi keahlian.
+            Formal competency verifications from recognized platforms and industry partners validating technical expertise.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function Certificates() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                   >
-                    <span>Verifikasi Kredensial</span>
+                    <span>Verify Credential</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
