@@ -22,9 +22,9 @@ export const profileData = {
     location: "Indonesia",
     availability: "Available for Internships & Projects",
     socials: [
-      { name: "GitHub", url: "https://github.com", icon: "Github" },
-      { name: "LinkedIn", url: "https://linkedin.com", icon: "Linkedin" },
-      { name: "Twitter / X", url: "https://twitter.com", icon: "Twitter" },
+      { name: "GitHub", url: "https://github.com/Wahdaapf", icon: "Github" },
+      { name: "LinkedIn", url: "https://www.linkedin.com/in/wahda-adella-putri-febriana-7a778b293/", icon: "Linkedin" },
+      { name: "CV / Resume", url: "https://drive.google.com/file/d/1mad7bPZ2zotKi3_ZUedi-egCv6CWZ3T1/view?usp=sharing", icon: "FileText" },
       { name: "Instagram", url: "https://instagram.com", icon: "Instagram" }
     ]
   }

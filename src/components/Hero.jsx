@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight, ArrowDown } from 'lucide-react';
-import { profileData } from '../data/profile';
+import { ChevronRight, ArrowDown, FileText } from 'lucide-react';
 
 export default function Hero() {
   return (
@@ -77,91 +76,104 @@ export default function Hero() {
             - "profile entries" and "HEY, IT'S WAHDA"
             - Large transparent Chibi with head protruding above the top of the card!
             - White bio speech bubble with lotus flower
-            - Traits row (bi(a)sexual • creative • developer)
+            - Traits • creative • developer)
             - Availability badge and quick buttons
           */}
-          {/* 
-            SAGE GREEN CARD:
-            Lengthened to the right (w-full lg:w-[74%] xl:w-[75%])
-          */}
-          <div className="relative w-full lg:w-[74%] xl:w-[75%] rounded-[2.2rem] bg-[#718f86] text-white p-4 sm:p-6 lg:p-7 shadow-xl border-[2px] border-white/50 flex flex-col justify-between overflow-visible">
+          {/* Wrapper for SAGE GREEN CARD with 3D Layered Under-Shadow */}
+          <div className="relative w-full lg:w-[74%] xl:w-[75%] overflow-visible">
+            {/* 3D Solid Layer Underneath (Extruded Shadow Shape) */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-y-2 translate-x-3 sm:translate-y-2.5 sm:translate-x-4 rounded-[2.2rem] bg-[#c5dcd3] border-[2px] border-[#a9c7bc] pointer-events-none -z-0"
+            />
 
-            {/* Main Content inside Green Card: Left Column (Avatar + Inside Box) + Right Column (Heading, Chibi, Kotak 4 Bio, Traits) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start overflow-visible">
 
-              {/* 
+            {/* SAGE GREEN CARD (Foreground) */}
+            <div className="relative rounded-[2.2rem] bg-[#718f86] text-white p-4 sm:p-6 lg:p-7 border-[2px] border-white/50 flex flex-col justify-between overflow-visible z-10 shadow-lg">
+
+              {/* Main Content inside Green Card: Left Column (Avatar + Inside Box) + Right Column (Heading, Chibi, Kotak 4 Bio, Traits) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start overflow-visible">
+
+                {/* 
                 LEFT COLUMN INSIDE GREEN CARD:
                 Avatar Circle protruding OUT of top & left, 
                 while the FULL-STACK DEVELOPER box sits securely INSIDE the green card!
               */}
-              <div className="lg:col-span-5 flex flex-col items-center lg:items-start relative z-20">
+                <div className="lg:col-span-5 flex flex-col items-center lg:items-start relative z-20">
 
-                {/* Large Circular Profile Avatar with negative margin so it protrudes out top and left */}
-                <div className="relative group -mt-20 sm:-mt-24 lg:-mt-32 -ml-6 sm:-ml-14 md:-ml-24 lg:-ml-28 xl:-ml-36">
-                  {/* Golden Doodles on Upper Left */}
-                  <svg
-                    className="absolute -top-6 -left-8 w-24 h-24 sm:w-28 sm:h-28 text-[#ebd475] pointer-events-none transform -rotate-12 z-20"
-                    viewBox="0 0 100 100"
-                    fill="none"
-                  >
-                    <path
-                      d="M 20 80 Q 15 30 65 20 Q 85 15 75 40"
-                      stroke="currentColor"
-                      strokeWidth="5.5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M 30 75 Q 25 40 55 35"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-
-                  {/* Concentric Multi-Ring Structure - 1.5x Larger */}
-                  <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] rounded-full p-2.5 sm:p-3 bg-[#617e75] border-[5px] border-[#ffffff] shadow-2xl relative z-10">
-                    <div className="w-full h-full rounded-full p-2.5 bg-[#8c5044] border-2 border-white/60 overflow-hidden shadow-inner flex items-center justify-center">
-                      <img
-                        src="/images/profile-photo.jpg"
-                        alt="Wahda Adella Profile"
-                        className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500"
+                  {/* Large Circular Profile Avatar with negative margin so it protrudes out top and left */}
+                  <div className="relative group -mt-20 sm:-mt-24 lg:-mt-32 -ml-6 sm:-ml-14 md:-ml-24 lg:-ml-28 xl:-ml-36">
+                    {/* Golden Doodles on Upper Left */}
+                    <svg
+                      className="absolute -top-6 -left-8 w-24 h-24 sm:w-28 sm:h-28 text-[#ebd475] pointer-events-none transform -rotate-12 z-20"
+                      viewBox="0 0 100 100"
+                      fill="none"
+                    >
+                      <path
+                        d="M 20 80 Q 15 30 65 20 Q 85 15 75 40"
+                        stroke="currentColor"
+                        strokeWidth="5.5"
+                        strokeLinecap="round"
                       />
+                      <path
+                        d="M 30 75 Q 25 40 55 35"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+
+                    {/* Concentric Multi-Ring Structure - Outer green border matching card (#718f86), slim middle white ring, slim inner terracotta ring */}
+                    <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] rounded-full p-[3px] sm:p-1 bg-white border-[10px] sm:border-[12px] border-[#718f86] relative z-10">
+                      <div className="w-full h-full rounded-full p-[3px] sm:p-1 bg-[#8c5044] border border-white/40 overflow-hidden flex items-center justify-center">
+                        <img
+                          src="/images/profile-photo.jpg"
+                          alt="Wahda Adella Profile"
+                          className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
                     </div>
+
+                    {/* Descending Dots SVG - attached right on the avatar border, peeking into the green card */}
+                    <img
+                      src="/images/avatar-dots.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute top-10 sm:top-14 lg:top-18 -right-24 sm:-right-28 lg:-right-32 w-32 sm:w-36 lg:w-44 h-auto pointer-events-none select-none z-0"
+                    />
+
+                    {/* 2 Bubble chat circles: 1 fairly large circle centered on profile border + 1 smaller circle joined below it */}
+                    <div className="absolute top-[50%] sm:top-[81%] right-14 translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-white shadow-md z-20 hidden sm:block" />
+                    <div className="absolute top-[62%] sm:top-[93%] -right-4 sm:-right-5 lg:-right-6 w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-5.5 lg:h-5.5 rounded-full bg-white shadow-md z-20 hidden sm:block" />
                   </div>
 
-                  {/* 3D Fluffy Cloud Sticker on bottom-right of avatar */}
-                  <motion.div
-                    animate={{ y: [0, -4, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute -bottom-2 -right-3 z-20 bg-white/95 rounded-full p-2 shadow-xl border border-[#e2ece7]"
-                  >
-                    <span className="text-4xl sm:text-5xl filter drop-shadow select-none">
-                      ☁️
-                    </span>
-                  </motion.div>
-
-                  {/* White circle dot */}
-                  <div className="absolute top-1/2 -right-6 w-6 h-6 rounded-full bg-white shadow-md z-10 hidden sm:block" />
-                </div>
-
-                {/* Full-Stack Developer Box: Positioned SECURELY INSIDE the Green Card (No negative left margin!) */}
-                <div className="mt-4 sm:mt-6 w-full max-w-[270px] bg-[#5a766e] rounded-2xl p-3 sm:p-3.5 border-2 border-[#4b645c] shadow-lg relative text-white ml-0 sm:ml-2">
-                  <div className="absolute -top-2 left-10 w-4 h-4 bg-[#5a766e] border-t-2 border-l-2 border-[#4b645c] transform rotate-45" />
-
-                  <div className="flex items-center justify-between gap-1.5 mb-1">
-                    <h3 className="text-xs sm:text-sm font-black tracking-wide text-white font-sans uppercase">
-                      Full-Stack Developer
-                    </h3>
-                    <span className="text-[#e2f1ec] text-xs select-none">✿ ❀</span>
+                  {/* Full-Stack Section: Directly on Green Card (No box), with bubbly Fredoka font & flower.svg flowers */}
+                  <div className="mt-3 sm:mt-5 w-full max-w-[360px] relative px-1 sm:px-2">
+                    <div className="flex items-center gap-2 sm:gap-3 mb-2 flex-nowrap">
+                      <h3 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-[800] tracking-wide text-[#fcd34d] font-['Fredoka',sans-serif] select-none leading-none whitespace-nowrap">
+                        Full-Stack
+                      </h3>
+                      <div className="flex items-center -space-x-2 select-none shrink-0">
+                        <img
+                          src="/images/flower.svg"
+                          alt="Flower decoration"
+                          className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 object-contain transform -rotate-12 filter drop-shadow-sm pointer-events-none"
+                        />
+                        <img
+                          src="/images/flower.svg"
+                          alt="Flower decoration"
+                          className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 object-contain transform rotate-12 filter drop-shadow-sm pointer-events-none"
+                        />
+                      </div>
+                    </div>
+                    <p className="text-sm sm:text-base lg:text-[1.05rem] text-white font-medium font-['Fredoka',sans-serif] leading-snug tracking-wide">
+                      building things for the web,<br />one line of code at a time.
+                    </p>
                   </div>
-                  <p className="text-[10px] sm:text-[11px] text-[#d3e5df] font-medium leading-snug">
-                    building things for the web,<br />one line of code at a time.
-                  </p>
+
                 </div>
 
-              </div>
-
-              {/* 
+                {/* 
                 RIGHT COLUMN INSIDE GREEN CARD:
                 - Heading on left: developer entries, HEY, IT'S, WAHDA ADELLA
                 - Chibi Character: Positioned BESIDE text WAHDA, with head poking out above top outer white card,
@@ -169,94 +181,96 @@ export default function Hero() {
                 - White Speech Bubble Bio ('kotak putih di dalam hijau')
                 - Traits row & Action Buttons
               */}
-              <div className="lg:col-span-7 flex flex-col justify-between overflow-visible relative min-h-[380px] lg:min-h-[420px]">
+                <div className="lg:col-span-7 flex flex-col justify-between overflow-visible relative min-h-[380px] lg:min-h-[420px]">
 
-                {/* Top Section: Heading + Chibi beside it */}
-                <div className="relative overflow-visible z-20 pt-1 sm:pt-2">
-                  {/* Heading Text */}
-                  <div className="z-10 relative max-w-[55%] sm:max-w-[48%]">
-                    <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#b8d2c9] italic block mb-3 sm:mb-4">
-                      developer entries
-                    </span>
-                    <span className="text-sm sm:text-base font-bold tracking-widest text-[#d8eae4] uppercase block mb-2 sm:mb-3">
-                      HEY, IT'S
-                    </span>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight drop-shadow-sm leading-tight">
-                      WAHDA<br />ADELLA
-                    </h1>
+                  {/* Top Section: Heading + Chibi beside it */}
+                  <div className="relative overflow-visible z-20 pt-1 sm:pt-2">
+                    {/* Heading Text */}
+                    <div className="z-10 relative max-w-[55%] sm:max-w-[48%]">
+                      <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#b8d2c9] italic block mb-3 sm:mb-4">
+                        developer entries
+                      </span>
+                      <span className="text-sm sm:text-base font-bold tracking-widest text-[#d8eae4] uppercase block mb-2 sm:mb-3">
+                        HEY, IT'S
+                      </span>
+                      <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight drop-shadow-sm leading-tight">
+                        WAHDA<br />ADELLA
+                      </h1>
+                    </div>
                   </div>
-                </div>
 
-                {/* Bottom Section: Speech Bubble + Traits */}
-                <div className="space-y-3 z-20 relative mt-6 sm:mt-8">
+                  {/* Bottom Section: Speech Bubble + Traits */}
+                  <div className="space-y-3 z-20 relative mt-6 sm:mt-8">
 
-                  {/* 
+                    {/* 
                     Kotak Putih yang di dalam hijau (Speech Bubble):
                     Chibi is positioned directly on top of this card so ONLY its feet touch the top edge!
                   */}
-                  <div className="relative">
-                    {/* 
+                    <div className="relative">
+                      {/* 
                       CHIBI CHARACTER:
                       - Beside text 'WAHDA' (starts ~15px to right of heading)
                       - Head pokes out slightly above the outer white card (top ~110px, outer card is 140px)
                       - Bottom positioned so ONLY the feet (shoes) touch the top of this white card!
                     */}
-                    <motion.div
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.5 }}
-                                             className="absolute bottom-[calc(100%-13px)] sm:bottom-[calc(100%-18px)] lg:bottom-[calc(100%-22px)] xl:bottom-[calc(100%-24px)] left-[101px] sm:left-[118px] lg:left-[105px] xl:left-[132px] z-30 pointer-events-none select-none"
-                    >
+                      <motion.div
+                        initial={{ scale: 0.9, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="absolute bottom-[calc(100%-13px)] sm:bottom-[calc(100%-18px)] lg:bottom-[calc(100%-22px)] xl:bottom-[calc(100%-24px)] left-[101px] sm:left-[118px] lg:left-[105px] xl:left-[132px] z-30 pointer-events-none select-none"
+                      >
+                        <img
+                          src="/images/chibi-character.png"
+                          alt="Wahda Chibi Character"
+                          className="max-w-none w-[194px] h-[194px] sm:w-[256px] sm:h-[256px] lg:w-[316px] lg:h-[316px] xl:w-[353px] xl:h-[353px] object-contain filter drop-shadow-2xl pointer-events-auto hover:scale-105 transition-transform"
+                        />
+                      </motion.div>
+
                       <img
-                        src="/images/chibi-character.png"
-                        alt="Wahda Chibi Character"
-                                                 className="max-w-none w-[194px] h-[194px] sm:w-[256px] sm:h-[256px] lg:w-[316px] lg:h-[316px] xl:w-[353px] xl:h-[353px] object-contain filter drop-shadow-2xl pointer-events-auto hover:scale-105 transition-transform"
+                        src="/images/star.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute -top-7 left-4 z-20 w-[48px] sm:w-[56px] h-auto select-none pointer-events-none drop-shadow"
                       />
-                    </motion.div>
 
-                    {/* Lotus Flower Sticker sitting on top-left of bubble */}
-                    <div className="absolute -top-4 left-6 z-20 flex items-center gap-1 select-none">
-                      <span className="text-2xl filter drop-shadow">🪷</span>
-                    </div>
-
-                    <div className="bg-white text-[#385148] rounded-2xl p-3.5 sm:p-4 pt-4 shadow-md border border-[#e1ece7] relative z-10">
-                      {/* Speech bubble tail pointer */}
-                      <div className="absolute -bottom-2.5 left-8 w-3.5 h-3.5 bg-white border-b border-r border-[#e1ece7] transform rotate-45" />
-
-                      <p className="text-xs sm:text-[13px] font-medium leading-relaxed font-sans max-w-full">
-                        Hi! I'm <strong>Wahda Adella</strong>, a Fullstack Developer and 5th-semester Information Technology student passionate about building modern web applications, scalable backends, clean code, and intuitive user experiences.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Traits Row & Quick Action Buttons */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-1">
-                    {/* Traits Row */}
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#5d7c73]/70 border border-white/10 text-xs font-semibold">
-                      <span className="text-white">fullstack</span>
-                      <span className="text-[#fcd34d]">creative</span>
-                      <span className="text-[#fca5a5]">developer</span>
-                      <span className="text-[10px] text-[#cfe3dc] italic font-normal hidden sm:inline ml-1">
-                        (aesthetically &amp; technically proficient)
-                      </span>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex items-center gap-2">
-                      <a
-                        href="#projects"
-                        className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-[#4f6f65] hover:bg-[#edf4f0] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1"
+                      <div
+                        className="text-[#385148] px-8 sm:px-10 py-7 sm:py-8 relative z-10 text-center"
+                        style={{ backgroundImage: 'url(/images/bio-bubble.svg)', backgroundSize: '100% 100%', backgroundRepeat: 'no-repeat', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.15))' }}
                       >
-                        <span>View Projects</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </a>
-                      <a
-                        href="#contact"
-                        className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#58756c] text-white hover:bg-[#4a655d] border border-white/30 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
-                      >
-                        Contact Me
-                      </a>
+
+                        <p className="text-xs sm:text-[13px] font-medium leading-relaxed font-sans max-w-full">
+                          Hi! I'm <strong>Wahda Adella</strong>, a Fullstack Developer and 5th-semester Information Technology student passionate about building modern web applications, scalable backends, clean code, and intuitive user experiences.
+                        </p>
+                      </div>
                     </div>
+
+                    {/* Traits Row & Quick Action Buttons */}
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-1">
+                      {/* Traits Row */}
+                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#5d7c73]/70 border border-white/10 text-xs font-semibold">
+                        <span className="text-white">fullstack</span>
+                        <span className="text-[#fcd34d]">creative</span>
+                        <span className="text-[#fca5a5]">developer</span>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex items-center gap-2">
+                        <a
+                          href="#projects"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-[#4f6f65] hover:bg-[#edf4f0] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1"
+                        >
+                          <span>View Projects</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </a>
+                        <a
+                          href="#contact"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#58756c] text-white hover:bg-[#4a655d] border border-white/30 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
+                        >
+                          Contact Me
+                        </a>
+                      </div>
+                    </div>
+
                   </div>
 
                 </div>
@@ -264,7 +278,6 @@ export default function Hero() {
               </div>
 
             </div>
-
           </div>
 
           {/* 
@@ -276,20 +289,48 @@ export default function Hero() {
           */}
           <div className="w-full lg:w-[26%] xl:w-[25%] flex flex-col justify-between py-2 space-y-4">
 
-            {/* Top Right: See Full Chart Link & Seashell Sticker */}
-            <div className="flex items-center justify-between lg:justify-end gap-3 px-1">
-              <a
-                href="#skills"
-                className="group inline-flex items-center gap-1 text-xs font-bold text-[#456359] hover:text-[#283e36] transition-colors"
-              >
-                <span>see full chart</span>
-                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </a>
+            {/* Top Right: Click Me prompt with Curved Arrow & Star Sticker */}
+            <div className="relative flex items-center justify-end gap-2.5 px-1 pb-1">
+              {/* Curved Arrow pointing down towards the Social Media badges */}
+              <div className="absolute -bottom-4 right-[132px] sm:right-[148px] pointer-events-none select-none z-20">
+                <svg
+                  width="48"
+                  height="34"
+                  viewBox="0 0 48 34"
+                  fill="none"
+                  className="text-[#557b6f] filter drop-shadow-sm"
+                >
+                  {/* Gentle curved dashed swoosh */}
+                  <path
+                    d="M 42 4 C 26 3, 10 11, 14 26"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeDasharray="3.5 3"
+                  />
+                  {/* Arrowhead pointing down/left */}
+                  <path
+                    d="M 7 20 L 14 27 L 21 21"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
 
-              {/* Scallop Seashell Sticker 🐚 */}
-              <span className="text-2xl sm:text-3xl filter drop-shadow select-none">
-                🐚
+              {/* Click Me Text */}
+              <span className="font-['Fredoka',sans-serif] text-lg sm:text-xl md:text-2xl font-bold text-[#456359] tracking-wide select-none">
+                click me!
               </span>
+
+              {/* Star Sticker ⭐ */}
+              <img
+                src="/images/star.svg"
+                alt=""
+                aria-hidden="true"
+                className="w-7 h-7 sm:w-8 sm:h-8 object-contain filter drop-shadow select-none hover:rotate-12 transition-transform"
+              />
             </div>
 
             {/* 
@@ -298,86 +339,103 @@ export default function Hero() {
               Kotak pertama menimpa / berada DI ATAS sisi kanan kotak hijau besar!
               Kotak kedua dan ketiga berada DI LUAR kotak hijau (pada kanvas putih)!
             */}
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 relative z-30 lg:-ml-12 xl:-ml-14">
+            {/* 
+              3 BADGES:
+              Enlarged interactive cards linked directly to:
+              1. GitHub (Wahdaapf)
+              2. LinkedIn (Wahda Adella)
+              3. CV / Resume (Google Drive)
+              Kotak pertama menimpa / berada DI ATAS sisi kanan kotak hijau besar!
+              Kotak kedua dan ketiga berada DI LUAR kotak hijau (pada kanvas putih)!
+            */}
+            {/* 3 BADGES CONTAINER with white card bg & padding */}
+            <div className="relative z-30 lg:-ml-12 xl:-ml-14 bg-[#f8faf8] border-[2px] border-[#d8e5df] rounded-[1.8rem] p-2.5 sm:p-3 shadow-lg">
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
 
-              {/* Kotak 1: [ React js Logo ] - Menimpa batas kotak hijau */}
-              <div className="bg-white rounded-2xl p-2.5 sm:p-3 min-h-[115px] sm:min-h-[130px] text-center border-[2.5px] border-[#2b443b] shadow-xl flex flex-col items-center justify-between hover:-translate-y-1 transition-transform relative z-30 ring-2 ring-white/80">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center my-0.5">
-                  <svg viewBox="-11.5 -10.23174 23 20.46348" className="w-8 h-8 sm:w-10 sm:h-10 text-[#00d8ff]" fill="currentColor">
-                    <circle cx="0" cy="0" r="2.05" fill="#00d8ff"/>
-                    <g stroke="#00d8ff" strokeWidth="1" fill="none">
-                      <ellipse rx="11" ry="4.2"/>
-                      <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
-                      <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
-                    </g>
-                  </svg>
-                </div>
-                <span className="text-xs sm:text-[13px] font-bold text-[#234338] mt-1 font-sans">
-                  React js
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-bold text-[#0284c7] uppercase tracking-wider">
-                  Frontend
-                </span>
+                {/* Kotak 1: [ GitHub ] */}
+                <a
+                  href="https://github.com/Wahdaapf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Visit Wahda's GitHub Profile"
+                  className="group bg-[#fcfdfd] rounded-2xl p-2 sm:p-2.5 min-h-[84px] sm:min-h-[92px] text-center border-[3.5px] border-[#4a5568] shadow-sm hover:border-[#2d3748] flex flex-col items-center justify-center gap-1.5 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer"
+                >
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#edf2f7] border border-[#cbd5e0] flex items-center justify-center my-0.5 group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 text-[#4a5568] group-hover:text-[#2d3748]" fill="currentColor">
+                      <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </div>
+                  <span className="text-xs sm:text-[13px] font-bold text-[#4a5568] font-sans group-hover:text-[#1a202c]">
+                    GitHub
+                  </span>
+                </a>
+
+                {/* Kotak 2: [ LinkedIn ] */}
+                <a
+                  href="https://www.linkedin.com/in/wahda-adella-putri-febriana-7a778b293/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Connect on LinkedIn"
+                  className="group bg-[#fcfdfd] rounded-2xl p-2 sm:p-2.5 min-h-[84px] sm:min-h-[92px] text-center border-[3.5px] border-[#3882b6] shadow-sm hover:border-[#1d6fa5] flex flex-col items-center justify-center gap-1.5 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer"
+                >
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#ebf5fa] border border-[#b8ddf0] flex items-center justify-center my-0.5 group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 text-[#2b72a4]" fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </div>
+                  <span className="text-xs sm:text-[13px] font-bold text-[#2b72a4] font-sans group-hover:text-[#18537a]">
+                    LinkedIn
+                  </span>
+                </a>
+
+                {/* Kotak 3: [ CV / Resume ] */}
+                <a
+                  href="https://drive.google.com/file/d/1mad7bPZ2zotKi3_ZUedi-egCv6CWZ3T1/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="View Wahda's CV / Resume"
+                  className="group bg-[#fcfdfd] rounded-2xl p-2 sm:p-2.5 min-h-[84px] sm:min-h-[92px] text-center border-[3.5px] border-[#3fa387] shadow-sm hover:border-[#2a876e] flex flex-col items-center justify-center gap-1.5 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer"
+                >
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#eef8f5] border border-[#bfe5da] flex items-center justify-center my-0.5 group-hover:scale-105 transition-transform">
+                    <FileText className="w-5 h-5 text-[#2e8b71]" />
+                  </div>
+                  <span className="text-xs sm:text-[13px] font-bold text-[#2e8b71] font-sans group-hover:text-[#1e6b55]">
+                    Curriculum Vitae
+                  </span>
+                </a>
+
               </div>
-
-              {/* Kotak 2: [ Nest js Logo ] - Di luar kotak hijau */}
-              <div className="bg-white rounded-2xl p-2.5 sm:p-3 min-h-[115px] sm:min-h-[130px] text-center border-[2.5px] border-[#823d32] shadow-lg flex flex-col items-center justify-between hover:-translate-y-1 transition-transform relative z-20">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center my-0.5">
-                  <svg viewBox="0 0 256 256" className="w-8 h-8 sm:w-10 sm:h-10" fill="none">
-                    <path d="M106.12 250.78C53.71 247.37 9.17 210.02 1.34 158.46c-2.45-16.14-1.12-34.92 3.63-50.56 5.56-18.3 16.73-35.1 31.43-47.35l7.98-6.65-1.53 10.37c-3.1 20.93.99 42.12 11.5 59.43 3.51 5.79 9.68 13.06 14.73 17.34 6.78 5.75 16.89 11.45 25.1 14.16l5.06 1.67-4.13-3.23c-14.79-11.57-22.37-29.28-21.32-49.88.66-12.87 4.19-23.75 11.18-34.42 12.02-18.34 32.17-29.41 53.78-29.49 11.54-.04 22.84 3.01 32.4 8.76l5.96 3.58-5.32 1.05c-15.11 2.99-27.56 12.24-34.49 25.61-4.75 9.17-6.09 18.25-4.22 28.53 2.51 13.82 10.97 25.75 22.95 32.39 9.77 5.42 22.25 7.15 33.34 4.62 7.72-1.76 15.68-5.74 21.68-10.87l4.89-4.18-.75 6.42c-2.03 17.38-9.4 33.27-21.29 45.89-18.49 19.64-44.59 29.83-71.52 27.67z" fill="#E0234E"/>
-                    <path d="M214.39 123.63c-3.79-12.8-12.4-24.16-23.36-30.82-7.85-4.77-17.5-7.46-26.65-7.42l-6.72.03 5.48-3.92c10.3-7.37 22.8-11.08 35.32-10.51 11.45.52 22.45 5.09 31.02 12.87l5.98 5.43-1.61 7.91c-2.43 11.96-9.15 22.8-18.66 30.13l-4.78 3.69 3.98-7.39z" fill="#E0234E"/>
-                  </svg>
-                </div>
-                <span className="text-xs sm:text-[13px] font-bold text-[#823d32] mt-1 font-sans">
-                  Nest js
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-bold text-[#b91c1c] uppercase tracking-wider">
-                  Backend
-                </span>
-              </div>
-
-              {/* Kotak 3: [ Firebase Logo ] - Di luar kotak hijau */}
-              <div className="bg-white rounded-2xl p-2.5 sm:p-3 min-h-[115px] sm:min-h-[130px] text-center border-[2.5px] border-[#1e4638] shadow-lg flex flex-col items-center justify-between hover:-translate-y-1 transition-transform relative z-20">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center my-0.5">
-                  <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-10 sm:h-10" fill="none">
-                    <path d="M3.89 15.67L6.5 1.7a.84.84 0 0 1 1.48-.36l3.78 7.07-7.87 7.26z" fill="#FFA000" />
-                    <path d="M13.88 9.27L10.9 3.7a.84.84 0 0 0-1.5-.04L3.89 15.67l9.99-6.4z" fill="#F57C00" />
-                    <path d="M20.12 17.38L18.1 4.7a.84.84 0 0 0-1.4-.46L2.68 18.15l8.72 4.9a1.72 1.72 0 0 0 1.63 0l7.09-5.67z" fill="#FFCA28" />
-                  </svg>
-                </div>
-                <span className="text-xs sm:text-[13px] font-bold text-[#1e4638] mt-1 font-sans">
-                  Firebase
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-bold text-[#d97706] uppercase tracking-wider">
-                  Cloud &amp; DB
-                </span>
-              </div>
-
             </div>
 
-            {/* Bottom Right: #actuallycreative Card with Transparent Blue Star Mascot */}
-            <div className="relative pt-3">
-              {/* Blue Star Mascot: Transparent PNG, floats freely over the card corner */}
-              <motion.div
-                animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-8 -right-2 sm:-right-4 w-18 h-18 sm:w-20 sm:h-20 z-30 pointer-events-none"
-              >
-                <img
-                  src="/images/blue-star-mascot.png"
-                  alt="Blue Star Mascot (Transparent)"
-                  className="w-full h-full object-contain filter drop-shadow-lg"
-                />
-              </motion.div>
-
+            {/* Bottom Right: Git Meme Card with Bunbun Mascot protruding out */}
+            <div className="relative pt-2 lg:-ml-6 xl:-ml-8">
               {/* Note Card on White Canvas */}
-              <div className="bg-white text-[#3b544b] rounded-2xl p-3 pr-14 shadow-md border border-[#dee9e4]">
-                <div className="text-[10.5px] font-bold text-[#628479] mb-0.5">
-                  #actuallycreative #fullstackdev
+              <div className="bg-white text-[#3b544b] rounded-[1.6rem] p-4 sm:p-5 pr-12 sm:pr-14 shadow-md border border-[#dee9e4] relative z-10">
+                <div className="text-xs sm:text-[13.5px] font-bold text-[#55786c] mb-2.5 flex items-center gap-1.5">
+                  🔥 The building is on fire!
                 </div>
-                <p className="text-[10px] leading-snug text-[#4f6d63] font-medium">
-                  Passionate fullstack software developer dedicated to crafting robust digital solutions, clean code architectures, and delightful web experiences.
-                </p>
+                <div className="text-[11px] sm:text-[12px] leading-relaxed text-[#425e54] font-medium space-y-1.5 sm:space-y-2">
+                  <div>1. git add .</div>
+                  <div>2. git commit -m &quot;final commit&quot;</div>
+                  <div>3. git push origin main</div>
+                  <div>4. git push --force 💀</div>
+                  <div>5. Escape the building 🏃‍♂️💨</div>
+                </div>
+              </div>
+
+              {/* Bunbun Mascot: On the RIGHT, vertically centered, protruding OUT of the large white card */}
+              <div className="absolute top-1/2 -translate-y-1/2 -right-10 sm:-right-14 lg:-right-16 xl:-right-18 z-30 pointer-events-none">
+                <motion.div
+                  animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36"
+                >
+                  <img
+                    src="/images/bunbun.svg"
+                    alt="Bunbun Mascot"
+                    className="w-full h-full object-contain filter drop-shadow-xl"
+                  />
+                </motion.div>
               </div>
             </div>
 

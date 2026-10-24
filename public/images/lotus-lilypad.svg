@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72">
+  <defs>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc7a6"/>
+      <stop offset="1" stop-color="#6a9a79"/>
+    </linearGradient>
+    <mask id="notch">
+      <rect width="120" height="72" fill="#fff"/>
+      <polygon points="64,56 124,40 124,66" fill="#000"/>
+    </mask>
+  </defs>
+  <ellipse cx="60" cy="56" rx="56" ry="14" fill="url(#pad)" mask="url(#notch)"/>
+  <ellipse cx="52" cy="53" rx="30" ry="6" fill="#fff" opacity="0.18" mask="url(#notch)"/>
+  <g transform="translate(46 52)">
+    <path d="M0 0 C-10 -8 -12 -22 -6 -32 C2 -24 6 -10 0 0Z" transform="rotate(-62)" fill="#f9b4d3"/>
+    <path d="M0 0 C10 -8 12 -22 6 -32 C-2 -24 -6 -10 0 0Z" transform="rotate(62)" fill="#f9b4d3"/>
+    <path d="M0 0 C-10 -8 -12 -24 -5 -36 C3 -26 6 -10 0 0Z" transform="rotate(-34)" fill="#f48fb9"/>
+    <path d="M0 0 C10 -8 12 -24 5 -36 C-3 -26 -6 -10 0 0Z" transform="rotate(34)" fill="#f48fb9"/>
+    <path d="M0 0 C-9 -10 -8 -28 0 -40 C8 -28 9 -10 0 0Z" fill="#ec5f9c"/>
+    <path d="M0 0 C-5 -6 -4 -16 0 -24 C4 -16 5 -6 0 0Z" fill="#fbd0e3"/>
+    <circle cx="0" cy="-4" r="3" fill="#fcd34d"/>
+  </g>
+</svg>

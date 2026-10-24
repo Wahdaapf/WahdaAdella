@@ -90,13 +90,13 @@ export default function Navbar() {
             >
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm tracking-wide shadow-sm hover:scale-[1.03] active:scale-[0.98] transition-all border-[1.8px] border-[#a0acc7] text-[#495b80] bg-[#f9fafe] hover:bg-[#eef2fd] hover:border-[#8695b8] ${
-                  dropdownOpen ? 'bg-[#eef2fd] border-[#8695b8] text-[#3a4b6f]' : ''
+                className={`flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full font-bold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all hover:scale-[1.03] active:scale-[0.98] border-[1.5px] border-[#5e7c72] bg-[#718f86] hover:bg-[#5a766e] text-white ${
+                  dropdownOpen ? 'bg-[#5a766e] shadow-inner' : ''
                 }`}
               >
                 <span>More</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 text-white ${
                     dropdownOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -128,16 +128,6 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
           </nav>
-
-          {/* Action Button: Contact */}
-          <div className="hidden sm:block">
-            <a
-              href="#contact"
-              className="px-4 sm:px-5 py-1.5 rounded-full bg-[#718f86] hover:bg-[#5a766e] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md hover:shadow-lg transition-all hover:scale-[1.03] active:scale-[0.98] border-[1.5px] border-[#5e7c72]"
-            >
-              Contact
-            </a>
-          </div>
 
           {/* Mobile Hamburger Toggle */}
           <button
