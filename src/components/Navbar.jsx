@@ -1,153 +1,186 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { ChevronDown, Sparkles, Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
-import { profileData } from '../data/profile';
-
-const navItems = [
-  { name: 'Beranda', href: '#hero' },
-  { name: 'Tentang', href: '#about' },
-  { name: 'Keahlian', href: '#skills' },
-  { name: 'Proyek', href: '#projects' },
-  { name: 'Pengalaman', href: '#experience' },
-  { name: 'Pendidikan', href: '#education' },
-  { name: 'Sertifikat', href: '#certificates' },
-  { name: 'Kontak', href: '#contact' },
-];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
+  // 3 Menu paling awal ditampilkan langsung
+  const primaryLinks = [
+    { name: 'Tentang', href: '#about' },
+    { name: 'Keahlian', href: '#skills' },
+    { name: 'Proyek', href: '#projects' },
+  ];
+
+  // Sisa menu dimasukkan ke dalam dropdown
+  const dropdownLinks = [
+    { name: 'Pengalaman', href: '#experience' },
+    { name: 'Pendidikan', href: '#education' },
+    { name: 'Sertifikat', href: '#certificates' },
+    { name: 'Kontak', href: '#contact' },
+  ];
+
+  // Close dropdown when clicked outside
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-
-      const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const sectionEl = document.getElementById(sections[i]);
-        if (sectionEl && sectionEl.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
-        }
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
       }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0a0d14]/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3.5'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
+    <header className="fixed top-2.5 sm:top-3 left-0 right-0 z-50 px-4 pointer-events-none">
+      {/* 60% Width Floating Pill Container */}
+      <div className="w-[94%] sm:w-[80%] md:w-[60%] max-w-2xl mx-auto rounded-full bg-white/90 backdrop-blur-md border border-[#c4d6cd] shadow-lg shadow-[#59786d]/10 px-4 sm:px-6 py-2.5 flex items-center justify-between pointer-events-auto transition-all">
+        
+        {/* Brand / Logo */}
         <a
           href="#hero"
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+          className="flex items-center gap-2 group text-[#3d5a50] hover:text-[#253932] transition-colors"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform">
-            <Sparkles className="w-5 h-5" />
+          <div className="w-7 h-7 rounded-full bg-[#718f86] text-white flex items-center justify-center text-xs font-bold shadow-sm group-hover:scale-105 transition-transform">
+            <Sparkles className="w-3.5 h-3.5" />
           </div>
-          <span className="font-semibold tracking-wide">
-            {profileData.name.split(' ')[0]}
-            <span className="text-purple-400">.dev</span>
+          <span className="font-bold text-xs sm:text-sm tracking-wide">
+            Wahda<span className="text-[#718f86]">.dev</span>
           </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/60 border border-slate-800/80 px-3 py-1.5 rounded-full backdrop-blur-sm">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.href.substring(1);
-            return (
-              <a
-                key={item.name}
-                href={item.href}
-                className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+        {/* Desktop Navigation Links */}
+        <nav className="hidden sm:flex items-center gap-1.5 md:gap-3 text-xs font-semibold text-[#4e6c62]">
+          {/* 3 Menu Paling Awal */}
+          {primaryLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="px-2.5 py-1.5 rounded-full hover:bg-[#edf4f0] hover:text-[#283e36] transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
+
+          {/* Dropdown Menu untuk Sisa Menu */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+              className={`flex items-center gap-1 px-3 py-1.5 rounded-full transition-colors ${
+                dropdownOpen
+                  ? 'bg-[#e2ede7] text-[#283e36]'
+                  : 'hover:bg-[#edf4f0] hover:text-[#283e36]'
+              }`}
+            >
+              <span>Lainnya</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  dropdownOpen ? 'rotate-180' : ''
                 }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-gradient-to-r from-purple-600/30 to-indigo-600/30 border border-purple-500/40 rounded-full"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{item.name}</span>
-              </a>
-            );
-          })}
+              />
+            </button>
+
+            {/* Dropdown Popover */}
+            <AnimatePresence>
+              {dropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute right-0 mt-2 w-44 rounded-2xl bg-white/95 backdrop-blur-md border border-[#c4d6cd] shadow-xl p-1.5 space-y-0.5 text-xs font-medium"
+                >
+                  {dropdownLinks.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setDropdownOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl text-[#456359] hover:bg-[#edf4f0] hover:text-[#253b33] transition-colors"
+                    >
+                      <span>{item.name}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-60" />
+                    </a>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* Action Button: Hubungi */}
+        <div className="hidden sm:block">
           <a
             href="#contact"
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/20 hover:shadow-purple-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="px-3.5 py-1.5 rounded-full bg-[#718f86] hover:bg-[#5a766e] text-white text-xs font-bold tracking-wide shadow-sm hover:shadow transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span>Hubungi Saya</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            Hubungi
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Hamburger Toggle */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white bg-slate-900/80 border border-slate-800 focus:outline-none"
-          aria-label="Toggle navigation menu"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="sm:hidden p-1.5 rounded-full text-[#4a685e] hover:bg-[#edf4f0] transition-colors"
+          aria-label="Toggle Navigation Menu"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
+
       </div>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
-        {isOpen && (
+        {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden bg-[#0a0d14]/95 backdrop-blur-xl border-b border-slate-800 px-5 pt-3 pb-6 shadow-2xl"
+            initial={{ opacity: 0, y: -6, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.96 }}
+            className="sm:hidden w-[94%] mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#c4d6cd] shadow-2xl p-4 pointer-events-auto space-y-1.5"
           >
-            <div className="flex flex-col gap-1.5">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.href.substring(1);
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-purple-600/20 text-purple-300 border border-purple-500/30'
-                        : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
-                    }`}
-                  >
-                    {item.name}
-                  </a>
-                );
-              })}
-              <div className="pt-3 mt-2 border-t border-slate-800">
+            {/* Primary links */}
+            <div className="grid grid-cols-3 gap-1 pb-2 border-b border-[#e1ece6]">
+              {primaryLinks.map((link) => (
                 <a
-                  href="#contact"
-                  onClick={() => setIsOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/25"
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-center py-2 rounded-xl text-xs font-semibold text-[#456359] hover:bg-[#edf4f0]"
                 >
-                  <span>Hubungi Saya</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  {link.name}
                 </a>
+              ))}
+            </div>
+
+            {/* Dropdown links */}
+            <div className="pt-1 space-y-1">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#829e94] px-2 block">
+                Menu Lainnya
+              </span>
+              <div className="grid grid-cols-2 gap-1">
+                {dropdownLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3 py-2 rounded-xl text-xs font-medium text-[#456359] hover:bg-[#edf4f0]"
+                  >
+                    {link.name}
+                  </a>
+                ))}
               </div>
+            </div>
+
+            {/* Mobile Contact Button */}
+            <div className="pt-2">
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full block text-center py-2 rounded-xl bg-[#718f86] text-white text-xs font-bold"
+              >
+                Hubungi Saya
+              </a>
             </div>
           </motion.div>
         )}
