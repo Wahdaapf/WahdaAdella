@@ -1,69 +1,252 @@
 import React from 'react';
 import { Sparkles, ExternalLink, BookOpen, Star, Heart } from 'lucide-react';
+import BookmarkTicket from './BookmarkTicket';
+
+/**
+ * WashiTape: Semi-transparent masking tape with realistic jagged/torn edges
+ * and subtle paper fiber lines to realistically tape items to the cover.
+ */
+function WashiTape({ className = '', variant = 'white' }) {
+  const isYellow = variant === 'yellow';
+  return (
+    <div className={`pointer-events-none select-none drop-shadow-[0_2px_4px_rgba(40,30,70,0.18)] ${className}`}>
+      <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="w-full h-full overflow-visible">
+        {/* Torn left & right edges with jagged teeth */}
+        <path
+          d="M 0 0 L 100 0 L 98 4 L 100 8 L 98 12 L 100 16 L 98 20 L 100 24 L 0 24 L 2 20 L 0 16 L 2 12 L 0 8 L 2 4 Z"
+          fill={isYellow ? "rgba(254, 240, 138, 0.82)" : "rgba(255, 255, 255, 0.86)"}
+          stroke={isYellow ? "rgba(234, 179, 8, 0.4)" : "rgba(203, 213, 225, 0.5)"}
+          strokeWidth="0.8"
+        />
+        {/* Subtle washi grid or fiber lines */}
+        <line x1="25" y1="0" x2="25" y2="24" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="0.8" strokeDasharray="2 2" />
+        <line x1="50" y1="0" x2="50" y2="24" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="0.8" strokeDasharray="2 2" />
+        <line x1="75" y1="0" x2="75" y2="24" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="0.8" strokeDasharray="2 2" />
+        <line x1="0" y1="12" x2="100" y2="12" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="0.8" strokeDasharray="2 2" />
+      </svg>
+    </div>
+  );
+}
 
 /**
  * ScrapbookCover: Detailed reproduction of the aesthetic pastel lavender journal / binder
  * from the reference image, rendered as rich scalable SVG & styled HTML.
- * Includes puffy 3D title, gingham photo frame with chibi avatar, lavender flowers,
+ * Includes puffy 3D title, gingham photo frame with chibi avatar, botanical daisy flower,
  * gold paperclip, washi tapes, and 4 ticket-shaped tabs sticking out on the right.
  */
 export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] }) {
-  // 4 tabs matching the reference ticket aesthetic
+  // 4 tabs matching Image 2 reference ticket aesthetic
   const tabs = [
     {
       category: 'PLAN: ENTERPRISE',
-      title: projects[0]?.title || 'Nova Dashboard Analytics',
-      icon: '📊',
-      chibi: '🐱',
-      accent: 'from-amber-100 to-amber-50',
+      titleLines: [
+        projects[0]?.title?.split(' - ')[0] || 'Nova Dashboard',
+        'Realtime Analytics',
+        '& Enterprise Suite.'
+      ],
+      highlightLineIndex: 2,
+      iconType: 'cloche',
     },
     {
       category: 'PLAN: STOREFRONT',
-      title: projects[1]?.title || 'Aura Commerce Storefront',
-      icon: '🛒',
-      chibi: '🎀',
-      accent: 'from-rose-100 to-rose-50',
+      titleLines: [
+        projects[1]?.title?.split(' - ')[0] || 'Aura Commerce',
+        'Modern Fullstack',
+        'Online Storefront.'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'hoodie',
     },
     {
       category: 'PLAN: WORKFLOW',
-      title: projects[2]?.title || 'TaskFlow Kanban Board',
-      icon: '⚡',
-      chibi: '⭐',
-      accent: 'from-indigo-100 to-indigo-50',
+      titleLines: [
+        projects[2]?.title?.split(' - ')[0] || 'TaskFlow',
+        'Agile Team Kanban',
+        '& Productivity App.'
+      ],
+      highlightLineIndex: 2,
+      iconType: 'house',
     },
     {
       category: 'PLAN: COMMUNITY',
-      title: projects[3]?.title || 'DevPulse Tech Blog',
-      icon: '🌐',
-      chibi: '🍀',
-      accent: 'from-emerald-100 to-emerald-50',
+      titleLines: [
+        projects[3]?.title?.split(' - ')[0] || 'DevPulse',
+        'Tech Publication',
+        '& Community Blog.'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'car',
     },
   ];
 
   return (
-    <div className="relative w-full max-w-[760px] mx-auto select-none py-6">
-      
-      {/* Outer Floating Container with Depth Shadows */}
-      <div className="relative flex items-center justify-center">
+    <div className="relative w-full max-w-[820px] mx-auto select-none py-6 flex items-center justify-center">
 
-        {/* ================= MAIN NOTEBOOK / JOURNAL COVER ================= */}
+      {/* Anchor Container Sized to the Notebook with Room for Protruding Bookmarks */}
+      <div className="relative w-[300px] sm:w-[400px] lg:w-[465px] h-[540px] sm:h-[580px] lg:h-[600px] flex-shrink-0">
+
+        {/* ================= LAYER 1: BACK PAPER STACK, BINDER DIVIDERS & MESSY PAPERS ================= */}
+        {/* Realistic Book Page Stack Thickness behind bookmarks 1 & 3, but in front of bookmarks 2 & 4 */}
         <div
-          onClick={onOpenBook}
-          className="group relative w-[320px] sm:w-[420px] lg:w-[495px] h-[540px] sm:h-[580px] lg:h-[600px] rounded-3xl p-5 sm:p-6 lg:p-6.5 shadow-[0_20px_55px_-12px_rgba(65,55,120,0.45),0_8px_20px_-5px_rgba(0,0,0,0.2)] border-4 border-[#8e88c5] cursor-pointer transition-all duration-300 hover:shadow-[0_25px_65px_-10px_rgba(80,70,150,0.55)] hover:scale-[1.01] overflow-visible flex flex-col justify-between"
+          className="absolute left-[calc(100%-12px)] top-3.5 bottom-3.5 w-6 sm:w-7 rounded-r-2xl pointer-events-none z-10 shadow-sm border-y border-r border-[#d3cbb9]"
           style={{
-            backgroundColor: '#918ed9',
+            backgroundColor: '#f6f3eb',
             backgroundImage: `
-              radial-gradient(ellipse at 50% 12%, rgba(255,255,255,0.48) 0%, transparent 60%),
-              radial-gradient(circle at 82% 10%, rgba(255,255,255,0.25) 0%, transparent 40%),
-              radial-gradient(circle at 15% 90%, rgba(100,90,165,0.25) 0%, transparent 50%),
-              repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1.5px, transparent 1.5px, transparent 5px),
-              linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px),
-              linear-gradient(160deg, #a4a2ec 0%, #9593e0 35%, #8885d5 70%, #7875c6 100%)
-            `,
-            backgroundSize: '100% 100%, 100% 100%, 100% 100%, 100% 5px, 20px 20px, 20px 20px, 100% 100%'
+              repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(140,120,95,0.12) 2px, rgba(140,120,95,0.12) 3px),
+              linear-gradient(to right, #ded7c8 0%, #faf8f2 50%, #ded7c8 100%)
+            `
+          }}
+        />
+
+        {/* 1. RIGHT SIDE MESSY PAPER: Full-height Slate-Navy Folder Divider Sheet, tilted with top leaning into book */}
+        <div 
+          className="absolute left-[calc(100%-14px)] sm:left-[calc(100%-16px)] top-1 bottom-3 w-10 sm:w-13 lg:w-14 z-0 pointer-events-none select-none drop-shadow-[0_6px_16px_rgba(25,20,50,0.25)]"
+          style={{
+            transform: 'rotate(1.8deg)',
+            transformOrigin: 'bottom left',
           }}
         >
+          <div 
+            className="w-full h-full rounded-r-2xl border-y border-r border-[#2c334d] relative overflow-hidden"
+            style={{
+              backgroundColor: '#3e4566',
+              backgroundImage: `
+                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.09) 0%, transparent 60%),
+                linear-gradient(to right, #303650 0%, #3e4566 40%, #4a5278 100%)
+              `
+            }}
+          >
+            {/* Faint dashed accent border running along the right edge */}
+            <div className="absolute right-1.5 top-3 bottom-3 w-[1.5px] border-r border-dashed border-white/25" />
+            
+            {/* Top & Bottom index punch holes / scallops matching reference */}
+            <div className="absolute top-8 right-2 w-2.5 h-2.5 rounded-full bg-[#24293d] border border-white/30" />
+            <div className="absolute bottom-16 right-2 w-2.5 h-2.5 rounded-full bg-[#24293d] border border-white/30" />
+          </div>
+        </div>
+
+        {/* 2. TOP BACK PAPER: "100 Flowers to Grow This Spring" spanning 80% width on the RIGHT side */}
+        <div 
+          className="absolute -top-[28px] sm:-top-[34px] right-0 w-[80%] h-[40px] sm:h-[46px] rounded-tl-xl rounded-tr-3xl pointer-events-none select-none shadow-[0_2px_8px_rgba(50,40,90,0.12)] border-t border-x border-[#c8c4df]"
+          style={{
+            zIndex: 15,
+            backgroundColor: '#eeebf6',
+            backgroundImage: `
+              repeating-linear-gradient(to bottom, transparent 0px, transparent 6px, rgba(140,130,175,0.18) 6px, rgba(140,130,175,0.18) 7px)
+            `
+          }}
+        >
+          <div className="pt-1.5 px-4 sm:px-6">
+            <span 
+              className="text-[9px] sm:text-[10.5px] font-bold text-[#645e88]/70 tracking-wider whitespace-nowrap block"
+              style={{ fontFamily: "'Caveat', 'Comic Sans MS', cursive, sans-serif" }}
+            >
+              100 Flowers to Grow This Spring
+            </span>
+          </div>
+        </div>
+
+        {/* 3. TOP WHITE MEMO NOTES PAPER: 40% width on the RIGHT side, tilted at angle with left corner tucked into book */}
+        <div 
+          className="absolute pointer-events-none select-none drop-shadow-[0_4px_10px_rgba(40,30,80,0.15)]"
+          style={{ 
+            zIndex: 20,
+            left: '52%',
+            width: '40%',
+            top: '1px',
+            transform: 'rotate(-11deg)',
+            transformOrigin: '0 0',
+          }}
+        >
+          <div 
+            className="w-full h-[76px] sm:h-[86px] rounded-t-sm border border-[#e0d8c3] flex flex-col justify-start overflow-hidden"
+            style={{
+              backgroundColor: '#fffdf9',
+              backgroundImage: `
+                repeating-linear-gradient(to bottom, transparent 0px, transparent 13px, rgba(190,180,165,0.3) 13px, rgba(190,180,165,0.3) 14px)
+              `
+            }}
+          >
+            {/* Top decorative header aligned to the right where the paper sticks out */}
+            <div className="w-full pt-1 px-2.5 sm:px-3 flex items-center justify-end gap-1.5">
+              <span 
+                className="text-[7.5px] sm:text-[8.5px] font-bold tracking-wider text-[#7d7060] uppercase"
+                style={{ fontFamily: "'Courier New', Courier, monospace" }}
+              >
+                MEMO ✦ NOTES
+              </span>
+              <span className="text-[6.5px] font-semibold text-[#a89d8d]">№01</span>
+            </div>
+          </div>
+        </div>
+
+        {/* ================= LAYER 2: 4 TICKET BOOKMARKS (ALTERNATING DEPTH & ANGLES) ================= */}
+        {/* Bookmarks 2 & 4 are tucked behind the white paper stack (z-5), Bookmarks 1 & 3 sit in front (z-20) */}
+        {/* Bookmark 2 is tilted downwards (3deg), Bookmark 3 is tilted upwards (-3deg) */}
+        <div className="absolute left-[calc(100%-36px)] sm:left-[calc(100%-40px)] lg:left-[calc(100%-44px)] top-12 sm:top-14 bottom-14 flex flex-col justify-between w-[190px] sm:w-[240px] lg:w-[275px] pointer-events-none">
+          {tabs.map((tab, idx) => {
+            const isBehindPaper = idx === 1 || idx === 3;
+            // Bookmark 2 (idx 1) tilted downwards, Bookmark 3 (idx 2) tilted upwards
+            const rotationTransform = 
+              idx === 1 ? 'rotate(3.2deg)' :
+              idx === 2 ? 'rotate(-3.2deg)' : 'none';
+
+            return (
+              <div
+                key={idx}
+                className="relative pointer-events-auto transition-transform duration-300"
+                style={{ 
+                  zIndex: isBehindPaper ? 5 : 20,
+                  transform: rotationTransform,
+                  transformOrigin: 'left center',
+                }}
+              >
+                <BookmarkTicket
+                  category={tab.category}
+                  titleLines={tab.titleLines}
+                  highlightLineIndex={tab.highlightLineIndex}
+                  iconType={tab.iconType}
+                  showChibi={idx === 1}
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                    if (onSelectTab) onSelectTab(idx);
+                    else if (onOpenBook) onOpenBook();
+                  }}
+                />
+              </div>
+            );
+          })}
+        </div>
+
+
+        {/* ================= LAYER 3: MAIN NOTEBOOK FRONT COVER (z-30, SITS IN FRONT OVER ALL BOOKMARKS) ================= */}
+        <div
+          onClick={onOpenBook}
+          className="group relative w-full h-full rounded-3xl p-5 sm:p-6 lg:p-6.5 shadow-[0_22px_60px_-12px_rgba(40,30,95,0.48),0_8px_20px_-5px_rgba(0,0,0,0.22)] cursor-pointer transition-all duration-300 hover:shadow-[0_28px_70px_-10px_rgba(55,45,125,0.58)] overflow-visible flex flex-col justify-between z-30"
+          style={{
+            backgroundColor: '#7c77c9',
+            backgroundImage: `
+              radial-gradient(ellipse at 50% 12%, rgba(255,255,255,0.38) 0%, transparent 55%),
+              radial-gradient(circle at 85% 20%, rgba(230,225,255,0.25) 0%, transparent 45%),
+              radial-gradient(circle at 20% 85%, rgba(60,50,115,0.4) 0%, transparent 60%),
+              linear-gradient(175deg, #a49fee 0%, #8e89dd 24%, #7873cb 52%, #625cb8 78%, #4f499c 100%)
+            `
+          }}
+        >
+          {/* ================= AUTHENTIC KERTAS BUFFALO EMBOSSED GRAIN TEXTURE ================= */}
+          <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none z-0">
+            <svg className="w-full h-full opacity-35 mix-blend-overlay">
+              <filter id="buffaloGrainFilter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" result="noise" />
+                <feDiffuseLighting in="noise" lightingColor="#ffffff" surfaceScale="1.2" result="light">
+                  <feDistantLight azimuth="45" elevation="55" />
+                </feDiffuseLighting>
+                <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+              </filter>
+              <rect width="100%" height="100%" filter="url(#buffaloGrainFilter)" fill="#8e89cf" />
+            </svg>
+          </div>
+
           {/* Subtle Spine Texture / Left Crease */}
           <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-8 bg-gradient-to-r from-black/15 via-black/5 to-transparent rounded-l-[22px] pointer-events-none" />
           <div className="absolute left-5 sm:left-7 top-0 bottom-0 w-[1.5px] bg-white/25 pointer-events-none" />
@@ -74,12 +257,12 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
               className="text-3xl font-black text-white uppercase tracking-widest -rotate-90 whitespace-nowrap"
               style={{ fontFamily: "'Impact', 'Arial Black', sans-serif" }}
             >
-              LOVE &amp; DEEPSPACE
+              Works &amp; Achievements
             </span>
           </div>
 
-          {/* Top Paperclip (SVG) */}
-          <div className="absolute -top-3.5 left-24 sm:left-32 z-30 pointer-events-none drop-shadow-md">
+          {/* Top Paperclip (SVG) - clips the right-side memo paper */}
+          <div className="absolute -top-3.5 right-20 sm:right-28 z-40 pointer-events-none drop-shadow-md">
             <svg width="28" height="48" viewBox="0 0 28 48" fill="none">
               <path
                 d="M 8 18 L 8 36 C 8 41 12 45 17 45 C 22 45 26 41 26 36 L 26 12 C 26 6 21 2 15 2 C 9 2 4 6 4 12 L 4 38"
@@ -98,7 +281,7 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
           </div>
 
           {/* Top Circular Stamp / Sticker - "100 Flowers to Grow" */}
-          <div className="absolute -top-2.5 -left-2.5 sm:-left-3 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/90 p-1 shadow-md border-2 border-dashed border-purple-300 rotate-[-12deg] flex items-center justify-center z-20 pointer-events-none">
+          <div className="absolute -top-2.5 -left-2.5 sm:-left-3 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/90 p-1 shadow-md border-2 border-dashed border-purple-300 rotate-[-12deg] flex items-center justify-center z-40 pointer-events-none">
             <div className="w-full h-full rounded-full bg-purple-100 flex flex-col items-center justify-center text-center p-0.5">
               <span className="text-[14px]">🌸</span>
               <span className="text-[7px] font-black tracking-tighter text-purple-700 leading-none">SPRING</span>
@@ -111,10 +294,18 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
             <span className="text-lg">★</span>
           </div>
 
-          {/* ================= TITLE: "Projects to Fall For" (Puffy 3D Bubble Text) ================= */}
+          {/* ================= TITLE: "Projects to Fall For" (Puffy 3D Bubble Text with Rich Drop Shadow) ================= */}
           <div className="pt-2 sm:pt-4 pb-2 text-center relative z-10">
-            <svg viewBox="0 0 340 110" className="w-full max-w-[310px] sm:max-w-[350px] mx-auto drop-shadow-[0_4px_10px_rgba(95,85,150,0.18)]">
+            <svg 
+              viewBox="0 0 340 110" 
+              className="w-full max-w-[310px] sm:max-w-[350px] mx-auto filter drop-shadow-[0_12px_20px_rgba(25,16,60,0.55)] drop-shadow-[0_4px_6px_rgba(20,10,45,0.4)]"
+            >
               <defs>
+                {/* SVG Puffy Drop Shadow Filter */}
+                <filter id="puffyTitleShadow" x="-20%" y="-20%" width="150%" height="160%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="6" floodColor="#1a0f40" floodOpacity="0.65" />
+                  <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#10062a" floodOpacity="0.45" />
+                </filter>
                 {/* Yellow Butter Gradient */}
                 <linearGradient id="bubbleYellow" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#ffffff" />
@@ -129,64 +320,24 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
                 </linearGradient>
               </defs>
 
-              {/* Line 1: "Projects to" */}
-              <g>
-                {/* 3D Extrude layer */}
+              {/* Title: "My Highlights" */}
+              <g filter="url(#puffyTitleShadow)">
+                {/* Deep Drop Shadow Base layer */}
                 <text
                   x="170"
-                  y="46"
+                  y="95"
                   textAnchor="middle"
                   fontFamily="'Comic Sans MS', 'Fredoka', 'Quicksand', sans-serif"
                   fontWeight="900"
-                  fontSize="38"
-                  fill="url(#bubbleShadow)"
-                  stroke="#7c4711"
-                  strokeWidth="6"
+                  fontSize="51"
+                  fill="#2c1404"
+                  stroke="#2c1404"
+                  strokeWidth="8"
                   strokeLinejoin="round"
+                  opacity="0.4"
                 >
-                  Projects to
+                  My Highlights
                 </text>
-                {/* White Outline Cushion */}
-                <text
-                  x="170"
-                  y="43"
-                  textAnchor="middle"
-                  fontFamily="'Comic Sans MS', 'Fredoka', 'Quicksand', sans-serif"
-                  fontWeight="900"
-                  fontSize="38"
-                  fill="#ffffff"
-                  stroke="#ffffff"
-                  strokeWidth="5"
-                  strokeLinejoin="round"
-                >
-                  Projects to
-                </text>
-                {/* Main Yellow Body */}
-                <text
-                  x="170"
-                  y="42"
-                  textAnchor="middle"
-                  fontFamily="'Comic Sans MS', 'Fredoka', 'Quicksand', sans-serif"
-                  fontWeight="900"
-                  fontSize="38"
-                  fill="url(#bubbleYellow)"
-                  stroke="#78350f"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                >
-                  Projects to
-                </text>
-                {/* Cute Heart in letter 'o' */}
-                <path
-                  d="M 288 30 C 288 28 290 26 292 26 C 294 26 295 28 295 30 C 295 33 292 35 292 35 C 292 35 289 33 289 30 Z"
-                  fill="#facc15"
-                  stroke="#854d0e"
-                  strokeWidth="0.8"
-                />
-              </g>
-
-              {/* Line 2: "Fall For" */}
-              <g>
                 {/* 3D Extrude layer */}
                 <text
                   x="170"
@@ -194,13 +345,13 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
                   textAnchor="middle"
                   fontFamily="'Comic Sans MS', 'Fredoka', 'Quicksand', sans-serif"
                   fontWeight="900"
-                  fontSize="48"
+                  fontSize="51"
                   fill="url(#bubbleShadow)"
                   stroke="#7c4711"
                   strokeWidth="7"
                   strokeLinejoin="round"
                 >
-                  Fall For
+                  My Highlights
                 </text>
                 {/* White Outline Cushion */}
                 <text
@@ -209,13 +360,13 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
                   textAnchor="middle"
                   fontFamily="'Comic Sans MS', 'Fredoka', 'Quicksand', sans-serif"
                   fontWeight="900"
-                  fontSize="48"
+                  fontSize="51"
                   fill="#ffffff"
                   stroke="#ffffff"
                   strokeWidth="6"
                   strokeLinejoin="round"
                 >
-                  Fall For
+                  My Highlights
                 </text>
                 {/* Main Yellow Body */}
                 <text
@@ -224,13 +375,13 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
                   textAnchor="middle"
                   fontFamily="'Comic Sans MS', 'Fredoka', 'Quicksand', sans-serif"
                   fontWeight="900"
-                  fontSize="48"
+                  fontSize="51"
                   fill="url(#bubbleYellow)"
                   stroke="#78350f"
                   strokeWidth="1.8"
                   strokeLinejoin="round"
                 >
-                  Fall For
+                  My Highlights
                 </text>
                 {/* Yellow Heart Accents */}
                 <path
@@ -249,20 +400,14 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
             </svg>
           </div>
 
-          {/* Subtitle Banner Pill: "A Beautiful Day / Selected Works" */}
-          <div className="flex justify-center -mt-1 mb-3">
-            <div className="inline-flex items-center gap-2 bg-white/95 px-3 sm:px-4 py-1 rounded-full shadow-sm border border-purple-200/60 backdrop-blur-xs">
-              <span className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center text-xs shadow-xs">
-                ✨
-              </span>
-              <span className="font-bold text-xs sm:text-sm text-purple-700 tracking-wide font-mono">
-                A Beautiful Build • Selected Works
-              </span>
-            </div>
-          </div>
-
           {/* ================= MAIN GINGHAM PHOTO FRAME ================= */}
           <div className="relative mx-auto w-[240px] sm:w-[275px] md:w-[295px] aspect-[1/0.92] rounded-3xl bg-amber-50 p-2 sm:p-2.5 shadow-xl border-2 border-white/80 rotate-[-1deg] z-10 my-auto">
+            {/* Torn Washi Masking Tape 1 - Top Center: Sticks frame top to cover */}
+            <WashiTape className="absolute -top-3 left-1/2 -translate-x-1/2 w-[80px] sm:w-[96px] h-[20px] sm:h-[24px] z-30 rotate-[1.5deg]" variant="white" />
+
+            {/* Torn Washi Masking Tape 2 - Bottom Right: Diagonally tapes corner to cover */}
+            <WashiTape className="absolute -bottom-2.5 -right-2.5 w-[70px] sm:w-[84px] h-[18px] sm:h-[22px] z-30 rotate-[-35deg]" variant="yellow" />
+
             {/* Gingham / Plaid Pattern Background */}
             <div
               className="w-full h-full rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden shadow-inner border border-amber-200/60"
@@ -274,12 +419,6 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
                 `
               }}
             >
-              {/* Masking Tape - Top Center */}
-              <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-stone-100/85 border border-stone-300/60 backdrop-blur-xs rotate-[1.5deg] shadow-xs pointer-events-none z-20" />
-
-              {/* Masking Tape - Bottom Right */}
-              <div className="absolute -bottom-2 -right-2 w-16 h-4.5 bg-amber-200/75 border border-amber-300/50 backdrop-blur-xs rotate-[-35deg] shadow-xs pointer-events-none z-20" />
-
               {/* Real Photo: meai.png (Wahda with Camera) */}
               <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center justify-center">
                 <img
@@ -303,57 +442,37 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
             </div>
           </div>
 
-          {/* ================= BOTTOM LEFT FLORAL LAVENDER SPRIG ================= */}
-          <div className="absolute -bottom-2 -left-2 sm:-left-3 z-30 pointer-events-none">
-            <svg width="84" height="96" viewBox="0 0 90 100" fill="none" className="drop-shadow-md">
-              {/* Green stems and leaves */}
-              <path d="M 30 95 C 32 75 35 55 40 25" stroke="#4ade80" strokeWidth="2.4" strokeLinecap="round" />
-              <path d="M 30 95 C 26 78 20 62 16 45" stroke="#4ade80" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M 32 75 C 40 70 48 72 52 70" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" />
-              <path d="M 28 65 C 18 60 12 62 8 60" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" />
-
-              {/* Lavender Purple Flower Petals */}
-              <ellipse cx="40" cy="24" rx="4" ry="7" fill="#a855f7" />
-              <ellipse cx="36" cy="32" rx="4" ry="6" fill="#c084fc" />
-              <ellipse cx="44" cy="34" rx="4" ry="6" fill="#9333ea" />
-              <ellipse cx="38" cy="42" rx="4.5" ry="7" fill="#a855f7" />
-              <ellipse cx="45" cy="46" rx="4" ry="6" fill="#c084fc" />
-
-              <ellipse cx="16" cy="44" rx="3.5" ry="6" fill="#a855f7" />
-              <ellipse cx="12" cy="52" rx="3.5" ry="5.5" fill="#c084fc" />
-              <ellipse cx="20" cy="54" rx="3.5" ry="5.5" fill="#9333ea" />
-
-              {/* Checkered Grid Washi Tape holding the flower */}
-              <g transform="translate(14, 76) rotate(-10)">
-                <rect
-                  x="0"
-                  y="0"
-                  width="44"
-                  height="16"
-                  fill="#ffffff"
-                  fillOpacity="0.88"
-                  stroke="#cbd5e1"
-                  strokeWidth="0.8"
-                />
-                {/* Washi Grid Lines */}
-                <line x1="11" y1="0" x2="11" y2="16" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 2" />
-                <line x1="22" y1="0" x2="22" y2="16" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 2" />
-                <line x1="33" y1="0" x2="33" y2="16" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 2" />
-                <line x1="0" y1="8" x2="44" y2="8" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 2" />
-              </g>
-            </svg>
+          {/* ================= BOTTOM LEFT DAISY BOUQUET (OVERLAPPING PHOTO FRAME) ================= */}
+          <div className="absolute bottom-4 sm:bottom-8 md:bottom-10 -left-8 sm:-left-12 md:-left-14 w-[280px] sm:w-[330px] md:w-[370px] z-30 pointer-events-none select-none origin-bottom-left rotate-[18deg]">
+            <img
+              src="/images/daisy.svg"
+              alt="Daisy Bouquet"
+              className="w-full h-auto object-contain drop-shadow-[0_10px_25px_rgba(40,30,70,0.35)]"
+            />
+            {/* Washi Masking Tape taping the bouquet stems down to the cover */}
+            <WashiTape className="absolute bottom-8 left-10 sm:left-14 w-[95px] sm:w-[115px] h-[24px] sm:h-[28px] z-40 -rotate-[15deg]" variant="white" />
           </div>
 
-          {/* Bottom Branding Tag: "LOVE AND CODE" & copyright */}
-          <div className="absolute bottom-2 left-0 right-0 text-center pointer-events-none">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-black tracking-widest text-white/80 uppercase">
-              <span>✦</span>
-              <span>DEV &amp; DESIGN</span>
-              <span>✦</span>
-            </div>
-            <p className="text-[8px] text-white/50 tracking-wider font-mono">
-              © 2026 WAHDA ADELLA. ALL WORKS CRAFTED.
-            </p>
+          {/* ================= 3 EMBOSSED HORIZONTAL LINES AT BOTTOM OF COVER (MATCHING REFERENCE) ================= */}
+          <div className="absolute bottom-5 sm:bottom-6 left-6 sm:left-8 right-6 sm:right-8 flex flex-col gap-1.5 pointer-events-none z-10">
+            {/* Line 1 */}
+            <div className="w-full h-[1.5px] bg-black/25 shadow-[0_1px_0_rgba(255,255,255,0.25)] rounded-full" />
+            {/* Line 2 */}
+            <div className="w-full h-[1.5px] bg-black/25 shadow-[0_1px_0_rgba(255,255,255,0.25)] rounded-full" />
+            {/* Line 3 */}
+            <div className="w-full h-[1.5px] bg-black/25 shadow-[0_1px_0_rgba(255,255,255,0.25)] rounded-full" />
+          </div>
+
+          {/* Bottom Watermark: "LOVE AND DEEPSPACE  ×  ☼" matching reference */}
+          <div className="absolute bottom-1 sm:bottom-1.5 left-0 right-0 flex items-center justify-center gap-3 pointer-events-none z-10 select-none opacity-40">
+            <span 
+              className="text-[7px] sm:text-[8px] font-bold text-white tracking-[0.25em] uppercase"
+              style={{ fontFamily: "'Cinzel', 'Trajan Pro', serif, sans-serif" }}
+            >
+              Love and Deepspace
+            </span>
+            <span className="text-[9px] text-white">×</span>
+            <span className="text-[9px] text-white">☼</span>
           </div>
 
           {/* Interactive Floating "Click to Open Book" Hint Badge */}
@@ -362,51 +481,6 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
             <span>Click to Open Book 📖</span>
           </div>
 
-        </div>
-
-        {/* ================= TICKET TABS STICKING OUT ON THE RIGHT ================= */}
-        {/* Layered behind/beside the book cover edge */}
-        <div className="absolute -right-16 sm:-right-24 md:-right-36 top-10 sm:top-14 bottom-12 flex flex-col justify-between z-0 w-44 sm:w-56 md:w-64 pointer-events-auto">
-          {tabs.map((tab, idx) => (
-            <div
-              key={idx}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onSelectTab) onSelectTab(idx);
-                else if (onOpenBook) onOpenBook();
-              }}
-              className="group/tab relative flex items-center cursor-pointer transition-all duration-300 hover:translate-x-2.5 drop-shadow-md"
-              style={{
-                marginTop: idx === 0 ? 0 : '8px'
-              }}
-            >
-              {/* Ticket Tab Body with Concave Cutout Notches */}
-              <div className="relative w-full bg-gradient-to-r from-purple-100 via-white to-purple-50 hover:to-amber-50 rounded-r-2xl py-2 sm:py-2.5 px-3 sm:px-4 border-y border-r border-purple-200 shadow-sm flex items-center justify-between">
-                
-                {/* Left concave ticket notch */}
-                <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#8885d5] border-r border-purple-300 pointer-events-none" />
-
-                {/* Right concave ticket notch */}
-                <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#dce9fc] border-l border-purple-200 pointer-events-none" />
-
-                {/* Left Content */}
-                <div className="flex-1 pr-2">
-                  <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-black text-purple-600 tracking-wider uppercase">
-                    <span>{tab.icon}</span>
-                    <span>{tab.category}</span>
-                  </div>
-                  <h4 className="text-[11px] sm:text-xs font-bold text-slate-800 line-clamp-1 group-hover/tab:text-purple-900 transition-colors">
-                    {tab.title}
-                  </h4>
-                </div>
-
-                {/* Chibi Mini Mascot Sticker on Ticket corner */}
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-purple-100 border border-purple-300/80 shadow-xs flex items-center justify-center text-sm sm:text-base flex-shrink-0 group-hover/tab:scale-110 group-hover/tab:rotate-12 transition-transform">
-                  {tab.chibi}
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
 
       </div>

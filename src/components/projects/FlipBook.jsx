@@ -107,16 +107,12 @@ export default function FlipBook({ projects = [] }) {
             {/* RIGHT SIDE: THE CLOSED SCRAPBOOK BOOK (Tightly paired) */}
             {/* ---------------------------------------------------- */}
             <div className="flex justify-center flex-shrink-0 cursor-pointer group relative z-20">
-              <motion.div
-                whileHover={{ rotateY: -6, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-                style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
+              <div
                 onClick={() => handleOpenToProject(0)}
                 className="relative"
               >
-                {/* Realistic Book Thickness / Stack Shadow */}
-                <div className="absolute inset-x-4 -bottom-4 h-8 bg-black/35 rounded-3xl blur-xl pointer-events-none" />
-                <div className="absolute right-1 sm:right-3 top-3 bottom-1 w-5 bg-gradient-to-r from-stone-300 via-stone-100 to-stone-300 rounded-r-xl shadow-md border-y border-r border-stone-400 pointer-events-none" />
+                {/* Realistic Book Shadow */}
+                <div className="absolute inset-x-8 -bottom-3 h-8 bg-black/30 rounded-3xl blur-xl pointer-events-none" />
 
                 {/* The Scrapbook Cover with meai.png and 4 ticket tabs */}
                 <ScrapbookCover
@@ -124,7 +120,7 @@ export default function FlipBook({ projects = [] }) {
                   onSelectTab={(idx) => handleOpenToProject(idx)}
                   projects={projects}
                 />
-              </motion.div>
+              </div>
             </div>
 
           </motion.div>
