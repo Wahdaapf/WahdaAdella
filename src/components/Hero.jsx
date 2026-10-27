@@ -5,7 +5,7 @@ import { ChevronRight, ArrowDown, FileText } from 'lucide-react';
 export default function Hero() {
   return (
     <section
-      id="hero"
+      id="home"
       className="relative min-h-[100dvh] flex flex-col justify-center items-center pt-14 pb-4 px-3 sm:px-6 bg-[#edf3f0] overflow-x-hidden select-none"
     >
       {/* Decorative Dotted Curves Background */}

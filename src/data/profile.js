@@ -17,7 +17,7 @@ export const profileData = {
     ]
   },
   contact: {
-    email: "wahda.adella@example.com",
+    email: "wahdaadella.ba@gmail.com",
     phone: "+62 812-3456-7890",
     location: "Indonesia",
     availability: "Available for Internships & Projects",
