@@ -1,0 +1,523 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6edda" />
+      <stop offset="60%" stop-color="#f3e5c9" />
+      <stop offset="100%" stop-color="#edd9b6" />
+    </linearGradient>
+
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#148e8a" />
+      <stop offset="50%" stop-color="#159894" />
+      <stop offset="100%" stop-color="#11807c" />
+    </linearGradient>
+
+    <!-- Drop Shadow for Badge -->
+    <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- ================= 1. SKY / UPPER SURFACE LAYER ================= -->
+  <rect x="0" y="0" width="1440" height="380" fill="url(#skyGrad)" />
+
+  <!-- Subtle sky warmth texture / sun tint -->
+  <circle cx="1320" cy="40" r="140" fill="#fcf6ea" opacity="0.4" style="filter: blur();" />
+
+  <!-- ================= 2. THE UNDERWATER TEAL LAYER ================= -->
+  <!-- Starts right below the craggy underside of the soil line -->
+  <path
+    d="M 0,140
+       Q 60,135 120,138
+       T 240,142
+       Q 320,130 400,135
+       T 560,132
+       Q 680,144 780,136
+       T 960,140
+       C 970,140 985,150 990,190
+       C 995,245 1075,255 1105,245
+       C 1135,235 1145,190 1150,145
+       Q 1220,140 1300,138
+       T 1440,135
+       L 1440,380
+       L 0,380
+       Z"
+    fill="url(#waterGrad)"
+  />
+
+  <!-- ================= 3. DARK BROWN SOIL and SILHOUETTE HORIZON ================= -->
+  <!-- Top surface ground silhouette + dugout pocket + botanical silhouettes -->
+  <g fill="#2b1a11">
+    <!-- Main soil ground mass with craggy bottom and rolling top -->
+    <path
+      d="M 0,118
+         
+         L 15,116 L 18,102 L 21,115
+         L 32,114 L 35,96 L 39,114
+         L 52,112 L 55,88 L 59,113
+         L 70,115 L 75,98 L 78,114
+         L 95,113 L 98,104 L 102,112
+         
+         L 130,111 L 134,92 L 138,112
+         L 155,113 L 158,100 L 163,111
+         L 180,112 L 184,95 L 188,110
+         L 210,112 L 214,103 L 218,110
+         L 245,108 L 249,94 L 253,109
+         L 280,110 L 285,99 L 290,108
+         
+         Q 340,105 380,108
+         L 410,106 L 413,92 L 417,105
+         L 435,104 L 439,88 L 443,105
+         L 460,105 L 464,96 L 468,105
+         L 490,106 L 493,90 L 498,104
+         Q 560,102 610,106
+         L 640,108 L 643,95 L 647,107
+         L 680,106 L 684,98 L 688,106
+         
+         Q 740,108 800,114
+         L 830,115 L 833,102 L 838,114
+         L 860,115 L 864,106 L 868,114
+         Q 920,116 960,122
+         
+         C 972,125 982,150 985,190
+         C 990,248 1070,258 1105,248
+         C 1140,238 1150,185 1155,135
+         
+         L 1165,114 L 1170,98 L 1174,113
+         L 1195,112 L 1200,94 L 1205,111
+         L 1230,110 L 1235,90 L 1240,110
+         Q 1270,110 1300,108
+         L 1335,107 L 1340,96 L 1345,108
+         L 1380,109 L 1385,95 L 1390,108
+         L 1410,108 L 1415,92 L 1420,107
+         L 1440,108
+         
+         L 1440,135
+         
+         Q 1300,138 1220,140
+         C 1150,145 1140,190 1110,238
+         C 1075,250 998,242 990,192
+         C 985,152 970,140 960,140
+         T 780,136
+         Q 680,144 560,132
+         T 400,135
+         Q 320,130 240,142
+         T 120,138
+         Q 60,135 0,140
+         Z"
+    />
+
+    <!-- ================= BOTANICAL SILHOUETTES ON TOP OF GROUND ================= -->
+    
+    <!-- Far Left: Tall seed-pod plant stalks -->
+    <!-- Stalk 1 -->
+    <path d="M 40,114 Q 38,70 36,35" stroke="#2b1a11" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    <circle cx="36" cy="35" r="4.5" />
+    <circle cx="37" cy="45" r="4" />
+    <circle cx="37" cy="55" r="4" />
+    <circle cx="38" cy="65" r="4" />
+    <circle cx="39" cy="76" r="3.5" />
+    <circle cx="40" cy="88" r="3.5" />
+    <circle cx="41" cy="99" r="3.5" />
+
+    <!-- Stalk 2 -->
+    <path d="M 58,113 Q 59,75 60,42" stroke="#2b1a11" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    <ellipse cx="60" cy="42" rx="3.5" ry="5" />
+    <ellipse cx="60" cy="53" rx="3.5" ry="4.5" />
+    <ellipse cx="59" cy="64" rx="3.5" ry="4.5" />
+    <ellipse cx="59" cy="76" rx="3.5" ry="4.5" />
+    <ellipse cx="58" cy="88" rx="3" ry="4" />
+
+    <!-- Stalk 3 (Fern-like leaves) -->
+    <path d="M 75,114 Q 76,80 77,50" stroke="#2b1a11" stroke-width="2" fill="none" />
+    <path d="M 76,85 Q 85,82 88,86 M 76,73 Q 86,70 89,74 M 76,61 Q 84,58 87,62" stroke="#2b1a11" stroke-width="1.8" fill="none" stroke-linecap="round" />
+    <path d="M 76,85 Q 67,82 64,86 M 76,73 Q 66,70 63,74 M 76,61 Q 68,58 65,62" stroke="#2b1a11" stroke-width="1.8" fill="none" stroke-linecap="round" />
+
+    <!-- Wildflower / Dandelion at x ≈ 200 -->
+    <path d="M 205,110 Q 206,85 208,68" stroke="#2b1a11" stroke-width="1.8" fill="none" stroke-linecap="round" />
+    <!-- Flower star head -->
+    <g transform="translate(208, 68)">
+      <circle cx="0" cy="0" r="3" />
+      <line x1="0" y1="-7" x2="0" y2="7" stroke="#2b1a11" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="-7" y1="0" x2="7" y2="0" stroke="#2b1a11" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="-5" y1="-5" x2="5" y2="5" stroke="#2b1a11" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="-5" y1="5" x2="5" y2="-5" stroke="#2b1a11" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Center Grass Tufts (spiky blades) -->
+    <path d="M 520,105 L 515,68 L 522,105 M 526,105 L 528,62 L 531,105 M 535,105 L 542,70 L 538,105" stroke="#2b1a11" stroke-width="2" stroke-linecap="round" />
+    <path d="M 620,106 L 616,74 L 623,106 M 628,106 L 634,65 L 633,106 M 638,106 L 646,78 L 642,106" stroke="#2b1a11" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Wildflower at x ≈ 720 -->
+    <path d="M 724,107 Q 723,88 722,72" stroke="#2b1a11" stroke-width="1.6" fill="none" />
+    <circle cx="722" cy="72" r="3" />
+    <circle cx="718" cy="68" r="2" />
+    <circle cx="726" cy="68" r="2" />
+    <circle cx="722" cy="65" r="2" />
+    <circle cx="718" cy="76" r="2" />
+    <circle cx="726" cy="76" r="2" />
+
+    <!-- Snail / Little critter beside badge at x ≈ 925 -->
+    <g transform="translate(915, 96)">
+      <!-- Snail shell spiral -->
+      <circle cx="16" cy="12" r="8" fill="#2b1a11" />
+      <path d="M 8,17 C 8,17 18,18 26,17 C 28,17 30,15 29,13 C 28,12 26,13 25,13" fill="#2b1a11" />
+      <!-- Antennas -->
+      <line x1="28" y1="13" x2="31" y2="9" stroke="#2b1a11" stroke-width="1.2" stroke-linecap="round" />
+      <line x1="29" y1="14" x2="33" y2="12" stroke="#2b1a11" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    <!-- Botanical flower with dandelion puff at x ≈ 945 -->
+    <path d="M 948,116 Q 950,85 946,55" stroke="#2b1a11" stroke-width="1.8" fill="none" stroke-linecap="round" />
+    <circle cx="946" cy="55" r="5" />
+    <path d="M 946,50 L 946,45 M 941,53 L 936,50 M 951,53 L 956,50 M 943,58 L 938,62 M 949,58 L 954,62" stroke="#2b1a11" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Curved stem with leaf at x ≈ 1180 -->
+    <path d="M 1178,114 Q 1185,80 1205,52" stroke="#2b1a11" stroke-width="2" fill="none" stroke-linecap="round" />
+    <circle cx="1205" cy="52" r="4" />
+    <path d="M 1182,90 Q 1195,85 1198,75 Q 1188,78 1182,90 Z" />
+    <path d="M 1190,75 Q 1205,70 1210,60 Q 1200,64 1190,75 Z" />
+
+    <!-- Vintage Botanical Mushroom on Right at x ≈ 1330 -->
+    <g transform="translate(1300, 52)">
+      <!-- Mushroom cap -->
+      <path
+        d="M 10,48
+           C 10,22 28,6 50,6
+           C 72,6 90,22 90,48
+           C 85,50 75,52 50,52
+           C 25,52 15,50 10,48 Z"
+        fill="#2b1a11"
+      />
+      <!-- Cap details / spots (carved in cream) -->
+      <ellipse cx="32" cy="22" rx="4" ry="2.5" fill="#f4ebd9" opacity="0.8" />
+      <ellipse cx="56" cy="18" rx="5" ry="3" fill="#f4ebd9" opacity="0.8" />
+      <ellipse cx="72" cy="28" rx="3.5" ry="2.5" fill="#f4ebd9" opacity="0.8" />
+      <ellipse cx="22" cy="35" rx="3" ry="2" fill="#f4ebd9" opacity="0.8" />
+      <!-- Gills under cap -->
+      <path d="M 16,48 Q 50,46 84,48" stroke="#f4ebd9" stroke-width="1.5" fill="none" opacity="0.7" />
+      <path d="M 22,48 L 26,45 M 34,49 L 36,44 M 46,50 L 46,44 M 58,50 L 56,44 M 68,49 L 66,45 M 76,48 L 74,45" stroke="#f4ebd9" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+      <!-- Mushroom stem -->
+      <path
+        d="M 38,51
+           C 36,65 34,70 32,80
+           L 66,80
+           C 64,70 62,65 60,51 Z"
+        fill="#2b1a11"
+      />
+      <!-- Stem texture lines -->
+      <path d="M 44,56 Q 43,68 42,76 M 54,56 Q 55,68 56,76" stroke="#f4ebd9" stroke-width="1" opacity="0.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- ================= 4. WHITE HAND-DRAWN UNDERWATER ILLUSTRATIONS ================= -->
+  <g stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- ===== LEFT BOTTOM SEAWEED / KELP (x ≈ 15 - 90, y ≈ 310 - 380) ===== -->
+    <g transform="translate(15, 290)">
+      <!-- Left frond -->
+      <path d="M 12,90 C 8,60 4,40 18,15 C 22,35 24,60 22,90" fill="#ffffff" fill-opacity="0.12" stroke-width="2" />
+      <path d="M 14,75 L 19,72 M 12,60 L 18,57 M 11,45 L 17,42 M 12,30 L 16,28" stroke-width="1.3" />
+      
+      <!-- Center tall wavy frond -->
+      <path d="M 35,90 C 25,50 35,30 45,5 C 50,30 45,60 48,90" fill="#ffffff" fill-opacity="0.12" stroke-width="2" />
+      <path d="M 34,80 L 42,75 M 33,65 L 41,60 M 35,50 L 42,45 M 38,35 L 43,30 M 41,20 L 45,16" stroke-width="1.3" />
+
+      <!-- Right frond -->
+      <path d="M 60,90 C 65,65 75,45 68,22 C 60,40 55,65 52,90" fill="#ffffff" fill-opacity="0.12" stroke-width="2" />
+      <path d="M 58,78 L 64,74 M 60,62 L 67,58 M 62,48 L 68,44 M 63,35 L 68,32" stroke-width="1.3" />
+    </g>
+
+    <!-- ===== THE ICONIC HAND-DRAWN SKETCH FISH (x ≈ 150 - 270, y ≈ 250 - 330) ===== -->
+    <g transform="translate(140, 240)">
+      <!-- Fish Body Outline -->
+      <path
+        d="M 22,50
+           C 15,48 5,52 0,55
+           C 5,58 14,60 22,58
+           C 35,68 65,75 105,72
+           C 125,70 142,60 152,56
+           
+           L 175,70 L 168,54 L 178,42 L 152,48
+           C 138,42 115,32 90,32
+           C 60,32 38,40 22,50 Z"
+        stroke-width="2.6"
+        fill="#ffffff"
+        fill-opacity="0.08"
+      />
+
+      <!-- Fish Snout and Mouth detail -->
+      <path d="M 0,55 C 6,53 14,53 18,54" stroke-width="2" />
+      <!-- Eye -->
+      <circle cx="28" cy="48" r="4.5" stroke-width="2" />
+      <circle cx="28" cy="48" r="2" fill="#ffffff" />
+
+      <!-- Gill Arch -->
+      <path d="M 45,42 C 48,50 48,58 44,65" stroke-width="2.2" />
+
+      <!-- Dorsal Fin (Top) with texture rays -->
+      <path d="M 85,32 C 95,18 112,14 116,28" stroke-width="2" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 92,30 L 96,22 M 99,28 L 103,20 M 106,29 L 109,22" stroke-width="1.3" />
+
+      <!-- Ventral / Pectoral Fin with texture rays -->
+      <path d="M 52,65 C 55,78 68,82 72,70" stroke-width="2" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 57,68 L 60,76 M 62,68 L 65,77 M 67,69 L 69,75" stroke-width="1.2" />
+
+      <!-- Characteristic Fine Parallel Horizontal Sketch Texture Lines -->
+      <path d="M 46,45 Q 85,42 135,48" stroke-width="1.4" />
+      <path d="M 48,49 Q 90,46 142,52" stroke-width="1.4" />
+      <path d="M 48,53 Q 92,50 146,55" stroke-width="1.4" />
+      <path d="M 48,57 Q 95,55 140,58" stroke-width="1.4" />
+      <path d="M 46,61 Q 90,60 130,62" stroke-width="1.4" />
+      <path d="M 44,65 Q 80,65 115,67" stroke-width="1.4" />
+
+      <!-- Tail Fin Rays -->
+      <path d="M 152,52 L 170,50 M 153,54 L 172,58 M 152,56 L 172,66 M 151,50 L 172,44" stroke-width="1.3" />
+
+      <!-- Swimming bubble trail coming from fish -->
+      <circle cx="-10" cy="52" r="3" stroke-width="1.5" />
+      <circle cx="-22" cy="46" r="2" stroke-width="1.3" />
+      <circle cx="-32" cy="42" r="3.5" stroke-width="1.4" />
+      <circle cx="-45" cy="40" r="2" stroke-width="1.2" />
+    </g>
+
+    <!-- ===== FILMSTRIP / STAIR SYMBOL and DOTTED LOOP-DE-LOOP TRAIL ===== -->
+    <!-- Filmstrip icon at x ≈ 235, y ≈ 155 -->
+    <g transform="translate(230, 150)">
+      <!-- Curved filmstrip block -->
+      <path d="M 5,2 C 18,3 32,8 42,16 L 36,42 C 28,34 16,30 2,28 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.15" />
+      <!-- Filmstrip horizontal dividing bars -->
+      <path d="M 4,10 C 14,11 26,15 38,23" stroke-width="2.5" />
+      <path d="M 3,18 C 12,19 22,23 35,31" stroke-width="2.5" />
+      <path d="M 2,26 C 10,27 18,30 33,39" stroke-width="2.5" />
+    </g>
+
+    <!-- Dashed curved loop trail leading downwards from filmstrip -->
+    <path
+      d="M 245,195
+         C 260,225 290,228 300,215
+         C 310,200 290,185 270,182
+         C 230,175 190,195 180,225
+         C 170,255 195,275 220,275"
+      stroke-width="1.8"
+      stroke-dasharray="4 4"
+    />
+    <!-- Arrowhead at end of trail -->
+    <polyline points="214,270 222,275 214,280" stroke-width="1.8" />
+
+    <!-- Dotted circular ripples on left -->
+    <path d="M 130,210 C 130,220 115,228 98,228 C 80,228 66,220 66,210 C 66,200 80,192 98,192 C 115,192 130,200 130,210 Z" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.6" />
+    <path d="M 120,270 C 120,278 108,284 94,284 C 80,284 68,278 68,270 C 68,262 80,256 94,256 C 108,256 120,262 120,270 Z" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.5" />
+
+    <!-- ===== CENTER BOTTOM CORAL BRAIN DOME (x ≈ 370 - 450, y ≈ 330 - 380) ===== -->
+    <g transform="translate(365, 320)">
+      <!-- Outer coral dome -->
+      <path d="M 5,60 C 5,25 35,5 75,5 C 115,5 145,25 145,60" stroke-width="2.5" fill="#ffffff" fill-opacity="0.1" />
+      <!-- Meandering brain coral fissures and texture cells -->
+      <path d="M 25,55 C 25,40 35,28 50,28 C 65,28 65,45 80,45 C 95,45 105,30 120,30 C 130,30 135,42 135,55" stroke-width="2" />
+      <path d="M 40,55 C 40,42 55,38 65,48" stroke-width="1.8" />
+      <path d="M 75,25 C 80,16 95,16 102,24" stroke-width="1.8" />
+      <path d="M 50,18 C 58,12 68,14 70,22" stroke-width="1.8" />
+      <!-- Coral pores / dots -->
+      <circle cx="35" cy="40" r="2" fill="#ffffff" />
+      <circle cx="60" cy="34" r="2" fill="#ffffff" />
+      <circle cx="85" cy="36" r="2" fill="#ffffff" />
+      <circle cx="110" cy="24" r="2" fill="#ffffff" />
+      <circle cx="125" cy="42" r="2" fill="#ffffff" />
+      <circle cx="95" cy="20" r="1.8" fill="#ffffff" />
+    </g>
+
+    <!-- ===== FLOATING SEED PODS / SHELLS WITH DASHED TRAILS ===== -->
+    <!-- Pod 1 (Center-left) at x ≈ 570, y ≈ 200 -->
+    <g transform="translate(565, 185) rotate(-15)">
+      <!-- Teardrop pod outline -->
+      <path d="M 0,25 C -5,12 5,0 20,0 C 35,0 45,12 40,25 C 35,38 5,38 0,25 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.15" />
+      <!-- Ribs -->
+      <path d="M 8,24 Q 20,6 32,24 M 14,25 Q 20,10 26,25" stroke-width="1.4" />
+      <!-- Dotted trail behind -->
+      <path d="M 0,25 C -12,30 -18,22 -22,12" stroke-width="1.6" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- Pod 2 at x ≈ 680, y ≈ 215 -->
+    <g transform="translate(675, 205) rotate(20)">
+      <path d="M 0,20 C -4,10 4,0 16,0 C 28,0 36,10 32,20 C 28,30 4,30 0,20 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 6,19 Q 16,5 26,19 M 11,20 Q 16,8 21,20" stroke-width="1.2" />
+      <path d="M 0,20 C -10,24 -15,18 -18,10" stroke-width="1.5" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- Pod 3 at x ≈ 565, y ≈ 310 -->
+    <g transform="translate(560, 300) rotate(15)">
+      <path d="M 0,22 C -4,11 4,0 18,0 C 32,0 40,11 36,22 C 32,33 4,33 0,22 Z" stroke-width="1.9" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 7,21 Q 18,5 29,21 M 12,22 Q 18,9 24,22" stroke-width="1.3" />
+      <path d="M 0,22 C -10,26 -16,20 -20,10" stroke-width="1.5" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- Pod 4 at x ≈ 670, y ≈ 320 -->
+    <g transform="translate(665, 310) rotate(-25)">
+      <path d="M 0,24 C -5,12 5,0 20,0 C 35,0 45,12 40,24 C 35,36 5,36 0,24 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 8,23 Q 20,6 32,23 M 14,24 Q 20,10 26,24" stroke-width="1.4" />
+      <path d="M 0,24 C -12,28 -18,22 -22,12" stroke-width="1.6" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- Pod 5 at x ≈ 780, y ≈ 290 -->
+    <g transform="translate(775, 280) rotate(10)">
+      <path d="M 0,18 C -4,9 4,0 15,0 C 26,0 34,9 30,18 C 26,27 4,27 0,18 Z" stroke-width="1.7" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 6,17 Q 15,4 24,17" stroke-width="1.2" />
+      <path d="M 0,18 C -8,22 -12,16 -16,8" stroke-width="1.4" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- Pod 6 at x ≈ 980, y ≈ 295 -->
+    <g transform="translate(975, 285) rotate(-30)">
+      <path d="M 0,18 C -4,9 4,0 15,0 C 26,0 34,9 30,18 C 26,27 4,27 0,18 Z" stroke-width="1.7" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 6,17 Q 15,4 24,17" stroke-width="1.2" />
+      <path d="M 0,18 C -8,22 -12,16 -16,8" stroke-width="1.4" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- ===== CORAL PEBBLE / WATER RIPPLE CLUSTERS (x ≈ 880 - 1000, y ≈ 210 - 290) ===== -->
+    <g transform="translate(870, 205)">
+      <!-- Hand-drawn rounded pebbles cluster like in reference -->
+      <!-- Row 1 -->
+      <path d="M 8,14 C 8,8 14,4 20,6 C 26,8 28,15 22,20 C 16,25 8,20 8,14 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 28,10 C 28,5 35,2 41,5 C 47,8 48,15 42,18 C 36,21 28,16 28,10 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 49,8 C 49,4 54,2 59,4 C 64,6 65,12 60,15 C 55,18 49,13 49,8 Z" stroke-width="1.6" fill="#ffffff" fill-opacity="0.2" />
+
+      <!-- Row 2 -->
+      <path d="M 4,32 C 4,25 12,20 18,22 C 24,24 26,32 20,38 C 14,44 4,39 4,32 Z" stroke-width="2.2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 26,27 C 26,20 34,16 42,19 C 50,22 52,31 44,36 C 36,41 26,34 26,27 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 50,24 C 50,18 57,15 63,17 C 69,19 70,27 64,31 C 58,35 50,30 50,24 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 72,20 C 72,16 77,13 82,15 C 87,17 88,23 83,26 C 78,29 72,25 72,20 Z" stroke-width="1.6" fill="#ffffff" fill-opacity="0.2" />
+
+      <!-- Row 3 -->
+      <path d="M 12,50 C 12,42 22,38 30,41 C 38,44 40,54 32,60 C 24,66 12,59 12,50 Z" stroke-width="2.2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 38,45 C 38,38 48,34 56,37 C 64,40 66,50 58,55 C 50,60 38,53 38,45 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 66,40 C 66,34 74,31 81,33 C 88,35 90,43 83,47 C 76,51 66,47 66,40 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 90,34 C 90,29 96,26 102,28 C 108,30 109,37 103,40 C 97,43 90,39 90,34 Z" stroke-width="1.6" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 110,30 C 110,26 115,23 120,25 C 125,27 126,33 121,36 C 116,39 110,35 110,30 Z" stroke-width="1.5" fill="#ffffff" fill-opacity="0.2" />
+
+      <!-- Row 4 (Lower cluster) -->
+      <path d="M 28,68 C 28,60 38,56 46,59 C 54,62 56,72 48,77 C 40,82 28,76 28,68 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 56,62 C 56,55 65,51 73,54 C 81,57 82,66 75,71 C 68,76 56,70 56,62 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 82,56 C 82,50 90,47 97,49 C 104,51 105,59 99,63 C 93,67 82,62 82,56 Z" stroke-width="1.7" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 106,50 C 106,45 112,42 118,44 C 124,46 125,53 119,56 C 113,59 106,55 106,50 Z" stroke-width="1.5" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 126,46 C 126,42 131,39 136,41 C 141,43 142,49 137,52 C 132,55 126,51 126,46 Z" stroke-width="1.4" fill="#ffffff" fill-opacity="0.2" />
+    </g>
+
+    <!-- ===== FAR RIGHT UNDERWATER KELP and SEAWEED (x ≈ 1120 - 1440, y ≈ 160 - 380) ===== -->
+    <!-- Stalk 1 at x ≈ 1130 -->
+    <g transform="translate(1125, 220)">
+      <path d="M 15,160 C 5,120 18,80 12,40 C 22,70 20,110 30,160" stroke-width="2.2" fill="#ffffff" fill-opacity="0.1" />
+      <path d="M 10,130 L 22,122 M 12,100 L 23,94 M 14,70 L 22,64" stroke-width="1.4" />
+      <!-- Sprouting side leaves -->
+      <path d="M 18,80 C 35,65 52,70 48,90 C 35,88 24,84 18,80 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.15" />
+      <path d="M 22,78 Q 35,74 46,82" stroke-width="1.2" />
+    </g>
+
+    <!-- Stalk 2 (Tall layered succulent kelp) at x ≈ 1240 -->
+    <g transform="translate(1230, 160)">
+      <!-- Main stem curving upwards -->
+      <path d="M 40,220 C 30,160 50,100 35,20 C 45,70 42,140 55,220" stroke-width="2.5" fill="#ffffff" fill-opacity="0.12" />
+      <!-- Tiered overlapping ruffled leaf lobes rising up -->
+      <!-- Tier 1 -->
+      <path d="M 20,200 C 10,180 30,165 48,175 C 42,190 32,205 20,200 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 22,192 Q 32,182 44,180" stroke-width="1.3" />
+      <!-- Tier 2 -->
+      <path d="M 52,185 C 65,165 48,150 36,160 C 42,175 48,180 52,185 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 50,177 Q 44,168 38,165" stroke-width="1.3" />
+      <!-- Tier 3 -->
+      <path d="M 25,155 C 15,135 32,120 45,130 C 40,145 32,158 25,155 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 26,147 Q 34,136 42,135" stroke-width="1.3" />
+      <!-- Tier 4 -->
+      <path d="M 48,140 C 60,122 45,110 35,118 C 40,130 45,136 48,140 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <!-- Tier 5 -->
+      <path d="M 28,115 C 20,98 34,88 44,95 C 40,108 34,118 28,115 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <!-- Tier 6 -->
+      <path d="M 44,100 C 54,85 42,75 35,82 C 38,92 42,97 44,100 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.2" />
+      <!-- Top frond -->
+      <path d="M 32,80 C 26,62 38,50 42,30 C 46,55 42,70 38,78" stroke-width="2" fill="#ffffff" fill-opacity="0.15" />
+    </g>
+
+    <!-- Stalk 3 (Far right giant braided seaweed) at x ≈ 1340 -->
+    <g transform="translate(1335, 120)">
+      <!-- Central stem -->
+      <path d="M 50,260 C 40,180 60,110 45,20 C 58,80 55,170 65,260" stroke-width="2.8" fill="#ffffff" fill-opacity="0.12" />
+      <!-- Left and right alternating braided leaves with fine hand-drawn texture -->
+      <!-- Leaf L1 -->
+      <path d="M 48,230 C 25,210 15,185 30,175 C 42,192 46,215 48,230 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 25,188 L 44,208 M 28,198 L 46,216" stroke-width="1.3" />
+      <!-- Leaf R1 -->
+      <path d="M 58,215 C 80,195 90,170 75,160 C 62,178 58,200 58,215 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 78,172 L 60,192 M 75,182 L 58,202" stroke-width="1.3" />
+      <!-- Leaf L2 -->
+      <path d="M 46,180 C 24,162 16,138 30,130 C 40,146 44,166 46,180 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 26,142 L 42,160 M 28,152 L 44,168" stroke-width="1.3" />
+      <!-- Leaf R2 -->
+      <path d="M 56,165 C 76,148 86,125 72,118 C 60,134 56,152 56,165 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <path d="M 76,128 L 58,146 M 72,138 L 56,154" stroke-width="1.3" />
+      <!-- Leaf L3 -->
+      <path d="M 44,135 C 26,118 20,98 32,90 C 40,105 43,122 44,135 Z" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+      <!-- Leaf R3 -->
+      <path d="M 54,120 C 72,105 80,85 68,78 C 58,92 54,108 54,120 Z" stroke-width="1.8" fill="#ffffff" fill-opacity="0.2" />
+      <!-- Tip -->
+      <path d="M 45,90 C 36,68 45,45 45,20 C 52,48 50,72 48,88" stroke-width="2" fill="#ffffff" fill-opacity="0.2" />
+    </g>
+
+  </g>
+
+  <!-- ================= 5. CIRCULAR BADGE IN DUGOUT TRENCH ================= -->
+  <!-- Located at x ≈ 1045, y ≈ 190 (center of the dugout trench) -->
+  <g transform="translate(1048, 185)" filter="url(#badgeShadow)">
+    
+    <!-- Outer light cream/gold ring border -->
+    <circle cx="0" cy="0" r="76" fill="#f4ead5" stroke="#2b1a11" stroke-width="4" />
+
+    <!-- Vibrant Mint/Teal accent ring matching website and reference -->
+    <circle cx="0" cy="0" r="66" fill="#148e8a" stroke="#ffffff" stroke-width="3" />
+
+    <!-- Dark Chocolate Core disk -->
+    <circle cx="0" cy="0" r="54" fill="#361f14" stroke="#fed44a" stroke-width="2" />
+
+    <!-- Circular Badge Branding / Content (Wahda Adella) -->
+    <g text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+      <!-- Upper arched text / subtitle -->
+      <text x="0" y="-18" font-size="10.5" font-weight="800" fill="#fed44a" letter-spacing="2">
+        FULLSTACK
+      </text>
+      <!-- Main Center Bold Text -->
+      <text x="0" y="5" font-size="16" font-weight="900" fill="#ffffff" letter-spacing="1">
+        WAHDA
+      </text>
+      <text x="0" y="22" font-size="14" font-weight="900" fill="#56c6a9" letter-spacing="1.5">
+        ADELLA
+      </text>
+      <!-- Small bottom star / dot -->
+      <circle cx="-16" cy="34" r="1.8" fill="#fed44a" />
+      <text x="0" y="38" font-size="8" font-weight="700" fill="#fed44a" letter-spacing="1">
+        PORTFOLIO
+      </text>
+      <circle cx="16" cy="34" r="1.8" fill="#fed44a" />
+    </g>
+
+    <!-- Cute Red and Black Ladybug sitting perched on TOP of the badge -->
+    <g transform="translate(0, -76)">
+      <!-- Ladybug Red Dome Shell -->
+      <path d="M -16,4 C -16,-12 16,-12 16,4 Z" fill="#e53935" stroke="#2b1a11" stroke-width="2.5" />
+      <!-- Center black dividing line -->
+      <line x1="0" y1="-12" x2="0" y2="4" stroke="#2b1a11" stroke-width="2" />
+      <!-- Black Head -->
+      <path d="M -8,4 C -8,10 8,10 8,4 Z" fill="#2b1a11" />
+      <!-- Antennas -->
+      <path d="M -4,9 Q -8,14 -11,13 M 4,9 Q 8,14 11,13" stroke="#2b1a11" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      <!-- Black Spots on Wings -->
+      <circle cx="-7" cy="-3" r="2.5" fill="#2b1a11" />
+      <circle cx="7" cy="-3" r="2.5" fill="#2b1a11" />
+      <circle cx="-4" cy="-8" r="1.8" fill="#2b1a11" />
+      <circle cx="4" cy="-8" r="1.8" fill="#2b1a11" />
+      <!-- Tiny legs peeking out -->
+      <line x1="-15" y1="2" x2="-20" y2="4" stroke="#2b1a11" stroke-width="2" stroke-linecap="round" />
+      <line x1="15" y1="2" x2="20" y2="4" stroke="#2b1a11" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+  </g>
+
+</svg>
