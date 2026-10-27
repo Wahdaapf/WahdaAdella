@@ -10,17 +10,17 @@ export default function Folder3D({ className = "" }) {
         className="w-full h-auto drop-shadow-xl"
       >
         <defs>
-          {/* Main yellow gradient */}
+          {/* Main meadow green gradient */}
           <linearGradient id="folderYellow" x1="20" y1="30" x2="140" y2="130" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ffd84d" />
-            <stop offset="50%" stopColor="#f5b800" />
-            <stop offset="100%" stopColor="#df9c00" />
+            <stop offset="0%" stopColor="#a3e635" />
+            <stop offset="50%" stopColor="#8ec63f" />
+            <stop offset="100%" stopColor="#65a30d" />
           </linearGradient>
 
           {/* Folder Back Darker Gradient */}
           <linearGradient id="folderBack" x1="10" y1="20" x2="130" y2="110" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#f5b300" />
-            <stop offset="100%" stopColor="#c68400" />
+            <stop offset="0%" stopColor="#7ab82e" />
+            <stop offset="100%" stopColor="#4d7c0f" />
           </linearGradient>
 
           {/* Blue sheet gradient */}
@@ -92,7 +92,7 @@ export default function Folder3D({ className = "" }) {
           <path
             d="M 12 50 C 12 42 18 36 26 36 L 62 36 C 68 36 74 40 77 45 L 84 54 L 140 54 C 148 54 154 60 154 68 L 150 122 C 149 130 143 136 135 136 L 22 136 C 14 136 8 130 8 122 Z"
             fill="url(#folderYellow)"
-            stroke="#df9c00"
+            stroke="#528409"
             strokeWidth="1.5"
           />
           {/* Flap Gloss Highlight */}
@@ -110,7 +110,7 @@ export default function Folder3D({ className = "" }) {
             height="32"
             rx="5"
             fill="#ffffff"
-            stroke="#fde047"
+            stroke="#8ec63f"
             strokeWidth="1.5"
             filter="drop-shadow(0 1px 2px rgba(0,0,0,0.1))"
           />

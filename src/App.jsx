@@ -13,7 +13,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[#edf3f0] text-slate-800 flex flex-col font-sans selection:bg-[#729188]/30 selection:text-slate-900">
+    <div className="min-h-screen bg-[#eef7fd] text-slate-800 flex flex-col font-sans selection:bg-[#38bdf8]/30 selection:text-[#0369a1]">
       {/* Animated Opening Loading Screen */}
       <AnimatePresence mode="wait">
         {isLoading && (

@@ -104,7 +104,7 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true }) {
         {/* Clean Editorial Header Bar */}
         <div className="flex items-center justify-between relative z-10 pb-2.5 border-b border-dashed border-stone-300 flex-shrink-0">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-black text-purple-950 tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-purple-100/90 border border-purple-200/90 shadow-2xs">
+            <span className="font-mono text-[10px] font-black text-[#055a38] tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-sky-100/90 border border-sky-200/90 shadow-2xs">
               PAGE {String(pageNumber).padStart(2, '0')} / {String(totalProjects).padStart(2, '0')}
             </span>
             <span className="text-[11px] font-bold text-slate-700 tracking-tight">
@@ -138,10 +138,10 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true }) {
 
           <div className="pt-2 px-1 flex items-center justify-between text-[10.5px] text-slate-500 font-mono font-medium flex-shrink-0">
             <span className="truncate max-w-[200px] sm:max-w-[240px] font-bold text-slate-700 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-500 inline-block flex-shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8ec63f] inline-block flex-shrink-0" />
               <span className="truncate">{mainTitle}</span>
             </span>
-            <span className="text-purple-700 font-mono font-black text-[10px] tracking-wider bg-purple-50 px-2 py-0.5 rounded border border-purple-200/60">
+            <span className="text-[#055a38] font-mono font-black text-[10px] tracking-wider bg-sky-50 px-2 py-0.5 rounded border border-sky-200/80">
               FIG. {String(pageNumber).padStart(2, '0')}
             </span>
           </div>
@@ -154,7 +154,7 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true }) {
               {mainTitle}
             </h3>
             {subTitle && (
-              <p className="text-[11.5px] sm:text-xs font-semibold text-purple-700/90 line-clamp-1 mt-0.5">
+              <p className="text-[11.5px] sm:text-xs font-semibold text-[#055a38]/90 line-clamp-1 mt-0.5">
                 {subTitle}
               </p>
             )}
@@ -399,25 +399,25 @@ export default function FlipBook({ projects = [] }) {
             {/* ---------------------------------------------------- */}
             <div className="flex flex-col items-start space-y-2 sm:space-y-3 flex-shrink-0 z-10">
 
-              {/* Word 1: W E L C O M E */}
-              <div className="font-mono text-xs sm:text-sm lg:text-base font-black tracking-[0.45em] text-[#3b75cb] uppercase drop-shadow-xs flex items-center gap-4 sm:gap-6">
+              {/* Word 1: R E C O R D  O F */}
+              <div className="font-mono text-xs sm:text-sm lg:text-base font-black tracking-[0.45em] text-[#055a38] uppercase drop-shadow-xs flex items-center gap-4 sm:gap-6">
                 <span>R E C O R D</span>
                 <span>O F</span>
               </div>
 
-              {/* Word 2: HONKAI (Tall bold condensed font with blue gradient) */}
+              {/* Word 2: PROJECTS */}
               <h1
-                className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#5c95eb] via-[#3d7bd9] to-[#225db7] leading-none select-none"
+                className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#299ee6] via-[#1c8ecc] to-[#055a38] leading-none select-none"
                 style={{
                   fontFamily: "'Impact', 'Arial Black', sans-serif",
-                  filter: 'drop-shadow(0 4px 12px rgba(59, 130, 246, 0.25))',
+                  filter: 'drop-shadow(0 4px 12px rgba(41, 158, 230, 0.25))',
                 }}
               >
                 PROJECTS
               </h1>
 
-              {/* Word 3: STAR RAIL */}
-              <div className="text-xl sm:text-xl lg:text-2xl font-black tracking-[0.22em] text-[#3b75cb] uppercase">
+              {/* Word 3: Certificates & Achievements */}
+              <div className="text-xl sm:text-xl lg:text-2xl font-black tracking-[0.22em] text-[#055a38] uppercase">
                 Certificates &amp; Achievements
               </div>
 
@@ -464,12 +464,12 @@ export default function FlipBook({ projects = [] }) {
 
             {/* Top Bar: Spread Counter & Close Button arranged to the right on desktop */}
             <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 mb-2.5 px-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/90 border border-purple-200/80 text-purple-900 font-mono text-[11px] font-bold shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/90 border border-sky-200/80 text-[#055a38] font-mono text-[11px] font-bold shadow-2xs">
                 <span>
                   {activeTab === 'projects' && `SPREAD ${String(currentSpread + 1).padStart(2, '0')} / ${String(totalSpreads).padStart(2, '0')}`}
                   {activeTab === 'certificates' && `SPREAD ${String(currentSpread + 1).padStart(2, '0')} / ${String(totalSpreads).padStart(2, '0')}`}
                 </span>
-                <span className="text-purple-400">•</span>
+                <span className="text-[#8ec63f]">•</span>
                 <span>
                   {activeTab === 'projects' && `PROJECTS ${leftIdx + 1}${projects[rightIdx] ? ` & ${rightIdx + 1}` : ''}`}
                   {activeTab === 'certificates' && `MILESTONES ${leftIdx + 1}${milestones[rightIdx] ? ` & ${rightIdx + 1}` : ''}`}
@@ -478,15 +478,15 @@ export default function FlipBook({ projects = [] }) {
 
               <button
                 onClick={handleClose}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-purple-900 font-bold text-xs shadow-md border border-purple-200 transition-all hover:scale-105"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-sky-50 text-[#055a38] font-bold text-xs shadow-md border border-sky-200 transition-all hover:scale-105"
               >
-                <X className="w-3.5 h-3.5 text-purple-600" />
+                <X className="w-3.5 h-3.5 text-[#055a38]" />
                 <span>Close Book 📕</span>
               </button>
             </div>
 
             {/* ================= THE OPEN BOOK BINDER ================= */}
-            <div className="relative rounded-3xl bg-[#fdfcfa] shadow-[0_30px_70px_rgba(0,0,0,0.4)] border-4 border-[#8e88c5] overflow-visible">
+            <div className="relative rounded-3xl bg-[#fdfcfa] shadow-[0_30px_70px_rgba(0,0,0,0.4)] border-4 border-[#299ee6] overflow-visible">
 
               {/* 4 Ticket Bookmarks protruding from the right page of the open binder */}
               <div className="hidden lg:flex absolute left-[calc(100%-34px)] xl:left-[calc(100%-40px)] top-12 sm:top-14 bottom-14 flex-col justify-between w-[190px] xl:w-[245px] pointer-events-none z-10">

@@ -27,11 +27,11 @@ export default function Contact() {
       id="contact"
       className="relative min-h-[100dvh] py-4 sm:py-6 lg:py-8 px-3 sm:px-6 lg:px-8 flex flex-col justify-center items-center overflow-hidden select-none"
       style={{
-        background: 'linear-gradient(135deg, #e3f2ec 0%, #f4faf7 50%, #d8eee5 100%)',
+        background: 'linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #bae6fd 100%)',
       }}
     >
       {/* Soft ambient lighting overlay */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#56c6a9]/15 rounded-full blur-[140px] pointer-events-none -z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#299ee6]/15 rounded-full blur-[140px] pointer-events-none -z-0" />
 
       <div className="w-full max-w-4xl xl:max-w-5xl my-auto relative z-10 flex flex-col justify-center">
         {/* Main Split-Card Container matching reference */}
@@ -40,20 +40,20 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[28px] sm:rounded-[36px] bg-white shadow-[0_20px_50px_rgba(25,75,60,0.1)] overflow-hidden border border-[#cde2da] grid grid-cols-1 lg:grid-cols-2"
+          className="rounded-[28px] sm:rounded-[36px] bg-white shadow-[0_20px_50px_rgba(2,132,199,0.1)] overflow-hidden border border-[#bae6fd] grid grid-cols-1 lg:grid-cols-2"
         >
           {/* ================================================================ */}
           {/* LEFT COLUMN: Clean White Area with Brand & QR Code Card         */}
           {/* ================================================================ */}
           <div className="p-5 sm:p-6 lg:p-7 flex flex-col justify-between items-center text-center bg-[#fdfefe] relative">
-            
+
             {/* Top Brand Logo / Title */}
             <div className="w-full flex flex-col items-center space-y-2">
               <div className="inline-flex items-center gap-2">
                 <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-sans">
-                  Wahda<span className="text-[#56c6a9]">Adella</span>
+                  Wahda<span className="text-[#055a38]">Adella</span>
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#56c6a9] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#8ec63f] animate-pulse" />
               </div>
 
               <div className="space-y-1 max-w-sm">
@@ -68,28 +68,24 @@ export default function Contact() {
 
             {/* Center Floating White Card with QR Code */}
             <div className="w-full max-w-xs my-4 p-4 sm:p-5 rounded-2xl bg-white border border-stone-200/90 shadow-[0_10px_30px_rgba(20,40,30,0.06)] flex flex-col items-center space-y-3">
-              
+
               {/* QR Image Container */}
-              <div className="relative group p-2 rounded-xl bg-white border-2 border-dashed border-[#56c6a9]/70 shadow-inner flex items-center justify-center">
+              <div className="relative group p-2 rounded-xl bg-white border-2 border-dashed border-[#299ee6]/70 shadow-inner flex items-center justify-center">
                 <img
                   src="/images/qr.png"
                   alt="Scan to Email Wahda Adella"
                   className="w-40 h-40 sm:w-44 sm:h-44 object-contain rounded-lg transition-transform duration-300 group-hover:scale-102"
                 />
-                
-                {/* Subtle corner scanner accents */}
-                <div className="absolute top-1 left-1 w-3 h-3 border-t-2 border-l-2 border-[#56c6a9] rounded-tl-sm pointer-events-none" />
-                <div className="absolute top-1 right-1 w-3 h-3 border-t-2 border-r-2 border-[#56c6a9] rounded-tr-sm pointer-events-none" />
-                <div className="absolute bottom-1 left-1 w-3 h-3 border-b-2 border-l-2 border-[#56c6a9] rounded-bl-sm pointer-events-none" />
-                <div className="absolute bottom-1 right-1 w-3 h-3 border-b-2 border-r-2 border-[#56c6a9] rounded-br-sm pointer-events-none" />
+
+                {/* Subtle corner scanner accents in forest green */}
+                <div className="absolute top-1 left-1 w-3 h-3 border-t-2 border-l-2 border-[#055a38] rounded-tl-sm pointer-events-none" />
+                <div className="absolute top-1 right-1 w-3 h-3 border-t-2 border-r-2 border-[#055a38] rounded-tr-sm pointer-events-none" />
+                <div className="absolute bottom-1 left-1 w-3 h-3 border-b-2 border-l-2 border-[#055a38] rounded-bl-sm pointer-events-none" />
+                <div className="absolute bottom-1 right-1 w-3 h-3 border-b-2 border-r-2 border-[#055a38] rounded-br-sm pointer-events-none" />
               </div>
 
               {/* Status pill & copy email action */}
               <div className="space-y-1.5 w-full text-center">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-mono font-bold text-emerald-800">
-                  <QrCode className="w-3 h-3 text-emerald-600" />
-                  <span>Scan to Compose Email</span>
-                </div>
 
                 <div className="pt-0.5 flex items-center justify-center gap-1.5 text-xs text-slate-600 font-mono">
                   <span className="truncate max-w-[200px]">{email}</span>
@@ -98,17 +94,17 @@ export default function Contact() {
                     className="p-1 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
                     title={copied ? 'Copied!' : 'Copy email address'}
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[#055a38]" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Primary Mint-Teal Button matching the reference "Contact Me!" */}
+            {/* Bottom Primary Button in Dark Forest Green matching Greenfields */}
             <div className="w-full max-w-xs">
               <a
                 href={`mailto:${email}?subject=Hello%20Wahda!&body=Hi%20Wahda,%20I%20visited%20your%20portfolio...`}
-                className="w-full py-3 px-6 rounded-xl bg-[#56c6a9] hover:bg-[#47b699] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg hover:shadow-teal-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+                className="w-full py-3 px-6 rounded-xl bg-[#055a38] hover:bg-[#03442a] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg hover:shadow-emerald-950/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <Mail className="w-4 h-4" />
                 <span>Contact Me!</span>
@@ -118,10 +114,10 @@ export default function Contact() {
           </div>
 
           {/* ================================================================ */}
-          {/* RIGHT COLUMN: Mint-Teal Area with Envelope & Paper Airplane      */}
+          {/* RIGHT COLUMN: Dominant Sky Blue Area with Envelope & Paper Airplane */}
           {/* ================================================================ */}
-          <div className="bg-[#56c6a9] relative min-h-[320px] sm:min-h-[380px] lg:min-h-full flex items-center justify-center p-6 sm:p-8 lg:p-10 overflow-hidden select-none">
-            
+          <div className="bg-gradient-to-br from-[#299ee6] to-[#1c91d9] relative min-h-[320px] sm:min-h-[380px] lg:min-h-full flex items-center justify-center p-6 sm:p-8 lg:p-10 overflow-hidden select-none">
+
             {/* Top-Left Star */}
             <div className="absolute top-10 left-8 text-white/90 text-xl font-bold pointer-events-none">
               ★
@@ -184,7 +180,7 @@ export default function Contact() {
 
             {/* ================= MAIN ILLUSTRATION GROUP ================= */}
             <div className="relative w-full max-w-[340px] aspect-square flex items-center justify-center">
-              
+
               {/* User Avatar Silhouette above envelope */}
               <div className="absolute top-10 left-6 sm:left-8 z-10 pointer-events-none">
                 <svg width="28" height="34" viewBox="0 0 28 34" fill="none">
@@ -274,7 +270,7 @@ export default function Contact() {
                 className="relative mt-12 sm:mt-16 z-10"
               >
                 <svg width="220" height="175" viewBox="0 0 220 175" fill="none">
-                  
+
                   {/* Upper Open Flap (Triangular yellow flap open at top) */}
                   <polygon
                     points="20,70 110,12 200,70"

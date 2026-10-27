@@ -15,7 +15,7 @@ export default function LoadingScreen({ onComplete }) {
     const cowTimer = setTimeout(() => {
       setStage('complete');
       if (onComplete) onComplete();
-    }, 2800);
+    }, 3200);
 
     return () => {
       clearTimeout(textTimer);
@@ -34,11 +34,11 @@ export default function LoadingScreen({ onComplete }) {
         scale: 1.04,
         transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
       }}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#edf3f0] select-none overflow-hidden"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#eef7fd] select-none overflow-hidden"
     >
       {/* Soft background ambient glow */}
-      <div className="absolute w-[450px] h-[450px] rounded-full bg-[#56c6a9]/20 blur-[120px] pointer-events-none" />
-      <div className="absolute w-[350px] h-[350px] rounded-full bg-[#fed44a]/20 blur-[100px] pointer-events-none" />
+      <div className="absolute w-[450px] h-[450px] rounded-full bg-[#299ee6]/20 blur-[120px] pointer-events-none" />
+      <div className="absolute w-[350px] h-[350px] rounded-full bg-[#8ec63f]/25 blur-[100px] pointer-events-none" />
 
       {/* Main Animated Stage Container */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-[220px]">
@@ -72,14 +72,14 @@ export default function LoadingScreen({ onComplete }) {
                     ease: 'easeOut',
                   }}
                   className={`text-4xl sm:text-6xl font-black font-sans tracking-wider ${
-                    char === '!'
-                      ? 'text-[#ee5286]'
+                    char === '!' || char === 'M'
+                      ? 'text-[#055a38]'
                       : char === '.'
-                      ? 'text-[#56c6a9]'
-                      : 'text-slate-800'
+                      ? 'text-[#8ec63f]'
+                      : 'text-[#299ee6]'
                   }`}
                   style={{
-                    textShadow: '0 4px 12px rgba(0,0,0,0.06)',
+                    textShadow: '0 4px 12px rgba(41,158,230,0.15)',
                   }}
                 >
                   {char}
@@ -93,7 +93,7 @@ export default function LoadingScreen({ onComplete }) {
               key="cow-stage"
               initial={{ scale: 0, rotate: -15, opacity: 0 }}
               animate={{
-                scale: [0, 1.2, 1],
+                scale: [0, 1.15, 1],
                 rotate: [-15, 5, 0],
                 opacity: 1,
               }}
@@ -108,171 +108,24 @@ export default function LoadingScreen({ onComplete }) {
               }}
               className="flex flex-col items-center justify-center relative"
             >
-              {/* Cute Cow Mascot Head SVG */}
+              {/* Animated Cow Face GIF */}
               <motion.div
                 animate={{
                   y: [-3, 3, -3],
                   rotate: [-2, 2, -2],
                 }}
                 transition={{
-                  duration: 2,
+                  duration: 2.2,
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
                 className="relative"
               >
-                <svg
-                  width="130"
-                  height="130"
-                  viewBox="0 0 120 120"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="drop-shadow-[0_12px_24px_rgba(30,45,35,0.14)]"
-                >
-                  {/* Left Horn */}
-                  <path
-                    d="M 32,32 C 26,16 38,10 42,20 Z"
-                    fill="#fed44a"
-                    stroke="#1e293b"
-                    strokeWidth="3"
-                    strokeLinejoin="round"
-                  />
-                  {/* Right Horn */}
-                  <path
-                    d="M 88,32 C 94,16 82,10 78,20 Z"
-                    fill="#fed44a"
-                    stroke="#1e293b"
-                    strokeWidth="3"
-                    strokeLinejoin="round"
-                  />
-
-                  {/* Left Ear */}
-                  <g>
-                    <ellipse
-                      cx="20"
-                      cy="42"
-                      rx="14"
-                      ry="8"
-                      transform="rotate(-25 20 42)"
-                      fill="#ffffff"
-                      stroke="#1e293b"
-                      strokeWidth="3"
-                    />
-                    <ellipse
-                      cx="20"
-                      cy="42"
-                      rx="8"
-                      ry="4.5"
-                      transform="rotate(-25 20 42)"
-                      fill="#ffb4c6"
-                    />
-                  </g>
-
-                  {/* Right Ear */}
-                  <g>
-                    <ellipse
-                      cx="100"
-                      cy="42"
-                      rx="14"
-                      ry="8"
-                      transform="rotate(25 100 42)"
-                      fill="#ffffff"
-                      stroke="#1e293b"
-                      strokeWidth="3"
-                    />
-                    <ellipse
-                      cx="100"
-                      cy="42"
-                      rx="8"
-                      ry="4.5"
-                      transform="rotate(25 100 42)"
-                      fill="#ffb4c6"
-                    />
-                  </g>
-
-                  {/* Main Head Base */}
-                  <rect
-                    x="28"
-                    y="24"
-                    width="64"
-                    height="60"
-                    rx="28"
-                    fill="#ffffff"
-                    stroke="#1e293b"
-                    strokeWidth="3.5"
-                  />
-
-                  {/* Cow Spot 1 (Top Left Ear/Forehead) */}
-                  <path
-                    d="M 32,26 C 42,26 48,32 46,44 C 40,48 30,42 29,36 Z"
-                    fill="#1e293b"
-                  />
-
-                  {/* Cow Spot 2 (Right cheek) */}
-                  <path
-                    d="M 88,38 C 84,48 76,48 78,60 C 86,62 92,54 91,42 Z"
-                    fill="#1e293b"
-                  />
-
-                  {/* Left Eye */}
-                  <circle cx="44" cy="50" r="4.5" fill="#1e293b" />
-                  <circle cx="42.5" cy="48.5" r="1.5" fill="#ffffff" />
-
-                  {/* Right Eye */}
-                  <circle cx="76" cy="50" r="4.5" fill="#1e293b" />
-                  <circle cx="74.5" cy="48.5" r="1.5" fill="#ffffff" />
-
-                  {/* Cute Rosy Blushing Cheeks */}
-                  <ellipse cx="36" cy="62" rx="4.5" ry="2.8" fill="#ff8da1" opacity="0.75" />
-                  <ellipse cx="84" cy="62" rx="4.5" ry="2.8" fill="#ff8da1" opacity="0.75" />
-
-                  {/* Big Pink Snout / Muzzle */}
-                  <rect
-                    x="30"
-                    y="60"
-                    width="60"
-                    height="38"
-                    rx="19"
-                    fill="#ffb4c6"
-                    stroke="#1e293b"
-                    strokeWidth="3"
-                  />
-
-                  {/* Left Nostril */}
-                  <ellipse cx="48" cy="78" rx="3.5" ry="5" fill="#1e293b" />
-
-                  {/* Right Nostril */}
-                  <ellipse cx="72" cy="78" rx="3.5" ry="5" fill="#1e293b" />
-
-                  {/* Smiling Mouth */}
-                  <path
-                    d="M 55,87 Q 60,91 65,87"
-                    stroke="#1e293b"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-
-                  {/* Little Cow Bell on bottom */}
-                  <g transform="translate(60, 102)">
-                    <circle cx="0" cy="0" r="7" fill="#fed44a" stroke="#1e293b" strokeWidth="2.2" />
-                    <line x1="-3" y1="2" x2="3" y2="2" stroke="#1e293b" strokeWidth="1.8" />
-                    <circle cx="0" cy="3" r="1.5" fill="#1e293b" />
-                  </g>
-                </svg>
-              </motion.div>
-
-              {/* Cheerful Speech Badge "Moo!" */}
-              <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.3, type: 'spring' }}
-                className="mt-3 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#56c6a9] animate-pulse" />
-                <span className="text-xs font-black text-slate-800 tracking-wider font-mono">
-                  MOO!
-                </span>
+                <img
+                  src="/images/Cow%20Face.gif"
+                  alt="Cow Face"
+                  className="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_12px_24px_rgba(30,45,35,0.14)]"
+                />
               </motion.div>
             </motion.div>
           )}

@@ -39,27 +39,27 @@ export default function Navbar() {
     };
   }, []);
 
-  // Primary navigation links displayed with pastel pill borders
+  // Primary navigation links displayed with Greenfields pastel pill borders
   const primaryLinks = [
     {
       name: 'Home',
       href: '#home',
-      borderStyle: 'border-[1.8px] border-[#9bb6c8] text-[#345970] bg-[#f8fafc] hover:bg-[#ebf4fa] hover:border-[#7fa5be]',
+      borderStyle: 'border-[1.8px] border-[#38bdf8] text-[#0284c7] bg-[#f0f9ff] hover:bg-[#e0f2fe] hover:border-[#0284c7]',
     },
     {
       name: 'About',
       href: '#about',
-      borderStyle: 'border-[1.8px] border-[#7da495] text-[#3b5e52] bg-[#f8faf8] hover:bg-[#eaf4ef] hover:border-[#679181]',
+      borderStyle: 'border-[1.8px] border-[#8ec63f] text-[#3f6e16] bg-[#f7fee7] hover:bg-[#ecfccb] hover:border-[#65a30d]',
     },
     {
       name: 'Projects',
       href: '#projects',
-      borderStyle: 'border-[1.8px] border-[#deb98c] text-[#875d2b] bg-[#fefcf8] hover:bg-[#fbf3e6] hover:border-[#d1a673]',
+      borderStyle: 'border-[1.8px] border-[#38bdf8] text-[#0284c7] bg-[#f0f9ff] hover:bg-[#e0f2fe] hover:border-[#0284c7]',
     },
     {
       name: 'Contact',
       href: '#contact',
-      borderStyle: 'border-[1.8px] border-[#5e7c72] text-white bg-[#718f86] hover:bg-[#5a766e] hover:border-[#4d665f] shadow-sm',
+      borderStyle: 'border-[1.8px] border-[#04442a] text-white bg-[#055a38] hover:bg-[#04442a] hover:border-[#022f1d] shadow-sm',
     },
   ];
 
@@ -83,7 +83,7 @@ export default function Navbar() {
             mass: 0.9,
           }}
           style={{ willChange: 'transform' }}
-          className={`rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#c4d6cd] shadow-xl shadow-[#59786d]/15 px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3 pointer-events-auto ${
+          className={`rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#bae6fd] shadow-xl shadow-[#0284c7]/10 px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3 pointer-events-auto ${
             isProjectsSection
               ? '-ml-0 sm:-ml-8 md:-ml-14 lg:-ml-[76px] xl:-ml-[76px]'
               : '-mr-0 sm:-mr-8 md:-mr-14 lg:-mr-[76px] xl:-mr-[76px]'

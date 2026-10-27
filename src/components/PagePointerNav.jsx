@@ -73,7 +73,7 @@ export default function PagePointerNav() {
                     transition={{ duration: 0.15 }}
                     className="absolute right-8 px-2.5 py-1 rounded-lg bg-slate-900/90 backdrop-blur-sm text-white text-[11px] font-bold tracking-wide shadow-lg pointer-events-none whitespace-nowrap flex items-center gap-1.5"
                   >
-                    <span className="text-[#56c6a9] font-mono text-[9px]">
+                    <span className="text-[#8ec63f] font-mono text-[9px] font-bold">
                       {section.number}
                     </span>
                     <span>{section.label}</span>
@@ -86,7 +86,7 @@ export default function PagePointerNav() {
               {/* The Interactive Pointer Button */}
               <button
                 onClick={() => scrollTo(section.id)}
-                className="relative p-1.5 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#56c6a9]"
+                className="relative p-1.5 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#299ee6]"
                 aria-label={`Scroll to ${section.label} section`}
                 aria-current={isActive ? 'true' : undefined}
               >
@@ -94,7 +94,7 @@ export default function PagePointerNav() {
                 {isActive ? (
                   <motion.div
                     layoutId="activePointerPill"
-                    className="w-2.5 h-6 rounded-full bg-[#56c6a9] shadow-[0_0_12px_rgba(86,198,169,0.7)] flex items-center justify-center"
+                    className="w-2.5 h-6 rounded-full bg-[#299ee6] shadow-[0_0_12px_rgba(41,158,230,0.75)] flex items-center justify-center"
                     transition={{
                       type: 'spring',
                       stiffness: 400,
@@ -102,7 +102,7 @@ export default function PagePointerNav() {
                     }}
                   >
                     {/* Inner glowing dot inside active pill */}
-                    <div className="w-1.5 h-1.5 rounded-full bg-white shadow-xs" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#a3e635] shadow-xs" />
                   </motion.div>
                 ) : (
                   <div

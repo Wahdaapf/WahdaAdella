@@ -248,14 +248,14 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [],
         {/* ================= LAYER 3: MAIN NOTEBOOK FRONT COVER (z-30, SITS IN FRONT OVER ALL BOOKMARKS) ================= */}
         <div
           onClick={onOpenBook}
-          className="group relative w-full h-full rounded-3xl p-5 sm:p-6 lg:p-6.5 shadow-[0_22px_60px_-12px_rgba(40,30,95,0.48),0_8px_20px_-5px_rgba(0,0,0,0.22)] cursor-pointer transition-all duration-300 hover:shadow-[0_28px_70px_-10px_rgba(55,45,125,0.58)] overflow-visible flex flex-col justify-between z-30"
+          className="group relative w-full h-full rounded-3xl p-5 sm:p-6 lg:p-6.5 shadow-[0_22px_60px_-12px_rgba(20,80,120,0.45),0_8px_20px_-5px_rgba(0,0,0,0.22)] cursor-pointer transition-all duration-300 hover:shadow-[0_28px_70px_-10px_rgba(20,80,120,0.58)] overflow-visible flex flex-col justify-between z-30"
           style={{
-            backgroundColor: '#7c77c9',
+            backgroundColor: '#299ee6',
             backgroundImage: `
-              radial-gradient(ellipse at 50% 12%, rgba(255,255,255,0.38) 0%, transparent 55%),
-              radial-gradient(circle at 85% 20%, rgba(230,225,255,0.25) 0%, transparent 45%),
-              radial-gradient(circle at 20% 85%, rgba(60,50,115,0.4) 0%, transparent 60%),
-              linear-gradient(175deg, #a49fee 0%, #8e89dd 24%, #7873cb 52%, #625cb8 78%, #4f499c 100%)
+              radial-gradient(ellipse at 50% 12%, rgba(255,255,255,0.45) 0%, transparent 55%),
+              radial-gradient(circle at 85% 20%, rgba(210,245,255,0.3) 0%, transparent 45%),
+              radial-gradient(circle at 20% 85%, rgba(5,90,56,0.35) 0%, transparent 60%),
+              linear-gradient(175deg, #4cbbf8 0%, #299ee6 28%, #1c8ecc 55%, #1579b2 78%, #0f6191 100%)
             `
           }}
         >
@@ -269,7 +269,7 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [],
                 </feDiffuseLighting>
                 <feBlend mode="multiply" in="SourceGraphic" in2="light" />
               </filter>
-              <rect width="100%" height="100%" filter="url(#buffaloGrainFilter)" fill="#8e89cf" />
+              <rect width="100%" height="100%" filter="url(#buffaloGrainFilter)" fill="#38adf6" />
             </svg>
           </div>
 
@@ -307,10 +307,10 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [],
           </div>
 
           {/* Top Circular Stamp / Sticker - "100 Flowers to Grow" */}
-          <div className="absolute -top-2.5 -left-2.5 sm:-left-3 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/90 p-1 shadow-md border-2 border-dashed border-purple-300 rotate-[-12deg] flex items-center justify-center z-40 pointer-events-none">
-            <div className="w-full h-full rounded-full bg-purple-100 flex flex-col items-center justify-center text-center p-0.5">
+          <div className="absolute -top-2.5 -left-2.5 sm:-left-3 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/95 p-1 shadow-md border-2 border-dashed border-[#8ec63f] rotate-[-12deg] flex items-center justify-center z-40 pointer-events-none">
+            <div className="w-full h-full rounded-full bg-emerald-50 flex flex-col items-center justify-center text-center p-0.5">
               <span className="text-[14px]">🌸</span>
-              <span className="text-[7px] font-black tracking-tighter text-purple-700 leading-none">SPRING</span>
+              <span className="text-[7px] font-black tracking-tighter text-[#055a38] leading-none">SPRING</span>
             </div>
           </div>
 
@@ -502,8 +502,8 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [],
           </div>
 
           {/* Interactive Floating "Click to Open Book" Hint Badge */}
-          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-40 bg-white text-purple-900 px-4 py-1.5 rounded-full shadow-lg border-2 border-purple-300 font-extrabold text-xs sm:text-sm tracking-wide flex items-center gap-2 group-hover:bg-amber-300 group-hover:border-amber-400 group-hover:scale-105 transition-all">
-            <BookOpen className="w-4 h-4 text-purple-700 group-hover:text-amber-950" />
+          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-40 bg-white text-[#055a38] px-4 py-1.5 rounded-full shadow-lg border-2 border-[#8ec63f] font-extrabold text-xs sm:text-sm tracking-wide flex items-center gap-2 group-hover:bg-[#8ec63f] group-hover:text-white group-hover:border-[#65a30d] group-hover:scale-105 transition-all">
+            <BookOpen className="w-4 h-4 text-[#055a38] group-hover:text-white transition-colors" />
             <span>Click to Open Book 📖</span>
           </div>
 

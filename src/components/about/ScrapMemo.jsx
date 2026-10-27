@@ -25,10 +25,10 @@ export default function ScrapMemo({ className = "" }) {
 
           {/* Top Tag: Name & Age Badge */}
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs sm:text-[13px] font-black tracking-wide shadow-xs">
+            <span className="px-2.5 py-0.5 rounded bg-gradient-to-r from-[#055a38] to-[#04442a] text-white text-xs sm:text-[13px] font-black tracking-wide shadow-xs">
               Wahda Adella / 20 y/o
             </span>
-            <span className="text-[10px] text-slate-400 font-mono">#PROFILE</span>
+            <span className="text-[10px] text-[#299ee6] font-mono font-bold">#PROFILE</span>
           </div>
 
           {/* Form fields with ruled dotted lines */}

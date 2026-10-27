@@ -46,12 +46,12 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen lg:h-[100dvh] lg:max-h-[100dvh] py-3 sm:py-4 px-3 sm:px-6 lg:px-8 bg-[#1e58c8] overflow-hidden select-none flex flex-col justify-center items-center"
+      className="relative min-h-screen lg:h-[100dvh] lg:max-h-[100dvh] py-3 sm:py-4 px-3 sm:px-6 lg:px-8 bg-[#259ae6] overflow-hidden select-none flex flex-col justify-center items-center"
       style={{
         backgroundImage: `
-          radial-gradient(circle at 50% 20%, rgba(255,255,255,0.12) 0%, transparent 60%),
-          linear-gradient(to right, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.16) 1px, transparent 1px)
+          radial-gradient(circle at 50% 20%, rgba(255,255,255,0.2) 0%, transparent 60%),
+          linear-gradient(to right, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 1px, transparent 1px)
         `,
         backgroundSize: '100% 100%, 36px 36px, 36px 36px'
       }}
@@ -183,12 +183,20 @@ export default function About() {
                       <div className="space-y-2.5 sm:space-y-3">
                         {experiences.map((exp, idx) => (
                           <div key={idx} className="group relative">
-                            {/* Period & Pink Badge */}
+                            {/* Period & Tag Badge */}
                             <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                               <span className="font-mono font-bold text-xs sm:text-[13px] text-slate-900 tracking-tight">
                                 {exp.period}
                               </span>
-                              <span className="px-2 py-0.5 rounded bg-[#f43f85] text-white text-[11px] sm:text-xs font-bold shadow-xs">
+                              <span
+                                className={`px-2 py-0.5 rounded text-white text-[11px] sm:text-xs font-bold shadow-xs ${
+                                  idx === 0
+                                    ? 'bg-[#055a38]'
+                                    : idx === 1
+                                    ? 'bg-[#299ee6]'
+                                    : 'bg-[#70a827]'
+                                }`}
+                              >
                                 {exp.tag}
                               </span>
                             </div>

@@ -198,14 +198,14 @@ export default function BookmarkTicket({
           </linearGradient>
         </defs>
 
-        {/* ================= 1. LEFT PURPLE BASE TAB (TUCKED DEEP INSIDE BOOK) ================= */}
+        {/* ================= 1. LEFT BASE TAB (TUCKED DEEP INSIDE BOOK) ================= */}
         {/* Extended to x = 0 so the left 32px stays securely tucked behind the front cover! */}
         <g id="purple-base-tab">
-          {/* Purple base background */}
+          {/* Base tab background */}
           <path
             d="M 0 0 L 66 0 L 66 84 L 0 84 Z"
-            fill="#7973b5"
-            className="group-hover/ticket:fill-[#827cb8] transition-colors duration-300"
+            fill="#299ee6"
+            className="group-hover/ticket:fill-[#38adf6] transition-colors duration-300"
           />
           {/* Halftone dot pattern overlay */}
           <path

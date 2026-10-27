@@ -39,7 +39,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#148e8a] overflow-hidden select-none text-white font-sans">
+    <footer className="relative w-full bg-[#1c91d9] overflow-hidden select-none text-white font-sans">
       
       {/* ========================================================================= */}
       {/* DESKTOP / TABLET PANORAMIC VIEW (md:block)                                */}
@@ -61,9 +61,9 @@ export default function Footer() {
             </linearGradient>
 
             <linearGradient id="footerWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#138b87" />
-              <stop offset="50%" stopColor="#159894" />
-              <stop offset="100%" stopColor="#107e7a" />
+              <stop offset="0%" stopColor="#1e9be6" />
+              <stop offset="50%" stopColor="#29a3ec" />
+              <stop offset="100%" stopColor="#1483c6" />
             </linearGradient>
 
             <filter id="footerBadgeShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -300,8 +300,8 @@ export default function Footer() {
           {/* 5. CIRCULAR BADGE IN DUGOUT TRENCH */}
           <g transform="translate(1048, 185)" filter="url(#footerBadgeShadow)">
             <circle cx="0" cy="0" r="76" fill="#f4ead5" stroke="#2b1a11" strokeWidth="4" />
-            <circle cx="0" cy="0" r="66" fill="#148e8a" stroke="#ffffff" strokeWidth="3" />
-            <circle cx="0" cy="0" r="54" fill="#361f14" stroke="#fed44a" strokeWidth="2" />
+            <circle cx="0" cy="0" r="66" fill="#8ec63f" stroke="#ffffff" strokeWidth="3" />
+            <circle cx="0" cy="0" r="54" fill="#055a38" stroke="#fed44a" strokeWidth="2" />
 
             <g textAnchor="middle" fontFamily="'Plus Jakarta Sans', system-ui, sans-serif">
               <text x="0" y="-18" fontSize="10.5" fontWeight="800" fill="#fed44a" letterSpacing="2">
@@ -310,7 +310,7 @@ export default function Footer() {
               <text x="0" y="5" fontSize="16" fontWeight="900" fill="#ffffff" letterSpacing="1">
                 WAHDA
               </text>
-              <text x="0" y="22" fontSize="14" fontWeight="900" fill="#56c6a9" letterSpacing="1.5">
+              <text x="0" y="22" fontSize="14" fontWeight="900" fill="#a3e635" letterSpacing="1.5">
                 ADELLA
               </text>
               <circle cx="-16" cy="34" r="1.8" fill="#fed44a" />
@@ -357,7 +357,7 @@ export default function Footer() {
               <span className="font-semibold underline decoration-white/30 group-hover:decoration-white">
                 Linked
               </span>
-              <span className="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-white text-[#15938f] text-[9.5px] font-black group-hover:scale-105 transition-transform shadow-xs">
+              <span className="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-white text-[#299ee6] text-[9.5px] font-black group-hover:scale-105 transition-transform shadow-xs">
                 in
               </span>
             </a>
@@ -518,9 +518,9 @@ export default function Footer() {
         </div>
 
         {/* Mobile Content Area */}
-        <div className="bg-[#14918d] px-6 py-8 flex flex-col items-center text-center space-y-6">
+        <div className="bg-[#1c91d9] px-6 py-8 flex flex-col items-center text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-white text-xs font-bold tracking-wider uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#fed44a]" />
+            <span className="w-2 h-2 rounded-full bg-[#8ec63f]" />
             <span>Wahda Adella Portfolio</span>
           </div>
 
@@ -572,7 +572,7 @@ export default function Footer() {
                 {email}
               </a>
               <button onClick={handleCopyEmail} className="p-1 text-white/80 hover:text-white">
-                {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#fed44a]" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#a3e635]" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
 
@@ -581,7 +581,7 @@ export default function Footer() {
                 {phone}
               </a>
               <button onClick={handleCopyPhone} className="p-1 text-white/80 hover:text-white">
-                {copiedPhone ? <Check className="w-3.5 h-3.5 text-[#fed44a]" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedPhone ? <Check className="w-3.5 h-3.5 text-[#a3e635]" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
           </div>
@@ -589,7 +589,7 @@ export default function Footer() {
           <div className="pt-2 flex flex-col items-center gap-3">
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#15938f] font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#055a38] font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition-all"
             >
               <ArrowUp className="w-3.5 h-3.5" />
               <span>Back to Top</span>

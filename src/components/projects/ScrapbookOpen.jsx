@@ -32,23 +32,23 @@ export default function ScrapbookOpen({
 
       {/* Top Floating Controls Bar */}
       <div className="flex items-center justify-between mb-3 px-2">
-        <div className="inline-flex items-center gap-2 bg-purple-900/40 border border-purple-400/30 px-3 py-1 rounded-full text-xs font-semibold text-purple-200 backdrop-blur-md">
-          <BookMarked className="w-3.5 h-3.5 text-purple-300" />
+        <div className="inline-flex items-center gap-2 bg-[#055a38]/60 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-semibold text-emerald-100 backdrop-blur-md">
+          <BookMarked className="w-3.5 h-3.5 text-emerald-300" />
           <span>Project Journal • {currentIndex + 1} of {projects.length}</span>
         </div>
 
         {/* Close Book Button */}
         <button
           onClick={onCloseBook}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-purple-900 font-bold text-xs sm:text-sm shadow-md border border-purple-200 transition-all hover:scale-105"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#055a38] font-bold text-xs sm:text-sm shadow-md border border-sky-200 transition-all hover:scale-105"
         >
-          <X className="w-3.5 h-3.5 text-purple-600" />
+          <X className="w-3.5 h-3.5 text-[#055a38]" />
           <span>Close Book 📕</span>
         </button>
       </div>
 
       {/* ================= OPEN 2-PAGE SPREAD ================= */}
-      <div className="relative rounded-3xl bg-[#fdfcfa] shadow-[0_30px_70px_rgba(0,0,0,0.45)] border-4 border-[#8e88c5] overflow-visible">
+      <div className="relative rounded-3xl bg-[#fdfcfa] shadow-[0_30px_70px_rgba(0,0,0,0.45)] border-4 border-[#299ee6] overflow-visible">
 
         {/* Outer Shadow Crease */}
         <div className="absolute inset-0 rounded-[1.4rem] pointer-events-none shadow-inner" />
@@ -62,7 +62,7 @@ export default function ScrapbookOpen({
             style={{
               backgroundColor: '#faf8f5',
               backgroundImage: `
-                radial-gradient(circle at 10% 20%, rgba(200, 196, 240, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 10% 20%, rgba(200, 240, 220, 0.25) 0%, transparent 40%),
                 linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(148, 163, 184, 0.15) 1px, transparent 1px)
               `,
@@ -70,11 +70,11 @@ export default function ScrapbookOpen({
             }}
           >
             {/* Top Left Washi Tape Decor */}
-            <div className="absolute top-3 left-4 w-20 h-5 bg-purple-200/60 border border-purple-300/40 backdrop-blur-xs rotate-[-6deg] shadow-xs pointer-events-none" />
+            <div className="absolute top-3 left-4 w-20 h-5 bg-sky-200/70 border border-sky-300/50 backdrop-blur-xs rotate-[-6deg] shadow-xs pointer-events-none" />
 
             {/* Left Page Header / Stamp */}
             <div className="flex items-center justify-between mb-4 relative z-10">
-              <span className="font-mono text-xs font-black text-purple-800 tracking-wider uppercase px-2.5 py-0.5 rounded bg-purple-100 border border-purple-200">
+              <span className="font-mono text-xs font-black text-[#055a38] tracking-wider uppercase px-2.5 py-0.5 rounded bg-sky-100 border border-sky-200">
                 NO. 0{currentIndex + 1} • {currentProject?.featured ? '★ FEATURED' : 'BUILD'}
               </span>
               <span className="text-amber-500 font-mono text-xs font-bold">
@@ -112,7 +112,7 @@ export default function ScrapbookOpen({
                 {currentProject?.technologies?.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-purple-900 border border-purple-300 shadow-2xs hover:bg-purple-100 transition-colors"
+                    className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-[#055a38] border border-sky-300 shadow-2xs hover:bg-sky-100 transition-colors"
                   >
                     {tech}
                   </span>
@@ -146,8 +146,8 @@ export default function ScrapbookOpen({
 
             {/* Project Title & Overview */}
             <div className="space-y-3">
-              <div className="border-b-2 border-purple-200 pb-2">
-                <span className="text-xs font-black text-purple-600 uppercase tracking-widest font-mono">
+              <div className="border-b-2 border-sky-200 pb-2">
+                <span className="text-xs font-black text-[#055a38] uppercase tracking-widest font-mono">
                   Case Study
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
@@ -173,7 +173,7 @@ export default function ScrapbookOpen({
                   href={currentProject.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all hover:scale-102"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-[#299ee6] to-[#055a38] text-white shadow-md hover:shadow-lg hover:shadow-sky-500/25 transition-all hover:scale-102"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Live Demo</span>

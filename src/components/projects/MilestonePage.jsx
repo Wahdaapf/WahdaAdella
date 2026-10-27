@@ -11,18 +11,18 @@ function CertificatePlaceholderCard({ milestone, pageNumber }) {
   const isGold = milestone.badge?.includes('GOLD') || milestone.badge?.includes('MAPRES') || milestone.badge?.includes('1ST') || milestone.badge?.includes('CHAMPION');
 
   return (
-    <div className="w-full h-full relative overflow-hidden rounded-lg bg-gradient-to-br from-[#1e1b4b] via-[#0f172a] to-[#1e293b] p-3 sm:p-4 text-white flex flex-col justify-between border border-purple-500/30 shadow-inner select-none">
+    <div className="w-full h-full relative overflow-hidden rounded-lg bg-gradient-to-br from-[#0c4a6e] via-[#075985] to-[#055a38] p-3 sm:p-4 text-white flex flex-col justify-between border border-sky-400/40 shadow-inner select-none">
       {/* Decorative Guilloche / Border Pattern */}
-      <div className="absolute inset-1.5 border border-dashed border-amber-300/30 rounded pointer-events-none" />
-      <div className="absolute inset-2 border border-purple-400/20 rounded pointer-events-none" />
+      <div className="absolute inset-1.5 border border-dashed border-emerald-300/40 rounded pointer-events-none" />
+      <div className="absolute inset-2 border border-sky-300/20 rounded pointer-events-none" />
 
       {/* Top Banner */}
       <div className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <div className={`w-6 h-6 rounded-full flex items-center justify-center ${isGold ? 'bg-amber-400/20 text-amber-300' : 'bg-purple-400/20 text-purple-300'} border border-white/10 shadow-xs`}>
-            {isGold ? <Medal className="w-3.5 h-3.5" /> : <Award className="w-3.5 h-3.5 text-purple-300" />}
+          <div className={`w-6 h-6 rounded-full flex items-center justify-center ${isGold ? 'bg-amber-400/20 text-amber-300' : 'bg-emerald-400/25 text-emerald-300'} border border-white/10 shadow-xs`}>
+            {isGold ? <Medal className="w-3.5 h-3.5" /> : <Award className="w-3.5 h-3.5 text-emerald-300" />}
           </div>
-          <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-purple-200/90 font-bold">
+          <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-emerald-200/90 font-bold">
             OFFICIAL CERTIFICATE
           </span>
         </div>
@@ -33,19 +33,19 @@ function CertificatePlaceholderCard({ milestone, pageNumber }) {
 
       {/* Center Award Title & Institution */}
       <div className="relative z-10 text-center my-auto py-1">
-        <p className="text-[9px] uppercase tracking-wider text-slate-400 font-mono">Awarded To Wahda Adella For</p>
+        <p className="text-[9px] uppercase tracking-wider text-slate-300 font-mono">Awarded To Wahda Adella For</p>
         <h4 className="text-xs sm:text-sm font-black text-white tracking-tight leading-snug mt-0.5 drop-shadow-xs line-clamp-2">
           {milestone.title}
         </h4>
-        <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[9.5px] text-purple-200 backdrop-blur-xs border border-white/10">
-          <Building2 className="w-2.5 h-2.5 text-purple-300" />
+        <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[9.5px] text-emerald-100 backdrop-blur-xs border border-white/10">
+          <Building2 className="w-2.5 h-2.5 text-emerald-300" />
           <span className="truncate max-w-[200px]">{milestone.institution}</span>
         </div>
       </div>
 
       {/* Bottom Ribbon & Badge Stamp */}
-      <div className="relative z-10 flex items-center justify-between pt-1 border-t border-white/10 text-[9px] text-slate-400 font-mono">
-        <span className="truncate max-w-[170px] text-purple-300 font-semibold">{milestone.badge}</span>
+      <div className="relative z-10 flex items-center justify-between pt-1 border-t border-white/10 text-[9px] text-slate-300 font-mono">
+        <span className="truncate max-w-[170px] text-emerald-300 font-semibold">{milestone.badge}</span>
         <span className="text-amber-300 font-bold">FIG. {pageNumber}</span>
       </div>
     </div>

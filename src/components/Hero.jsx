@@ -6,13 +6,13 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] flex flex-col justify-center items-center pt-14 pb-4 px-3 sm:px-6 bg-[#edf3f0] overflow-x-hidden select-none"
+      className="relative min-h-[100dvh] flex flex-col justify-center items-center pt-14 pb-4 px-3 sm:px-6 bg-[#eef7fd] overflow-x-hidden select-none"
     >
       {/* Decorative Dotted Curves Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
         {/* Upper dotted curve */}
         <svg
-          className="absolute top-8 left-10 w-[420px] h-[240px] opacity-35 text-[#8aa99f]"
+          className="absolute top-8 left-10 w-[420px] h-[240px] opacity-35 text-[#7ec6f8]"
           fill="none"
           viewBox="0 0 500 300"
         >
@@ -27,7 +27,7 @@ export default function Hero() {
 
         {/* Lower right dotted trail behind cards */}
         <svg
-          className="absolute bottom-2 right-4 w-[360px] h-[320px] opacity-40 text-[#8aa99f]"
+          className="absolute bottom-2 right-4 w-[360px] h-[320px] opacity-40 text-[#7ec6f8]"
           fill="none"
           viewBox="0 0 380 350"
         >
@@ -49,11 +49,11 @@ export default function Hero() {
 
         {/* Bottom circle cluster */}
         <div className="absolute -bottom-6 left-1/4 flex items-center gap-2 opacity-25">
-          <div className="w-4 h-4 rounded-full bg-[#729288]" />
-          <div className="w-6 h-6 rounded-full bg-[#729288]" />
-          <div className="w-8 h-8 rounded-full bg-[#729288]" />
-          <div className="w-6 h-6 rounded-full bg-[#729288]" />
-          <div className="w-4 h-4 rounded-full bg-[#729288]" />
+          <div className="w-4 h-4 rounded-full bg-[#299ee6]" />
+          <div className="w-6 h-6 rounded-full bg-[#8ec63f]" />
+          <div className="w-8 h-8 rounded-full bg-[#299ee6]" />
+          <div className="w-6 h-6 rounded-full bg-[#8ec63f]" />
+          <div className="w-4 h-4 rounded-full bg-[#299ee6]" />
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export default function Hero() {
         Reverted to max-w-5xl / max-w-6xl (bukan 90%)
         overflow-visible to allow avatar and chibi head to poke out from top!
       */}
-      <div className="relative max-w-5xl lg:max-w-6xl w-full mx-auto rounded-[2.8rem] bg-[#f8faf8] border-[2px] border-[#d8e5df] shadow-2xl p-3 sm:p-5 lg:p-6 mt-16 sm:mt-20 my-auto overflow-visible">
+      <div className="relative max-w-5xl lg:max-w-6xl w-full mx-auto rounded-[2.8rem] bg-white border-[2px] border-[#cce5f7] shadow-2xl p-3 sm:p-5 lg:p-6 mt-16 sm:mt-20 my-auto overflow-visible">
 
         {/* Main Content Layout: Sage Green Card on Left/Center + Outside Widgets on Right */}
         <div className="relative flex flex-col lg:flex-row items-stretch gap-4 sm:gap-6 overflow-visible">
@@ -84,12 +84,12 @@ export default function Hero() {
             {/* 3D Solid Layer Underneath (Extruded Shadow Shape) */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-y-2 translate-x-3 sm:translate-y-2.5 sm:translate-x-4 rounded-[2.2rem] bg-[#c5dcd3] border-[2px] border-[#a9c7bc] pointer-events-none -z-0"
+              className="absolute inset-0 translate-y-2 translate-x-3 sm:translate-y-2.5 sm:translate-x-4 rounded-[2.2rem] bg-[#bae6fd] border-[2px] border-[#7dd3fc] pointer-events-none -z-0"
             />
 
 
-            {/* SAGE GREEN CARD (Foreground) */}
-            <div className="relative rounded-[2.2rem] bg-[#718f86] text-white p-4 sm:p-6 lg:p-7 border-[2px] border-white/50 flex flex-col justify-between overflow-visible z-10 shadow-lg">
+            {/* FRESH SKY BLUE CARD (Foreground) */}
+            <div className="relative rounded-[2.2rem] bg-gradient-to-br from-[#2ea5ec] to-[#1c92df] text-white p-4 sm:p-6 lg:p-7 border-[2px] border-white/60 flex flex-col justify-between overflow-visible z-10 shadow-lg">
 
               {/* Main Content inside Green Card: Left Column (Avatar + Inside Box) + Right Column (Heading, Chibi, Kotak 4 Bio, Traits) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start overflow-visible">
@@ -123,9 +123,9 @@ export default function Hero() {
                       />
                     </svg>
 
-                    {/* Concentric Multi-Ring Structure - Outer green border matching card (#718f86), slim middle white ring, slim inner terracotta ring */}
-                    <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] rounded-full p-[3px] sm:p-1 bg-white border-[10px] sm:border-[12px] border-[#718f86] relative z-10">
-                      <div className="w-full h-full rounded-full p-[3px] sm:p-1 bg-[#8c5044] border border-white/40 overflow-hidden flex items-center justify-center">
+                    {/* Concentric Multi-Ring Structure - Outer forest green border (#055a38), slim middle white ring, slim inner meadow green ring */}
+                    <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] rounded-full p-[3px] sm:p-1 bg-white border-[10px] sm:border-[12px] border-[#055a38] relative z-10">
+                      <div className="w-full h-full rounded-full p-[3px] sm:p-1 bg-[#8ec63f] border border-white/40 overflow-hidden flex items-center justify-center">
                         <img
                           src="/images/profile-photo.jpg"
                           alt="Wahda Adella Profile"
@@ -187,10 +187,10 @@ export default function Hero() {
                   <div className="relative overflow-visible z-20 pt-1 sm:pt-2">
                     {/* Heading Text */}
                     <div className="z-10 relative max-w-[55%] sm:max-w-[48%]">
-                      <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#b8d2c9] italic block mb-3 sm:mb-4">
+                      <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#bae6fd] italic block mb-3 sm:mb-4">
                         developer entries
                       </span>
-                      <span className="text-sm sm:text-base font-bold tracking-widest text-[#d8eae4] uppercase block mb-2 sm:mb-3">
+                      <span className="text-sm sm:text-base font-bold tracking-widest text-[#e0f2fe] uppercase block mb-2 sm:mb-3">
                         HEY, IT'S
                       </span>
                       <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight drop-shadow-sm leading-tight">
@@ -234,7 +234,7 @@ export default function Hero() {
                       />
 
                       <div
-                        className="text-[#385148] px-8 sm:px-10 py-7 sm:py-8 relative z-10 text-center"
+                        className="text-[#064e3b] px-8 sm:px-10 py-7 sm:py-8 relative z-10 text-center"
                         style={{ backgroundImage: 'url(/images/bio-bubble.svg)', backgroundSize: '100% 100%', backgroundRepeat: 'no-repeat', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.15))' }}
                       >
 
@@ -247,24 +247,24 @@ export default function Hero() {
                     {/* Traits Row & Quick Action Buttons */}
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-1">
                       {/* Traits Row */}
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#5d7c73]/70 border border-white/10 text-xs font-semibold">
+                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#055a38]/85 border border-white/20 text-xs font-semibold">
                         <span className="text-white">fullstack</span>
-                        <span className="text-[#fcd34d]">creative</span>
-                        <span className="text-[#fca5a5]">developer</span>
+                        <span className="text-[#a3e635]">creative</span>
+                        <span className="text-[#bae6fd]">developer</span>
                       </div>
 
                       {/* Action Buttons */}
                       <div className="flex items-center gap-2">
                         <a
                           href="#projects"
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-[#4f6f65] hover:bg-[#edf4f0] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-[#055a38] hover:bg-[#f0fdf4] shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1"
                         >
                           <span>View Projects</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </a>
                         <a
                           href="#contact"
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#58756c] text-white hover:bg-[#4a655d] border border-white/30 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#055a38] text-white hover:bg-[#03442a] border border-white/30 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
                         >
                           Contact Me
                         </a>
@@ -298,7 +298,7 @@ export default function Hero() {
                   height="34"
                   viewBox="0 0 48 34"
                   fill="none"
-                  className="text-[#557b6f] filter drop-shadow-sm"
+                  className="text-[#2ca6ec] filter drop-shadow-sm"
                 >
                   {/* Gentle curved dashed swoosh */}
                   <path
@@ -320,7 +320,7 @@ export default function Hero() {
               </div>
 
               {/* Click Me Text */}
-              <span className="font-['Fredoka',sans-serif] text-lg sm:text-xl md:text-2xl font-bold text-[#456359] tracking-wide select-none">
+              <span className="font-['Fredoka',sans-serif] text-lg sm:text-xl md:text-2xl font-bold text-[#055a38] tracking-wide select-none">
                 click me!
               </span>
 
@@ -349,7 +349,7 @@ export default function Hero() {
               Kotak kedua dan ketiga berada DI LUAR kotak hijau (pada kanvas putih)!
             */}
             {/* 3 BADGES CONTAINER with white card bg & padding */}
-            <div className="relative z-30 lg:-ml-12 xl:-ml-14 bg-[#f8faf8] border-[2px] border-[#d8e5df] rounded-[1.8rem] p-2.5 sm:p-3 shadow-lg">
+            <div className="relative z-30 lg:-ml-12 xl:-ml-14 bg-white border-[2px] border-[#cce5f7] rounded-[1.8rem] p-2.5 sm:p-3 shadow-lg">
               <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
 
                 {/* Kotak 1: [ GitHub ] */}
@@ -394,12 +394,12 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title="View Wahda's CV / Resume"
-                  className="group bg-[#fcfdfd] rounded-2xl p-2 sm:p-2.5 min-h-[84px] sm:min-h-[92px] text-center border-[3.5px] border-[#3fa387] shadow-sm hover:border-[#2a876e] flex flex-col items-center justify-center gap-1.5 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer"
+                  className="group bg-[#fcfdfd] rounded-2xl p-2 sm:p-2.5 min-h-[84px] sm:min-h-[92px] text-center border-[3.5px] border-[#8ec63f] shadow-sm hover:border-[#65a30d] flex flex-col items-center justify-center gap-1.5 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer"
                 >
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#eef8f5] border border-[#bfe5da] flex items-center justify-center my-0.5 group-hover:scale-105 transition-transform">
-                    <FileText className="w-5 h-5 text-[#2e8b71]" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#f7fee7] border border-[#d9f99d] flex items-center justify-center my-0.5 group-hover:scale-105 transition-transform">
+                    <FileText className="w-5 h-5 text-[#3f6e16]" />
                   </div>
-                  <span className="text-xs sm:text-[13px] font-bold text-[#2e8b71] font-sans group-hover:text-[#1e6b55]">
+                  <span className="text-xs sm:text-[13px] font-bold text-[#3f6e16] font-sans group-hover:text-[#1a2e05]">
                     Curriculum Vitae
                   </span>
                 </a>
@@ -410,11 +410,11 @@ export default function Hero() {
             {/* Bottom Right: Git Meme Card with Bunbun Mascot protruding out */}
             <div className="relative pt-2 lg:-ml-6 xl:-ml-8">
               {/* Note Card on White Canvas */}
-              <div className="bg-white text-[#3b544b] rounded-[1.6rem] p-4 sm:p-5 pr-12 sm:pr-14 shadow-md border border-[#dee9e4] relative z-10">
-                <div className="text-xs sm:text-[13.5px] font-bold text-[#55786c] mb-2.5 flex items-center gap-1.5">
+              <div className="bg-white text-[#064e3b] rounded-[1.6rem] p-4 sm:p-5 pr-12 sm:pr-14 shadow-md border border-[#cce5f7] relative z-10">
+                <div className="text-xs sm:text-[13.5px] font-bold text-[#055a38] mb-2.5 flex items-center gap-1.5">
                   🔥 The building is on fire!
                 </div>
-                <div className="text-[11px] sm:text-[12px] leading-relaxed text-[#425e54] font-medium space-y-1.5 sm:space-y-2">
+                <div className="text-[11px] sm:text-[12px] leading-relaxed text-[#14532d] font-medium space-y-1.5 sm:space-y-2">
                   <div>1. git add .</div>
                   <div>2. git commit -m &quot;final commit&quot;</div>
                   <div>3. git push origin main</div>
@@ -444,7 +444,7 @@ export default function Hero() {
         </div>
 
         {/* Speech-Bubble Notch on the Bottom Left of the Outer White Card */}
-        <div className="absolute -bottom-3 left-16 w-6 h-6 bg-[#f8faf8] border-b-2 border-r-2 border-[#d8e5df] transform rotate-45" />
+        <div className="absolute -bottom-3 left-16 w-6 h-6 bg-white border-b-2 border-r-2 border-[#cce5f7] transform rotate-45" />
 
       </div>
 
@@ -452,7 +452,7 @@ export default function Hero() {
       <div className="flex justify-center mt-3">
         <a
           href="#about"
-          className="flex items-center gap-1 text-[11px] font-semibold text-[#66867d] hover:text-[#425e55] transition-colors"
+          className="flex items-center gap-1 text-[11px] font-semibold text-[#0284c7] hover:text-[#0369a1] transition-colors"
         >
           <span>Explore Portfolio</span>
           <ArrowDown className="w-3.5 h-3.5 animate-bounce" />

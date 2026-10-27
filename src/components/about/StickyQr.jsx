@@ -14,7 +14,7 @@ export default function StickyQr({ className = "" }) {
         {/* Translated Doodle Caption */}
         <div className="text-[11px] sm:text-xs font-black leading-tight text-slate-800">
           <p className="text-sky-600 font-extrabold tracking-wide uppercase">Scan QR</p>
-          <p className="text-rose-500 font-extrabold whitespace-nowrap">Give an Offer! 💼</p>
+          <p className="text-[#055a38] font-extrabold whitespace-nowrap">Give an Offer! 💼</p>
         </div>
 
         {/* Doodle Curved Arrow pointing Right towards QR */}
