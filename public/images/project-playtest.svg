@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="ptBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#141c2e" />
+    </linearGradient>
+    <linearGradient id="ptPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#ptBg)" />
+  <rect x="1" y="1" width="798" height="498" rx="15" stroke="#1f293d" stroke-width="2" />
+
+  <!-- Top bar -->
+  <rect x="20" y="20" width="760" height="50" rx="10" fill="#151d30" stroke="#253350" />
+  <circle cx="48" cy="45" r="6" fill="#ef4444" />
+  <circle cx="68" cy="45" r="6" fill="#f59e0b" />
+  <circle cx="88" cy="45" r="6" fill="#10b981" />
+  <text x="115" y="50" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">PlayTest ID — Developer &amp; Beta Tester Platform</text>
+  <rect x="635" y="32" width="125" height="26" rx="6" fill="url(#ptPurple)" />
+  <text x="697" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">+ Launch New Test</text>
+
+  <!-- Metrics row -->
+  <rect x="20" y="84" width="180" height="70" rx="8" fill="#131b2e" stroke="#202c44" />
+  <text x="36" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Active Testing Projects</text>
+  <text x="36" y="136" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="bold">24 Campaigns</text>
+
+  <rect x="212" y="84" width="180" height="70" rx="8" fill="#131b2e" stroke="#202c44" />
+  <text x="228" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Verified Testers</text>
+  <text x="228" y="136" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="22" font-weight="bold">1,840 Users</text>
+
+  <rect x="404" y="84" width="180" height="70" rx="8" fill="#131b2e" stroke="#202c44" />
+  <text x="420" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Bugs Reported &amp; Fixed</text>
+  <text x="420" y="136" fill="#ec4899" font-family="system-ui, sans-serif" font-size="22" font-weight="bold">512 Resolved</text>
+
+  <rect x="596" y="84" width="184" height="70" rx="8" fill="#131b2e" stroke="#202c44" />
+  <text x="612" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Filament Admin Panel</text>
+  <text x="612" y="136" fill="#10b981" font-family="system-ui, sans-serif" font-size="18" font-weight="bold">v3 Powered</text>
+
+  <!-- Left: Campaigns List -->
+  <rect x="20" y="166" width="460" height="314" rx="10" fill="#131b2e" stroke="#202c44" />
+  <text x="36" y="194" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">Live Testing Programs (Open for Testers)</text>
+
+  <!-- Campaign 1 -->
+  <rect x="36" y="210" width="428" height="76" rx="8" fill="#19233c" stroke="#293758" />
+  <circle cx="68" cy="248" r="22" fill="#8b5cf6" />
+  <text x="68" y="254" fill="#ffffff" font-size="18" text-anchor="middle">🎮</text>
+  <text x="104" y="234" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">Aetheria RPG - Combat Balancing Test</text>
+  <text x="104" y="252" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Platform: Android &amp; iOS • Testers: 45/50 • Reward: Rp 150k</text>
+  <rect x="104" y="262" width="70" height="18" rx="4" fill="#10b981" fill-opacity="0.2" />
+  <text x="139" y="275" fill="#34d399" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">Open Beta</text>
+  <rect x="370" y="235" width="84" height="26" rx="6" fill="#8b5cf6" />
+  <text x="412" y="252" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Join Test</text>
+
+  <!-- Campaign 2 -->
+  <rect x="36" y="296" width="428" height="76" rx="8" fill="#19233c" stroke="#293758" />
+  <circle cx="68" cy="334" r="22" fill="#ec4899" />
+  <text x="68" y="340" fill="#ffffff" font-size="18" text-anchor="middle">📱</text>
+  <text x="104" y="320" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">QuickCart - Payment Flow UX Audit</text>
+  <text x="104" y="338" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Platform: Web Desktop • Testers: 20/20 • Reward: Rp 100k</text>
+  <rect x="104" y="348" width="70" height="18" rx="4" fill="#f59e0b" fill-opacity="0.2" />
+  <text x="139" y="361" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">In Review</text>
+  <rect x="370" y="321" width="84" height="26" rx="6" fill="#334155" />
+  <text x="412" y="338" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Full</text>
+
+  <!-- Campaign 3 -->
+  <rect x="36" y="382" width="428" height="76" rx="8" fill="#19233c" stroke="#293758" />
+  <circle cx="68" cy="420" r="22" fill="#06b6d4" />
+  <text x="68" y="426" fill="#ffffff" font-size="18" text-anchor="middle">🛡️</text>
+  <text x="104" y="406" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">SecureVault - Auth &amp; Session Pen-Test</text>
+  <text x="104" y="424" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Platform: Flutter Mobile • Testers: 12/30 • Reward: Rp 200k</text>
+  <rect x="104" y="434" width="70" height="18" rx="4" fill="#10b981" fill-opacity="0.2" />
+  <text x="139" y="447" fill="#34d399" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">Active Now</text>
+  <rect x="370" y="407" width="84" height="26" rx="6" fill="#8b5cf6" />
+  <text x="412" y="424" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Join Test</text>
+
+  <!-- Right: Bug & Feedback Feed -->
+  <rect x="495" y="166" width="285" height="314" rx="10" fill="#131b2e" stroke="#202c44" />
+  <text x="515" y="194" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">Tester Bug Tracker &amp; Feedback</text>
+
+  <!-- Bug card 1 -->
+  <rect x="515" y="210" width="245" height="70" rx="6" fill="#1c2640" stroke="#2e3d64" />
+  <rect x="525" y="222" width="60" height="18" rx="4" fill="#ef4444" fill-opacity="0.2" />
+  <text x="555" y="235" fill="#f87171" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">CRITICAL</text>
+  <text x="595" y="235" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">2 mins ago</text>
+  <text x="525" y="258" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Checkout button freeze on iOS 17</text>
+  <text x="525" y="272" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">Tester: @alex_dev • Status: Verified</text>
+
+  <!-- Bug card 2 -->
+  <rect x="515" y="290" width="245" height="70" rx="6" fill="#1c2640" stroke="#2e3d64" />
+  <rect x="525" y="302" width="60" height="18" rx="4" fill="#f59e0b" fill-opacity="0.2" />
+  <text x="555" y="315" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">MEDIUM</text>
+  <text x="595" y="315" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">18 mins ago</text>
+  <text x="525" y="338" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Dark mode contrast in settings</text>
+  <text x="525" y="352" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">Tester: @citra_ui • Status: Investigating</text>
+
+  <!-- Bug card 3 -->
+  <rect x="515" y="370" width="245" height="70" rx="6" fill="#1c2640" stroke="#2e3d64" />
+  <rect x="525" y="382" width="60" height="18" rx="4" fill="#10b981" fill-opacity="0.2" />
+  <text x="555" y="395" fill="#34d399" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">RESOLVED</text>
+  <text x="595" y="395" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">1 hr ago</text>
+  <text x="525" y="418" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Missing verification email resend</text>
+  <text x="525" y="432" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">Merged in Sprint #12</text>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="dmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1222" />
+      <stop offset="100%" stop-color="#182038" />
+    </linearGradient>
+    <linearGradient id="dmTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#dmBg)" />
+  <rect x="1" y="1" width="798" height="498" rx="15" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Top bar -->
+  <rect x="20" y="20" width="760" height="50" rx="10" fill="#131c33" stroke="#233054" />
+  <circle cx="48" cy="45" r="6" fill="#ef4444" />
+  <circle cx="68" cy="45" r="6" fill="#f59e0b" />
+  <circle cx="88" cy="45" r="6" fill="#10b981" />
+  <text x="115" y="50" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">DeciMate — Multi-Criteria Decision Support System</text>
+  <rect x="625" y="32" width="135" height="26" rx="6" fill="url(#dmTeal)" />
+  <text x="692" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">📊 Import Spreadsheet</text>
+
+  <!-- Algorithm Badges -->
+  <rect x="20" y="84" width="180" height="66" rx="8" fill="#121b33" stroke="#202c4f" />
+  <text x="36" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Bobot Kriteria 1</text>
+  <text x="36" y="128" fill="#14b8a6" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">CRITIC Method</text>
+  <text x="36" y="142" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Correlation &amp; Std Dev</text>
+
+  <rect x="212" y="84" width="180" height="66" rx="8" fill="#121b33" stroke="#202c4f" />
+  <text x="228" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Bobot Kriteria 2</text>
+  <text x="228" y="128" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">ENTROPY Method</text>
+  <text x="228" y="142" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Information Uncertainty</text>
+
+  <rect x="404" y="84" width="180" height="66" rx="8" fill="#121b33" stroke="#202c4f" />
+  <text x="420" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Perangkingan 1</text>
+  <text x="420" y="128" fill="#a855f7" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">TOPSIS Ranking</text>
+  <text x="420" y="142" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Ideal Solution Distance</text>
+
+  <rect x="596" y="84" width="184" height="66" rx="8" fill="#121b33" stroke="#202c4f" />
+  <text x="612" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Perangkingan 2</text>
+  <text x="612" y="128" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">MABAC Method</text>
+  <text x="612" y="142" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Border Approximation</text>
+
+  <!-- Matrix Data Grid Table -->
+  <rect x="20" y="162" width="460" height="318" rx="10" fill="#121b33" stroke="#202c4f" />
+  <text x="36" y="188" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">Matriks Keputusan &amp; Normalisasi Alternatif</text>
+
+  <!-- Table Header -->
+  <rect x="36" y="204" width="428" height="30" rx="4" fill="#1b2749" />
+  <text x="48" y="224" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">KODE</text>
+  <text x="110" y="224" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">NAMA ALTERNATIF</text>
+  <text x="270" y="224" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">C1 (Biaya)</text>
+  <text x="345" y="224" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">C2 (Kualitas)</text>
+  <text x="425" y="224" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">C3 (Waktu)</text>
+
+  <!-- Row 1 -->
+  <rect x="36" y="240" width="428" height="36" rx="4" fill="#16203c" />
+  <text x="48" y="263" fill="#14b8a6" font-family="monospace" font-size="11" font-weight="bold">A01</text>
+  <text x="110" y="263" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Vendor Cloud AWS</text>
+  <text x="270" y="263" fill="#94a3b8" font-family="monospace" font-size="11">0.824</text>
+  <text x="345" y="263" fill="#94a3b8" font-family="monospace" font-size="11">0.965</text>
+  <text x="425" y="263" fill="#94a3b8" font-family="monospace" font-size="11">0.910</text>
+
+  <!-- Row 2 -->
+  <rect x="36" y="282" width="428" height="36" rx="4" fill="#16203c" />
+  <text x="48" y="305" fill="#14b8a6" font-family="monospace" font-size="11" font-weight="bold">A02</text>
+  <text x="110" y="305" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Google Cloud Platform</text>
+  <text x="270" y="305" fill="#94a3b8" font-family="monospace" font-size="11">0.890</text>
+  <text x="345" y="305" fill="#94a3b8" font-family="monospace" font-size="11">0.940</text>
+  <text x="425" y="305" fill="#94a3b8" font-family="monospace" font-size="11">0.885</text>
+
+  <!-- Row 3 -->
+  <rect x="36" y="324" width="428" height="36" rx="4" fill="#16203c" />
+  <text x="48" y="347" fill="#14b8a6" font-family="monospace" font-size="11" font-weight="bold">A03</text>
+  <text x="110" y="347" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Microsoft Azure</text>
+  <text x="270" y="347" fill="#94a3b8" font-family="monospace" font-size="11">0.760</text>
+  <text x="345" y="347" fill="#94a3b8" font-family="monospace" font-size="11">0.915</text>
+  <text x="425" y="347" fill="#94a3b8" font-family="monospace" font-size="11">0.850</text>
+
+  <!-- Row 4 -->
+  <rect x="36" y="366" width="428" height="36" rx="4" fill="#16203c" />
+  <text x="48" y="389" fill="#14b8a6" font-family="monospace" font-size="11" font-weight="bold">A04</text>
+  <text x="110" y="389" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">DigitalOcean Cloud</text>
+  <text x="270" y="389" fill="#94a3b8" font-family="monospace" font-size="11">0.920</text>
+  <text x="345" y="389" fill="#94a3b8" font-family="monospace" font-size="11">0.820</text>
+  <text x="425" y="389" fill="#94a3b8" font-family="monospace" font-size="11">0.890</text>
+
+  <!-- Summary info -->
+  <rect x="36" y="414" width="428" height="52" rx="6" fill="#182343" stroke="#253564" />
+  <text x="48" y="435" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Dynamic Criteria Weighting Active</text>
+  <text x="48" y="453" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Kombinasi CRITIC (Objektif) &amp; ENTROPY terintegrasi otomatis.</text>
+
+  <!-- Right: Final Ranking Results -->
+  <rect x="495" y="162" width="285" height="318" rx="10" fill="#121b33" stroke="#202c4f" />
+  <text x="515" y="188" fill="#14b8a6" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">Hasil Perangkingan Akhir</text>
+
+  <!-- Rank 1 Card -->
+  <rect x="515" y="204" width="245" height="68" rx="8" fill="#182647" stroke="#14b8a6" />
+  <circle cx="536" cy="238" r="14" fill="#14b8a6" />
+  <text x="536" y="243" fill="#ffffff" font-family="monospace" font-size="12" font-weight="900" text-anchor="middle">#1</text>
+  <text x="560" y="228" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Vendor Cloud AWS</text>
+  <text x="560" y="244" fill="#34d399" font-family="system-ui, sans-serif" font-size="10">TOPSIS Score: 0.8942</text>
+  <text x="560" y="258" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="9">MABAC Distance: +0.418</text>
+
+  <!-- Rank 2 Card -->
+  <rect x="515" y="280" width="245" height="56" rx="8" fill="#16203c" stroke="#253359" />
+  <circle cx="536" cy="308" r="14" fill="#38bdf8" />
+  <text x="536" y="313" fill="#ffffff" font-family="monospace" font-size="12" font-weight="900" text-anchor="middle">#2</text>
+  <text x="560" y="300" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Google Cloud Platform</text>
+  <text x="560" y="318" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">TOPSIS Score: 0.8120</text>
+
+  <!-- Rank 3 Card -->
+  <rect x="515" y="344" width="245" height="56" rx="8" fill="#16203c" stroke="#253359" />
+  <circle cx="536" cy="372" r="14" fill="#64748b" />
+  <text x="536" y="377" fill="#ffffff" font-family="monospace" font-size="12" font-weight="900" text-anchor="middle">#3</text>
+  <text x="560" y="364" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">DigitalOcean Cloud</text>
+  <text x="560" y="382" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">TOPSIS Score: 0.7350</text>
+
+  <rect x="515" y="412" width="245" height="54" rx="6" fill="#16203c" stroke="#253359" />
+  <text x="525" y="432" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10">Export File Spreadsheet (.xlsx)</text>
+  <text x="525" y="452" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">✓ Matriks Hasil Perhitungan Ready</text>
+</svg>

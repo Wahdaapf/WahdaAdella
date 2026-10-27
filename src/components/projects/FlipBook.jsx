@@ -1,35 +1,331 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, CheckCircle2, ChevronLeft, ChevronRight, X, Sparkles, BookOpen, Heart } from 'lucide-react';
+import { 
+  ExternalLink, 
+  Github, 
+  ChevronLeft, 
+  ChevronRight, 
+  X, 
+  Sparkles, 
+  BookOpen, 
+  Mail
+} from 'lucide-react';
 import ScrapbookCover from './ScrapbookCover';
 
 /**
- * FlipBook: 3D interactive book.
- * - CLOSED STATE: Positioned on the RIGHT side, accompanied by the 3 words ("WELCOME HONKAI STAR RAIL")
- *   and connected mini badge on the LEFT side, matching the reference banner composition.
- * - OPEN STATE: Expands into the unmodified 2-page open spread (ScrapbookOpen) centered in full glory.
+ * ProjectPage: Renders an individual project inside one page (Left or Right) of the open spread.
+ * Styled with realistic scrapbook touches: washi tape, polaroid photo frame, tech pills, and action links.
+ * When isLeft is false (Right Page), houses the navigation controls in the bottom-right corner!
+ */
+function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navControls }) {
+  if (!project) {
+    // Bonus contact & closing note on the final right page
+    return (
+      <div 
+        className="p-4 sm:p-6 lg:p-7 relative flex flex-col justify-between h-full w-full self-stretch bg-[#fbfaf7]"
+        style={{
+          backgroundImage: `
+            radial-gradient(circle at 90% 80%, rgba(254, 240, 138, 0.28) 0%, transparent 45%),
+            linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
+          `,
+          backgroundSize: '100% 100%, 18px 18px, 18px 18px'
+        }}
+      >
+        {/* Washi Tape */}
+        <div className="absolute top-3 right-6 w-24 h-5 bg-amber-100/90 border border-amber-300/50 backdrop-blur-xs rotate-[3deg] shadow-xs pointer-events-none" />
+
+        <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 flex-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 border border-purple-200 text-purple-900 font-mono text-[11px] font-black">
+            <span>SCRAPBOOK JOURNAL • FINALE</span>
+          </div>
+
+          <div className="space-y-1.5 sm:space-y-2">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              More Ideas Cooking! 🍳
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Thank you for exploring my project portfolio! I am continuously learning new technologies, experimenting with creative problem-solving, and developing responsive fullstack software.
+            </p>
+          </div>
+
+          {/* Motivational note sticker */}
+          <div className="bg-amber-50/80 p-3.5 sm:p-4 rounded-2xl border border-amber-200/80 space-y-1.5 sm:space-y-2 rotate-[-1deg] shadow-sm">
+            <div className="text-xs font-black text-amber-900 uppercase tracking-wide flex items-center gap-1.5">
+              <span>✦</span>
+              <span>Let's Build Together</span>
+            </div>
+            <p className="text-xs text-amber-950/80 leading-relaxed font-medium">
+              Interested in collaborating, hiring for an internship, or discussing an exciting project? Feel free to connect!
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom row: Contact links on the left, Navigation controls on the bottom-right */}
+        <div className="pt-3 sm:pt-4 border-t border-stone-200/80 flex items-center justify-between gap-2.5 flex-wrap flex-shrink-0">
+          <div className="flex items-center gap-2">
+            <a
+              href="mailto:wahdaadella.ba@gmail.com"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all hover:scale-102"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Say Hello!</span>
+            </a>
+
+            <a
+              href="https://github.com/Wahdaapf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-800 border-2 border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-2xs"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          {/* Navigation Controls in Bottom-Right Corner of Right Page */}
+          {navControls && (
+            <div className="flex items-center gap-1 bg-purple-100/80 border border-purple-200/90 px-2.5 py-1 rounded-xl shadow-2xs ml-auto">
+              <button
+                onClick={navControls.onPrev}
+                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold text-purple-900 hover:bg-purple-200/70 transition-colors"
+                title="Previous Spread"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 text-purple-700" />
+                <span className="hidden sm:inline">{navControls.currentSpread === 0 ? 'Close' : 'Prev'}</span>
+              </button>
+
+              <div className="flex items-center gap-1 px-1">
+                {Array.from({ length: navControls.totalSpreads }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => navControls.onSelectSpread(i)}
+                    aria-label={`Spread ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      navControls.currentSpread === i
+                        ? 'w-4 bg-purple-600'
+                        : 'w-1.5 bg-purple-300 hover:bg-purple-400'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={navControls.onNext}
+                disabled={navControls.currentSpread === navControls.totalSpreads - 1}
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${
+                  navControls.currentSpread === navControls.totalSpreads - 1
+                    ? 'text-slate-400 cursor-not-allowed'
+                    : 'text-purple-900 hover:bg-purple-200/70'
+                }`}
+                title="Next Spread"
+              >
+                <span className="hidden sm:inline">Next</span>
+                <ChevronRight className="w-3.5 h-3.5 text-purple-700" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`p-3.5 sm:p-5 lg:p-6 relative flex flex-col justify-between h-full w-full self-stretch ${
+        isLeft ? 'border-b lg:border-b-0 lg:border-r border-stone-200' : ''
+      }`}
+      style={{
+        backgroundColor: isLeft ? '#faf8f5' : '#fbfaf7',
+        backgroundImage: `
+          radial-gradient(circle at ${isLeft ? '10% 20%' : '90% 80%'}, ${
+            isLeft ? 'rgba(200, 196, 240, 0.22)' : 'rgba(254, 240, 138, 0.22)'
+          } 0%, transparent 40%),
+          linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
+        `,
+        backgroundSize: '100% 100%, 18px 18px, 18px 18px'
+      }}
+    >
+      {/* Decorative Washi Tape */}
+      <div 
+        className={`absolute top-2.5 ${
+          isLeft ? 'left-4 rotate-[-5deg]' : 'right-4 rotate-[4deg]'
+        } w-20 h-4 sm:h-5 bg-purple-200/60 border border-purple-300/40 backdrop-blur-xs shadow-xs pointer-events-none`} 
+      />
+
+      <div className="space-y-1.5 sm:space-y-2 flex-1 flex flex-col justify-start min-h-0">
+        {/* Header stamp */}
+        <div className="flex items-center justify-between relative z-10 flex-wrap gap-1 flex-shrink-0">
+          <span className="font-mono text-[10.5px] font-black text-purple-900 tracking-wider uppercase px-2 py-0.5 rounded bg-purple-100 border border-purple-200 shadow-2xs">
+            PAGE {String(pageNumber).padStart(2, '0')} / {String(totalProjects).padStart(2, '0')}
+          </span>
+          <span className="text-amber-700 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 border border-amber-200">
+            {project.role} • {project.period}
+          </span>
+        </div>
+
+        {/* Polaroid Frame with Mockup */}
+        <div className="relative mx-auto w-full aspect-[16/9.5] max-h-[190px] sm:max-h-[220px] lg:max-h-[250px] rounded-xl bg-white p-2 sm:p-2.5 shadow-md border border-stone-200 rotate-[-0.8deg] transition-transform hover:rotate-0 duration-300 flex flex-col flex-shrink">
+          {/* Masking tape on polaroid top */}
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-amber-100/80 border border-amber-300/40 backdrop-blur-xs rotate-[1deg] shadow-xs pointer-events-none z-20" />
+
+          <div className="w-full flex-1 rounded-lg bg-slate-900 overflow-hidden relative border border-stone-200/80 shadow-inner flex items-center justify-center min-h-0">
+            <img
+              src={project.image || '/images/project-bli-ocr.svg'}
+              alt={project.title}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+
+          <div className="pt-1 flex items-center justify-between text-[10px] text-slate-500 font-mono font-medium flex-shrink-0">
+            <span className="truncate max-w-[180px] sm:max-w-[220px] font-bold text-slate-700">{project.title.split(' - ')[0]}</span>
+            <span className="text-purple-600 font-bold">FIG. {pageNumber}</span>
+          </div>
+        </div>
+
+        {/* Title & Description */}
+        <div className="space-y-1 flex-shrink-0 mt-1">
+          <h3 className="text-sm sm:text-base lg:text-lg font-black text-slate-900 tracking-tight leading-snug line-clamp-1">
+            {project.title}
+          </h3>
+          <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-3">
+            {project.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Section: Tech Stack & Action Links + Navigation (if Right page) */}
+      <div className="space-y-2 pt-2 border-t border-stone-200/80 mt-2 flex-shrink-0">
+        {/* Tech stack pills */}
+        <div className="flex flex-wrap gap-1">
+          {project.technologies?.slice(0, 4).map((tech, idx) => (
+            <span
+              key={idx}
+              className="px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-white text-purple-900 border border-purple-200 shadow-2xs hover:bg-purple-100 transition-colors"
+            >
+              {tech}
+            </span>
+          ))}
+          {project.technologies?.length > 4 && (
+            <span className="px-1.5 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-semibold text-slate-500 bg-slate-100">
+              +{project.technologies.length - 4}
+            </span>
+          )}
+        </div>
+
+        {/* Bottom row: Action Buttons on Left, Nav Controls on Right (if Right page) */}
+        <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
+          {/* Action Buttons */}
+          <div className="flex items-center gap-1.5">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-xs hover:shadow-md hover:shadow-purple-500/25 transition-all hover:scale-102"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Live Demo</span>
+              </a>
+            )}
+
+            {project.repositoryUrl && (
+              <a
+                href={project.repositoryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs font-bold bg-white text-slate-800 border border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-2xs"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+            )}
+          </div>
+
+          {/* Navigation Controls Tucked in the Bottom-Right Corner of the Book */}
+          {navControls && (
+            <div className="flex items-center gap-1 bg-purple-100/80 border border-purple-200/90 px-2 py-1 rounded-xl shadow-2xs ml-auto">
+              <button
+                onClick={navControls.onPrev}
+                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold text-purple-900 hover:bg-purple-200/70 transition-colors"
+                title="Previous Spread"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 text-purple-700" />
+                <span className="hidden sm:inline">{navControls.currentSpread === 0 ? 'Close' : 'Prev'}</span>
+              </button>
+
+              <div className="flex items-center gap-1 px-1">
+                {Array.from({ length: navControls.totalSpreads }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => navControls.onSelectSpread(i)}
+                    aria-label={`Spread ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      navControls.currentSpread === i
+                        ? 'w-4 bg-purple-600'
+                        : 'w-1.5 bg-purple-300 hover:bg-purple-400'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={navControls.onNext}
+                disabled={navControls.currentSpread === navControls.totalSpreads - 1}
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${
+                  navControls.currentSpread === navControls.totalSpreads - 1
+                    ? 'text-slate-400 cursor-not-allowed'
+                    : 'text-purple-900 hover:bg-purple-200/70'
+                }`}
+                title="Next Spread"
+              >
+                <span className="hidden sm:inline">Next</span>
+                <ChevronRight className="w-3.5 h-3.5 text-purple-700" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * FlipBook: 3D interactive scrapbook.
+ * - CLOSED STATE: Positioned on the RIGHT side with Honkai Star Rail typography on the LEFT.
+ * - OPEN STATE: Expands into an open 2-page spread showing TWO projects simultaneously
+ *   (1 project on Left Page, 1 project on Right Page) with the original physical 3D turning page overlay animation!
+ *   Navigation controls are tucked neatly inside the bottom-right corner of the Right Page.
  */
 export default function FlipBook({ projects = [] }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState(0); // 0 to projects.length - 1
+  const totalSpreads = Math.ceil(projects.length / 2); // 7 spreads for 13 projects
+  const [currentSpread, setCurrentSpread] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
   const [flipDirection, setFlipDirection] = useState('next'); // 'next' or 'prev'
 
-  const currentProject = projects[currentPage] || projects[0];
+  // Projects for current spread
+  const leftProjectIndex = currentSpread * 2;
+  const rightProjectIndex = currentSpread * 2 + 1;
 
-  // Open book to specific project
-  const handleOpenToProject = (idx) => {
-    setCurrentPage(idx);
+  const projectLeft = projects[leftProjectIndex];
+  const projectRight = projects[rightProjectIndex];
+
+  // Open book directly to the spread containing the selected project
+  const handleOpenToProject = (projectIdx) => {
+    const targetSpread = Math.floor(projectIdx / 2);
+    setCurrentSpread(targetSpread);
     setIsOpen(true);
   };
 
   const handleNextPage = () => {
     if (isFlipping) return;
-    if (currentPage < projects.length - 1) {
+    if (currentSpread < totalSpreads - 1) {
       setFlipDirection('next');
       setIsFlipping(true);
       setTimeout(() => {
-        setCurrentPage((prev) => prev + 1);
+        setCurrentSpread((prev) => prev + 1);
         setIsFlipping(false);
       }, 550);
     }
@@ -37,11 +333,11 @@ export default function FlipBook({ projects = [] }) {
 
   const handlePrevPage = () => {
     if (isFlipping) return;
-    if (currentPage > 0) {
+    if (currentSpread > 0) {
       setFlipDirection('prev');
       setIsFlipping(true);
       setTimeout(() => {
-        setCurrentPage((prev) => prev - 1);
+        setCurrentSpread((prev) => prev - 1);
         setIsFlipping(false);
       }, 550);
     } else {
@@ -49,8 +345,27 @@ export default function FlipBook({ projects = [] }) {
     }
   };
 
+  const handleSelectSpread = (targetIdx) => {
+    if (isFlipping || targetIdx === currentSpread) return;
+    const dir = targetIdx > currentSpread ? 'next' : 'prev';
+    setFlipDirection(dir);
+    setIsFlipping(true);
+    setTimeout(() => {
+      setCurrentSpread(targetIdx);
+      setIsFlipping(false);
+    }, 550);
+  };
+
   const handleClose = () => {
     setIsOpen(false);
+  };
+
+  const navControls = {
+    onPrev: handlePrevPage,
+    onNext: handleNextPage,
+    currentSpread,
+    totalSpreads,
+    onSelectSpread: handleSelectSpread,
   };
 
   return (
@@ -98,7 +413,7 @@ export default function FlipBook({ projects = [] }) {
 
               {/* Word 3: STAR RAIL */}
               <div className="text-xl sm:text-xl lg:text-2xl font-black tracking-[0.22em] text-[#3b75cb] uppercase">
-                Certificate & Prestasi
+                Certificate &amp; Prestasi
               </div>
 
             </div>
@@ -127,7 +442,7 @@ export default function FlipBook({ projects = [] }) {
         )}
 
         {/* ========================================================================= */}
-        {/* CASE 2: BOOK IS OPEN -> UNTOUCHED, CENTERED 2-PAGE SPREAD                 */}
+        {/* CASE 2: BOOK IS OPEN -> 2 PROJECTS SHOWN AT ONCE ON 2-PAGE SPREAD        */}
         {/* ========================================================================= */}
         {isOpen && (
           <motion.div
@@ -136,13 +451,19 @@ export default function FlipBook({ projects = [] }) {
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             exit={{ opacity: 0, scale: 0.92, rotateY: 15 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-[1020px] mx-auto px-2 sm:px-4 py-2"
+            className="relative w-full max-w-[1120px] mx-auto px-2 sm:px-4 py-2"
           >
             {/* Book Spine Center Drop Shadow */}
             <div className="absolute inset-x-8 -bottom-6 h-12 bg-black/40 rounded-full blur-2xl pointer-events-none" />
 
-            {/* Top Close Book Button */}
-            <div className="flex justify-end mb-2 pr-2">
+            {/* Top Bar: Spread Counter, Close Button */}
+            <div className="flex items-center justify-between mb-2.5 px-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/90 border border-purple-200/80 text-purple-900 font-mono text-[11px] font-bold shadow-2xs">
+                <span>SPREAD {String(currentSpread + 1).padStart(2, '0')} / {String(totalSpreads).padStart(2, '0')}</span>
+                <span className="text-purple-400">•</span>
+                <span>PROJECTS {leftProjectIndex + 1}{projectRight ? ` & ${rightProjectIndex + 1}` : ''}</span>
+              </div>
+
               <button
                 onClick={handleClose}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-purple-900 font-bold text-xs shadow-md border border-purple-200 transition-all hover:scale-105"
@@ -161,183 +482,22 @@ export default function FlipBook({ projects = [] }) {
               {/* 2-Page Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 relative min-h-[540px] sm:min-h-[580px] lg:min-h-[600px]">
 
-                {/* ================= LEFT PAGE (Mockup & Quick Info) ================= */}
-                <div
-                  className="p-5 sm:p-7 lg:p-8 border-b lg:border-b-0 lg:border-r border-stone-200 relative flex flex-col justify-between"
-                  style={{
-                    backgroundColor: '#faf8f5',
-                    backgroundImage: `
-                      radial-gradient(circle at 10% 20%, rgba(200, 196, 240, 0.22) 0%, transparent 40%),
-                      linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
-                    `,
-                    backgroundSize: '100% 100%, 18px 18px, 18px 18px'
-                  }}
-                >
-                  {/* Decorative Washi Tape */}
-                  <div className="absolute top-3 left-4 w-20 h-5 bg-purple-200/60 border border-purple-300/40 backdrop-blur-xs rotate-[-5deg] shadow-xs pointer-events-none" />
+                {/* ================= LEFT PAGE: PROJECT A ================= */}
+                <ProjectPage
+                  project={projectLeft}
+                  pageNumber={leftProjectIndex + 1}
+                  totalProjects={projects.length}
+                  isLeft={true}
+                />
 
-                  {/* Header stamp */}
-                  <div className="flex items-center justify-between mb-3 relative z-10">
-                    <span className="font-mono text-xs font-black text-purple-900 tracking-wider uppercase px-2.5 py-0.5 rounded bg-purple-100 border border-purple-200 shadow-2xs">
-                      PAGE 0{currentPage + 1} / 0{projects.length}
-                    </span>
-                    <span className="text-amber-600 font-mono text-xs font-bold">
-                      {currentProject?.featured ? '★ FEATURED BUILD' : 'PROJECT'}
-                    </span>
-                  </div>
-
-                  {/* Polaroid Frame with Mockup */}
-                  <div className="relative mx-auto w-full aspect-[16/11] rounded-xl bg-white p-3 shadow-md border border-stone-200 rotate-[-1deg] mb-3">
-                    {/* Washi Tape */}
-                    <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-24 h-4 bg-amber-100/80 border border-amber-300/40 backdrop-blur-xs rotate-[1deg] shadow-xs pointer-events-none z-20" />
-
-                    <div className="w-full h-full rounded-lg bg-slate-900 overflow-hidden relative border border-stone-200/80 shadow-inner flex items-center justify-center">
-                      <img
-                        src={currentProject?.image || '/images/project-dashboard.svg'}
-                        alt={currentProject?.title}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-
-                    <div className="pt-2 flex items-center justify-between text-[11px] text-slate-500 font-mono font-medium">
-                      <span>{currentProject?.title?.split('-')[0]}</span>
-                      <span className="text-purple-600 font-bold">FIG. {currentPage + 1}</span>
-                    </div>
-                  </div>
-
-                  {/* Tech stack pills */}
-                  <div className="pt-1">
-                    <div className="text-[10px] font-black tracking-wider text-slate-500 uppercase mb-1.5 flex items-center gap-1">
-                      <span>✦</span>
-                      <span>Tech Stack</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {currentProject?.technologies?.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-purple-900 border border-purple-300 shadow-2xs hover:bg-purple-100 transition-colors"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-2 text-xs text-slate-400 font-mono">
-                    ✦ Handcrafted fullstack architecture.
-                  </div>
-                </div>
-
-                {/* ================= RIGHT PAGE (Story & Actions) ================= */}
-                <div
-                  className="p-5 sm:p-7 lg:p-8 relative flex flex-col justify-between"
-                  style={{
-                    backgroundColor: '#fbfaf7',
-                    backgroundImage: `
-                      radial-gradient(circle at 90% 80%, rgba(254, 240, 138, 0.22) 0%, transparent 40%),
-                      linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
-                    `,
-                    backgroundSize: '100% 100%, 18px 18px, 18px 18px'
-                  }}
-                >
-                  <div className="space-y-3">
-                    <div className="border-b-2 border-purple-200 pb-2">
-                      <span className="text-xs font-black text-purple-600 uppercase tracking-widest font-mono">
-                        Case Study
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
-                        {currentProject?.title}
-                      </h3>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-                      {currentProject?.description}
-                    </p>
-
-                    {currentProject?.highlights && (
-                      <div className="bg-purple-50/70 p-3 sm:p-4 rounded-2xl border border-purple-200/80 space-y-2">
-                        <div className="text-[11px] font-black text-purple-900 uppercase tracking-wide flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-                          <span>Key Features &amp; Architecture</span>
-                        </div>
-                        <div className="space-y-1.5">
-                          {currentProject.highlights.map((item, idx) => (
-                            <div key={idx} className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 flex-shrink-0 mt-0.5" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Actions & Turn Page Buttons */}
-                  <div className="pt-4 border-t border-stone-200 space-y-3">
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                      {currentProject?.demoUrl && (
-                        <a
-                          href={currentProject.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all hover:scale-102"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Live Demo</span>
-                        </a>
-                      )}
-
-                      {currentProject?.repositoryUrl && (
-                        <a
-                          href={currentProject.repositoryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-800 border-2 border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-xs"
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                          <span>GitHub Repo</span>
-                        </a>
-                      )}
-                    </div>
-
-                    {/* Flipping Buttons */}
-                    <div className="flex items-center justify-between pt-1">
-                      <button
-                        onClick={handlePrevPage}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-800 hover:bg-purple-100 transition-colors"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                        <span>{currentPage === 0 ? 'Close Book' : 'Previous Page'}</span>
-                      </button>
-
-                      {/* Dots */}
-                      <div className="flex items-center gap-1.5">
-                        {projects.map((_, i) => (
-                          <button
-                            key={i}
-                            onClick={() => setCurrentPage(i)}
-                            className={`w-2 h-2 rounded-full transition-all ${currentPage === i ? 'w-5 bg-purple-600' : 'bg-purple-200 hover:bg-purple-400'
-                              }`}
-                          />
-                        ))}
-                      </div>
-
-                      <button
-                        onClick={handleNextPage}
-                        disabled={currentPage === projects.length - 1}
-                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${currentPage === projects.length - 1
-                          ? 'text-slate-400 cursor-not-allowed'
-                          : 'text-purple-800 hover:bg-purple-100'
-                          }`}
-                      >
-                        <span>Next Page</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                {/* ================= RIGHT PAGE: PROJECT B (With Nav Controls at Bottom-Right) ================= */}
+                <ProjectPage
+                  project={projectRight}
+                  pageNumber={rightProjectIndex + 1}
+                  totalProjects={projects.length}
+                  isLeft={false}
+                  navControls={navControls}
+                />
 
                 {/* ================= CENTER BINDER RINGS ================= */}
                 <div className="hidden lg:flex absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 flex-col justify-between py-6 pointer-events-none z-30">
@@ -348,11 +508,11 @@ export default function FlipBook({ projects = [] }) {
                   ))}
                 </div>
 
-                {/* ================= 3D TURNING PAGE OVERLAY ANIMATION ================= */}
+                {/* ================= ORIGINAL 3D TURNING PAGE OVERLAY ANIMATION ================= */}
                 <AnimatePresence>
                   {isFlipping && (
                     <motion.div
-                      key={`flip-${currentPage}-${flipDirection}`}
+                      key={`flip-${currentSpread}-${flipDirection}`}
                       initial={{
                         rotateY: flipDirection === 'next' ? 0 : -180,
                         boxShadow: '0 0 0 rgba(0,0,0,0)',
@@ -376,22 +536,6 @@ export default function FlipBook({ projects = [] }) {
 
               </div>
 
-            </div>
-
-            {/* Bookmark tabs on the right edge */}
-            <div className="hidden lg:flex absolute -right-12 top-16 bottom-16 flex-col justify-between z-10">
-              {projects.map((proj, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentPage(idx)}
-                  className={`px-3 py-1.5 rounded-r-xl text-[11px] font-bold shadow-md border border-l-0 border-purple-300 transition-all ${currentPage === idx
-                    ? 'bg-purple-600 text-white translate-x-2'
-                    : 'bg-white/90 text-purple-900 hover:bg-white hover:translate-x-1'
-                    }`}
-                >
-                  {idx + 1}
-                </button>
-              ))}
             </div>
 
           </motion.div>

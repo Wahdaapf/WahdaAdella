@@ -35,49 +35,21 @@ function WashiTape({ className = '', variant = 'white' }) {
  * gold paperclip, washi tapes, and 4 ticket-shaped tabs sticking out on the right.
  */
 export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] }) {
-  // 4 tabs matching Image 2 reference ticket aesthetic
-  const tabs = [
-    {
-      category: 'PLAN: ENTERPRISE',
-      titleLines: [
-        projects[0]?.title?.split(' - ')[0] || 'Nova Dashboard',
-        'Realtime Analytics',
-        '& Enterprise Suite.'
-      ],
-      highlightLineIndex: 2,
-      iconType: 'cloche',
-    },
-    {
-      category: 'PLAN: STOREFRONT',
-      titleLines: [
-        projects[1]?.title?.split(' - ')[0] || 'Aura Commerce',
-        'Modern Fullstack',
-        'Online Storefront.'
-      ],
+  // 4 tabs matching reference ticket aesthetic, dynamically populated from projects
+  const defaultIcons = ['cloche', 'hoodie', 'house', 'car'];
+  const tabs = [0, 1, 2, 3].map((idx) => {
+    const proj = projects[idx];
+    if (proj?.tabInfo) {
+      return proj.tabInfo;
+    }
+    const shortName = proj?.title?.split(' - ')[0] || `Project ${idx + 1}`;
+    return {
+      category: proj?.role?.toUpperCase() || 'DEVELOPMENT',
+      titleLines: [shortName, 'Featured Solution', '& Digital Architecture.'],
       highlightLineIndex: 1,
-      iconType: 'hoodie',
-    },
-    {
-      category: 'PLAN: WORKFLOW',
-      titleLines: [
-        projects[2]?.title?.split(' - ')[0] || 'TaskFlow',
-        'Agile Team Kanban',
-        '& Productivity App.'
-      ],
-      highlightLineIndex: 2,
-      iconType: 'house',
-    },
-    {
-      category: 'PLAN: COMMUNITY',
-      titleLines: [
-        projects[3]?.title?.split(' - ')[0] || 'DevPulse',
-        'Tech Publication',
-        '& Community Blog.'
-      ],
-      highlightLineIndex: 1,
-      iconType: 'car',
-    },
-  ];
+      iconType: defaultIcons[idx % defaultIcons.length],
+    };
+  });
 
   return (
     <div className="relative w-full max-w-[820px] mx-auto select-none py-6 flex items-center justify-center">

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="fbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12061f" />
+      <stop offset="100%" stop-color="#1f0933" />
+    </linearGradient>
+    <linearGradient id="neonPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fb7185" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#fbBg)" />
+  <rect x="1" y="1" width="798" height="498" rx="15" stroke="#4c1d95" stroke-width="2" />
+
+  <!-- Top bar -->
+  <rect x="20" y="20" width="760" height="50" rx="10" fill="#200d38" stroke="#3b1764" />
+  <circle cx="48" cy="45" r="6" fill="#ef4444" />
+  <circle cx="68" cy="45" r="6" fill="#f59e0b" />
+  <circle cx="88" cy="45" r="6" fill="#10b981" />
+  <text x="115" y="50" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">FixBox — Mobile Interactive Escape Room &amp; Bomb Defusal Puzzle</text>
+  <rect x="635" y="32" width="125" height="26" rx="6" fill="url(#neonPink)" />
+  <text x="697" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">💣 Ticking Escape</text>
+
+  <!-- Left: Mobile Viewport simulating the Escape Room Game -->
+  <rect x="40" y="86" width="240" height="394" rx="28" fill="#0c0314" stroke="#e11d48" stroke-width="2.5" />
+  <!-- Phone Notch -->
+  <rect x="110" y="94" width="100" height="14" rx="7" fill="#1e0b2e" />
+
+  <!-- Digital Bomb Countdown Timer -->
+  <rect x="56" y="120" width="208" height="70" rx="10" fill="#170624" stroke="#e11d48" />
+  <text x="160" y="142" fill="#fda4af" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">BOMB DETONATION IN</text>
+  <text x="160" y="174" fill="#f43f5e" font-family="monospace" font-size="28" font-weight="900" text-anchor="middle">02 : 45.8</text>
+
+  <!-- Wire Defusal Interactive Puzzle Module -->
+  <rect x="56" y="200" width="208" height="170" rx="10" fill="#170624" stroke="#4a1575" />
+  <text x="70" y="222" fill="#c084fc" font-family="monospace" font-size="11" font-weight="bold">MODULE #3: WIRE RIDDLE</text>
+
+  <!-- Red Wire -->
+  <path d="M 70 245 C 120 230 180 260 250 245" stroke="#ef4444" stroke-width="4" fill="none" stroke-linecap="round" />
+  <!-- Blue Wire -->
+  <path d="M 70 275 C 110 295 190 255 250 275" stroke="#3b82f6" stroke-width="4" fill="none" stroke-linecap="round" />
+  <!-- Yellow Wire -->
+  <path d="M 70 305 C 130 330 170 280 250 305" stroke="#eab308" stroke-width="4" fill="none" stroke-linecap="round" />
+  <!-- Green Wire -->
+  <path d="M 70 335 C 100 310 180 355 250 335" stroke="#10b981" stroke-width="4" fill="none" stroke-linecap="round" />
+
+  <circle cx="70" cy="245" r="4" fill="#ffffff" />
+  <circle cx="250" cy="245" r="4" fill="#ffffff" />
+  <circle cx="70" cy="275" r="4" fill="#ffffff" />
+  <circle cx="250" cy="275" r="4" fill="#ffffff" />
+  <circle cx="70" cy="305" r="4" fill="#ffffff" />
+  <circle cx="250" cy="305" r="4" fill="#ffffff" />
+  <circle cx="70" cy="335" r="4" fill="#ffffff" />
+  <circle cx="250" cy="335" r="4" fill="#ffffff" />
+
+  <!-- Clue / Hint Button in Mobile App -->
+  <rect x="56" y="380" width="208" height="42" rx="8" fill="#e11d48" />
+  <text x="160" y="406" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">✂️ Cut Selected Wire</text>
+
+  <rect x="56" y="430" width="208" height="34" rx="8" fill="#3b1764" stroke="#6b21a8" />
+  <text x="160" y="452" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">💡 Hint (-30s penalty)</text>
+
+  <!-- Right: Leaderboard, Rules & Firebase Sync -->
+  <rect x="305" y="86" width="475" height="394" rx="12" fill="#1b082c" stroke="#371457" />
+  <text x="330" y="118" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">GLOBAL LEADERBOARD &amp; REALTIME SYNC</text>
+
+  <!-- Leaderboard Rank 1 -->
+  <rect x="330" y="140" width="425" height="66" rx="8" fill="#290e44" stroke="#e11d48" />
+  <circle cx="355" cy="173" r="15" fill="#facc15" />
+  <text x="355" y="179" fill="#1a0429" font-family="monospace" font-size="13" font-weight="900" text-anchor="middle">1</text>
+  <text x="385" y="164" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">CyberDefusers_ID (Team Alpha)</text>
+  <text x="385" y="184" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11">Time: 03m 12s • Hints Used: 0 • Score: 9,850 pts</text>
+  <rect x="670" y="158" width="70" height="24" rx="4" fill="#e11d48" fill-opacity="0.3" stroke="#e11d48" />
+  <text x="705" y="174" fill="#fda4af" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">TOP RECORD</text>
+
+  <!-- Leaderboard Rank 2 -->
+  <rect x="330" y="214" width="425" height="60" rx="8" fill="#250c3d" stroke="#43176d" />
+  <circle cx="355" cy="244" r="14" fill="#cbd5e1" />
+  <text x="355" y="250" fill="#1a0429" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">2</text>
+  <text x="385" y="238" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">MalangHackerSquad</text>
+  <text x="385" y="256" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Time: 04m 05s • Hints Used: 1 • Score: 8,400 pts</text>
+
+  <!-- Leaderboard Rank 3 -->
+  <rect x="330" y="282" width="425" height="60" rx="8" fill="#250c3d" stroke="#43176d" />
+  <circle cx="355" cy="312" r="14" fill="#d97706" />
+  <text x="355" y="318" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">3</text>
+  <text x="385" y="306" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">EscapeMasters_NL</text>
+  <text x="385" y="324" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Time: 04m 42s • Hints Used: 2 • Score: 7,920 pts</text>
+
+  <!-- Tech Highlights Box -->
+  <rect x="330" y="354" width="425" height="110" rx="8" fill="#170624" stroke="#3b1764" />
+  <text x="345" y="380" fill="#c084fc" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Game Engine &amp; Backend Features:</text>
+  <text x="345" y="402" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Real-time multiplayer synchronization using Firebase Firestore &amp; RTDB</text>
+  <text x="345" y="424" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Multi-room puzzle engine with dynamic wire color permutation algorithms</text>
+  <text x="345" y="446" fill="#34d399" font-family="system-ui, sans-serif" font-size="11">✓ Flutter cross-platform mobile architecture with high-fidelity sound fx</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="anboBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1917" />
+      <stop offset="100%" stop-color="#292524" />
+    </linearGradient>
+    <linearGradient id="anboWarm" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#anboBg)" />
+  <rect x="1" y="1" width="798" height="498" rx="15" stroke="#44403c" stroke-width="2" />
+
+  <!-- Top bar -->
+  <rect x="20" y="20" width="760" height="50" rx="10" fill="#292524" stroke="#44403c" />
+  <circle cx="48" cy="45" r="6" fill="#ef4444" />
+  <circle cx="68" cy="45" r="6" fill="#f59e0b" />
+  <circle cx="88" cy="45" r="6" fill="#10b981" />
+  <text x="115" y="50" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">Anbo — Interactive Group Activities for Dutch Seniors (Netherlands)</text>
+
+  <!-- Role Selector -->
+  <rect x="590" y="32" width="170" height="26" rx="6" fill="url(#anboWarm)" />
+  <text x="675" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">👑 Roles: User/Admin/Mentor</text>
+
+  <!-- Left: Group Activity Hub & Karaoke Session -->
+  <rect x="20" y="86" width="460" height="394" rx="12" fill="#201c1a" stroke="#3e3835" />
+  <text x="40" y="116" fill="#fb923c" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">LIVE GROUP ACTIVITY: "SAMEN ZINGEN" (SING-ALONG)</text>
+
+  <!-- Active Sing Along / Interactive Video Session Box -->
+  <rect x="40" y="132" width="420" height="170" rx="10" fill="#141211" stroke="#36302d" />
+  <!-- Musical notes & Lyrics screen -->
+  <text x="250" y="170" fill="#facc15" font-size="28" text-anchor="middle">🎵 🎶 🎤</text>
+  <text x="250" y="204" fill="#fef08a" font-family="system-ui, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">"Aan de Amsterdamse grachten..."</text>
+  <text x="250" y="226" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Karaoke Sing-Along Session • Room #4 (Rotterdam Care Home)</text>
+
+  <!-- Interactive Clap / Cheers button -->
+  <rect x="150" y="246" width="200" height="36" rx="18" fill="url(#anboWarm)" />
+  <text x="250" y="269" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">👏 Beri Tepuk Tangan (+10 Poin)</text>
+
+  <!-- Collaborative Group Task -->
+  <rect x="40" y="316" width="420" height="88" rx="8" fill="#292524" stroke="#44403c" />
+  <text x="56" y="340" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Tugas Kelompok Hari Ini: Kuis Memori &amp; Nostalgia Musik</text>
+  <text x="56" y="360" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="11">Selesaikan 5 tebak lagu klasik Belanda bersama kelompok meja Anda.</text>
+  <rect x="56" y="374" width="280" height="14" rx="7" fill="#1c1917" />
+  <rect x="56" y="374" width="220" height="14" rx="7" fill="#f97316" />
+  <text x="350" y="385" fill="#f97316" font-family="monospace" font-size="10" font-weight="bold">4 / 5 Selesai</text>
+
+  <!-- Bottom Survey Feedback -->
+  <rect x="40" y="416" width="420" height="50" rx="8" fill="#292524" stroke="#44403c" />
+  <text x="56" y="438" fill="#fef08a" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Survei Kepuasan &amp; Mood Lansia (Mentor Dashboard):</text>
+  <text x="56" y="454" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="10">96% Peserta lansia merasa lebih bahagia dan bersemangat hari ini.</text>
+
+  <!-- Right: Team Leaderboard & Mentor Controls -->
+  <rect x="495" y="86" width="285" height="394" rx="12" fill="#201c1a" stroke="#3e3835" />
+  <text x="515" y="116" fill="#facc15" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">KLASEMEN KELOMPOK LANSIA</text>
+
+  <!-- Group 1 -->
+  <rect x="515" y="132" width="245" height="66" rx="8" fill="#2e2723" stroke="#f97316" />
+  <circle cx="536" cy="165" r="14" fill="#f97316" />
+  <text x="536" y="170" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">🥇</text>
+  <text x="558" y="156" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Kelompok Tulip Merah</text>
+  <text x="558" y="174" fill="#fde047" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">1.450 Poin</text>
+  <text x="558" y="188" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="9">8 Anggota Aktif • Mentor: Sarah</text>
+
+  <!-- Group 2 -->
+  <rect x="515" y="206" width="245" height="58" rx="8" fill="#28221f" stroke="#44403c" />
+  <circle cx="536" cy="235" r="14" fill="#eab308" />
+  <text x="536" y="240" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">🥈</text>
+  <text x="558" y="228" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Kelompok Kincir Angin</text>
+  <text x="558" y="246" fill="#fef08a" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">1.280 Poin</text>
+
+  <!-- Group 3 -->
+  <rect x="515" y="272" width="245" height="58" rx="8" fill="#28221f" stroke="#44403c" />
+  <circle cx="536" cy="301" r="14" fill="#78716c" />
+  <text x="536" y="306" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">🥉</text>
+  <text x="558" y="294" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Kelompok Grachten</text>
+  <text x="558" y="312" fill="#d6d3d1" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">1.120 Poin</text>
+
+  <!-- Mentor Admin Box -->
+  <rect x="515" y="340" width="245" height="126" rx="8" fill="#171514" stroke="#36302d" />
+  <text x="530" y="364" fill="#fb923c" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">PANEL PENDAMPING (MENTOR)</text>
+  <text x="530" y="384" fill="#a8a29e" font-family="system-ui, sans-serif" font-size="10">Jadwal Sesi Selanjutnya:</text>
+  <text x="530" y="400" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11">Senam Ringan Bersama (15:00)</text>
+  <rect x="530" y="416" width="215" height="32" rx="6" fill="#f97316" />
+  <text x="637" y="436" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Mulai Sesi Aktivitas Baru</text>
+</svg>

@@ -154,23 +154,7 @@ export default function ScrapbookOpen({
                 {currentProject?.description}
               </p>
 
-              {/* Highlights Checklist */}
-              {currentProject?.highlights && (
-                <div className="bg-purple-50/70 p-3 sm:p-4 rounded-2xl border border-purple-200/80 space-y-2">
-                  <div className="text-[11px] font-black text-purple-900 uppercase tracking-wide flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-                    <span>Key Features &amp; Architecture</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    {currentProject.highlights.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 flex-shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
 
             {/* Action Buttons & Page Flipper */}

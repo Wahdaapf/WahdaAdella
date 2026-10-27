@@ -17,7 +17,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative min-h-screen py-10 sm:py-16 px-3 sm:px-6 lg:px-10 overflow-hidden select-none flex flex-col justify-center items-center"
+      className="relative min-h-screen lg:h-[100dvh] lg:max-h-[100dvh] py-3 sm:py-5 lg:py-6 px-3 sm:px-6 lg:px-8 overflow-hidden select-none flex flex-col justify-center items-center"
       style={{
         background: 'linear-gradient(135deg, #dbe8fa 0%, #edf4fd 50%, #d8e6f8 100%)',
       }}
@@ -94,7 +94,7 @@ export default function Projects() {
       {/* ========================================================================= */}
       {/* MAIN CONTENT: 3D FLIPBOOK (Closed on right with 3 words on left / Open)  */}
       {/* ========================================================================= */}
-      <div className="w-full max-w-[1360px] mx-auto z-10 relative">
+      <div className="w-full max-w-[1360px] mx-auto z-10 relative flex-1 flex flex-col justify-center items-center min-h-0 h-full">
         <FlipBook projects={projects} />
       </div>
 
