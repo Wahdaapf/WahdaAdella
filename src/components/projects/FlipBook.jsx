@@ -21,7 +21,7 @@ import ProjectImagePreview from './ProjectImagePreview';
  * Styled with realistic scrapbook touches: washi tape, polaroid photo frame, tech pills, and action links.
  * When isLeft is false (Right Page), houses the navigation controls in the bottom-right corner!
  */
-function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navControls }) {
+function ProjectPage({ project, pageNumber, totalProjects, isLeft = true }) {
   if (!project) {
     // Bonus contact & closing note on the final right page
     return (
@@ -36,127 +36,98 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
           backgroundSize: '100% 100%, 18px 18px, 18px 18px'
         }}
       >
+        {/* Subtle Spine Crease Shadow */}
+        <div className="absolute top-0 bottom-0 left-0 w-6 bg-gradient-to-r from-black/5 to-transparent pointer-events-none z-10" />
+
         {/* Washi Tape */}
-        <div className="absolute top-3 right-6 w-24 h-5 bg-amber-100/90 border border-amber-300/50 backdrop-blur-xs rotate-[3deg] shadow-xs pointer-events-none" />
+        <div className="absolute top-3 right-6 w-24 h-5 bg-amber-100/90 border-y border-dashed border-amber-300/60 backdrop-blur-xs rotate-[2deg] shadow-2xs pointer-events-none" />
 
-        <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 flex-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 border border-purple-200 text-purple-900 font-mono text-[11px] font-black">
-            <span>SCRAPBOOK JOURNAL • FINALE</span>
-          </div>
+        <div className="space-y-4 pt-3 flex-1 flex flex-col justify-center max-w-md mx-auto text-center">
 
-          <div className="space-y-1.5 sm:space-y-2">
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          <div className="space-y-2">
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               More Ideas Cooking! 🍳
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Thank you for exploring my project portfolio! I am continuously learning new technologies, experimenting with creative problem-solving, and developing responsive fullstack software.
+              Thank you for exploring my project showcase! I am constantly learning new technologies, experimenting with creative UI/UX designs, and building responsive fullstack applications.
             </p>
           </div>
+
         </div>
 
-        {/* Bottom row: Contact links on the left, Navigation controls on the bottom-right */}
-        <div className="pt-3 sm:pt-4 border-t border-stone-200/80 flex items-center justify-between gap-2.5 flex-wrap flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <a
-              href="mailto:wahdaadella.ba@gmail.com"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all hover:scale-102"
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>Say Hello!</span>
-            </a>
-
-            <a
-              href="https://github.com/Wahdaapf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-800 border-2 border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-2xs"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-            </a>
-          </div>
-
-          {/* Navigation Controls in Bottom-Right Corner of Right Page */}
-          {navControls && (
-            <div className="flex items-center gap-1 bg-purple-100/80 border border-purple-200/90 px-2.5 py-1 rounded-xl shadow-2xs ml-auto">
-              <button
-                onClick={navControls.onPrev}
-                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold text-purple-900 hover:bg-purple-200/70 transition-colors"
-                title="Previous Spread"
-              >
-                <ChevronLeft className="w-3.5 h-3.5 text-purple-700" />
-                <span className="hidden sm:inline">{navControls.currentSpread === 0 ? 'Close' : 'Prev'}</span>
-              </button>
-
-              <div className="flex items-center gap-1 px-1">
-                {Array.from({ length: navControls.totalSpreads }).map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => navControls.onSelectSpread(i)}
-                    aria-label={`Spread ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${navControls.currentSpread === i
-                      ? 'w-4 bg-purple-600'
-                      : 'w-1.5 bg-purple-300 hover:bg-purple-400'
-                      }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={navControls.onNext}
-                disabled={navControls.currentSpread === navControls.totalSpreads - 1}
-                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${navControls.currentSpread === navControls.totalSpreads - 1
-                  ? 'text-slate-400 cursor-not-allowed'
-                  : 'text-purple-900 hover:bg-purple-200/70'
-                  }`}
-                title="Next Spread"
-              >
-                <span className="hidden sm:inline">Next</span>
-                <ChevronRight className="w-3.5 h-3.5 text-purple-700" />
-              </button>
-            </div>
-          )}
+        {/* Clean Editorial Footer */}
+        <div className="pt-3 border-t border-stone-200/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span>✦ END OF PROJECTS</span>
+          <span className="font-bold tracking-widest">— {String(pageNumber).padStart(2, '0')} —</span>
         </div>
       </div>
     );
   }
 
+  // Parse project title into Main Title & Subtitle for clean hierarchy
+  const rawTitle = project.title || '';
+  const titleParts = rawTitle.includes(' – ')
+    ? rawTitle.split(' – ')
+    : rawTitle.includes(' - ')
+      ? rawTitle.split(' - ')
+      : [rawTitle, ''];
+  const mainTitle = titleParts[0].trim();
+  const subTitle = titleParts.slice(1).join(' - ').trim();
+
   return (
     <div
-      className={`p-3.5 sm:p-5 lg:p-6 relative flex flex-col justify-between h-full w-full self-stretch ${isLeft ? 'border-b lg:border-b-0 lg:border-r border-stone-200' : ''
+      className={`py-6 sm:py-7 lg:py-8 relative flex flex-col justify-between h-full w-full self-stretch ${isLeft
+        ? 'pl-6 sm:pl-7 lg:pl-8 pr-8 sm:pr-10 lg:pr-12 border-b lg:border-b-0 lg:border-r border-stone-200'
+        : 'pl-8 sm:pl-10 lg:pl-12 pr-6 sm:pr-7 lg:pr-8'
         }`}
       style={{
         backgroundColor: isLeft ? '#faf8f5' : '#fbfaf7',
         backgroundImage: `
-          radial-gradient(circle at ${isLeft ? '10% 20%' : '90% 80%'}, ${isLeft ? 'rgba(200, 196, 240, 0.22)' : 'rgba(254, 240, 138, 0.22)'
-          } 0%, transparent 40%),
-          linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
+          radial-gradient(circle at ${isLeft ? '12% 18%' : '88% 82%'}, ${isLeft ? 'rgba(215, 210, 248, 0.22)' : 'rgba(254, 243, 199, 0.22)'
+          } 0%, transparent 45%),
+          linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px)
         `,
         backgroundSize: '100% 100%, 18px 18px, 18px 18px'
       }}
     >
-      {/* Decorative Washi Tape */}
+      {/* Inner spine crease shadow for realistic 3D book depth */}
       <div
-        className={`absolute top-2.5 ${isLeft ? 'left-4 rotate-[-5deg]' : 'right-4 rotate-[4deg]'
-          } w-20 h-4 sm:h-5 bg-purple-200/60 border border-purple-300/40 backdrop-blur-xs shadow-xs pointer-events-none`}
+        className={`absolute top-0 bottom-0 pointer-events-none z-10 ${isLeft
+          ? 'right-0 w-7 bg-gradient-to-l from-black/6 to-transparent'
+          : 'left-0 w-7 bg-gradient-to-r from-black/6 to-transparent'
+          }`}
       />
 
-      <div className="space-y-1.5 sm:space-y-2 flex-1 flex flex-col justify-start min-h-0">
-        {/* Header stamp */}
-        <div className="flex items-center justify-between relative z-10 flex-wrap gap-1 flex-shrink-0">
-          <span className="font-mono text-[10.5px] font-black text-purple-900 tracking-wider uppercase px-2 py-0.5 rounded bg-purple-100 border border-purple-200 shadow-2xs">
-            PAGE {String(pageNumber).padStart(2, '0')} / {String(totalProjects).padStart(2, '0')}
-          </span>
-          <span className="text-amber-700 font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 border border-amber-200">
-            {project.role} • {project.period}
+      {/* Main Page Content Flow */}
+      <div className="space-y-3 flex-1 flex flex-col justify-start min-h-0">
+        {/* Clean Editorial Header Bar */}
+        <div className="flex items-center justify-between relative z-10 pb-2.5 border-b border-dashed border-stone-300 flex-shrink-0">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] font-black text-purple-950 tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-purple-100/90 border border-purple-200/90 shadow-2xs">
+              PAGE {String(pageNumber).padStart(2, '0')} / {String(totalProjects).padStart(2, '0')}
+            </span>
+            <span className="text-[11px] font-bold text-slate-700 tracking-tight">
+              {project.role}
+            </span>
+          </div>
+          <span className="font-mono text-[10px] font-semibold text-slate-600 bg-white/90 px-2.5 py-0.5 rounded-md border border-stone-200 shadow-2xs">
+            {project.period}
           </span>
         </div>
 
-        {/* Polaroid Frame with Mockup */}
-        <div className="relative mx-auto w-full aspect-[16/9.5] max-h-[190px] sm:max-h-[220px] lg:max-h-[250px] rounded-xl bg-white p-2 sm:p-2.5 shadow-md border border-stone-200 rotate-[-0.8deg] transition-transform hover:rotate-0 duration-300 flex flex-col flex-shrink">
-          {/* Masking tape on polaroid top */}
-          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-amber-100/80 border border-amber-300/40 backdrop-blur-xs rotate-[1deg] shadow-xs pointer-events-none z-20" />
+        {/* Refined Polaroid Photo Frame with Authentic Washi Masking Tape */}
+        <div className="relative mx-auto w-full aspect-[16/9.5] max-h-[200px] sm:max-h-[225px] rounded-xl bg-white p-2 sm:p-2.5 shadow-[0_8px_22px_rgba(30,20,60,0.08)] border border-stone-200/90 mt-5 mb-3 flex flex-col flex-shrink-0">
+          {/* Authentic Washi Masking Tape with Sawtooth Torn Edges & Texture */}
+          <div
+            className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 sm:w-36 h-5.5 bg-[#fef08a]/85 backdrop-blur-[1.5px] border-y border-amber-300/60 shadow-[0_2px_6px_rgba(180,83,9,0.18)] rotate-[-1.2deg] pointer-events-none z-20"
+            style={{
+              clipPath:
+                'polygon(0% 0%, 100% 0%, 98.5% 15%, 100% 30%, 98.5% 45%, 100% 60%, 98.5% 75%, 100% 90%, 98.5% 100%, 0% 100%, 1.5% 90%, 0% 75%, 1.5% 60%, 0% 45%, 1.5% 30%, 0% 15%)',
+              backgroundImage:
+                'repeating-linear-gradient(135deg, rgba(217, 119, 6, 0.12) 0px, rgba(217, 119, 6, 0.12) 2px, transparent 2px, transparent 6px)'
+            }}
+          />
 
           <ProjectImagePreview
             src={project.image || '/images/project-bli-ocr.png'}
@@ -165,112 +136,61 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
             className="flex-1"
           />
 
-          <div className="pt-1 flex items-center justify-between text-[10px] text-slate-500 font-mono font-medium flex-shrink-0">
-            <span className="truncate max-w-[180px] sm:max-w-[220px] font-bold text-slate-700">{project.title.split(' - ')[0]}</span>
-            <span className="text-purple-600 font-bold">FIG. {pageNumber}</span>
+          <div className="pt-2 px-1 flex items-center justify-between text-[10.5px] text-slate-500 font-mono font-medium flex-shrink-0">
+            <span className="truncate max-w-[200px] sm:max-w-[240px] font-bold text-slate-700 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-500 inline-block flex-shrink-0" />
+              <span className="truncate">{mainTitle}</span>
+            </span>
+            <span className="text-purple-700 font-mono font-black text-[10px] tracking-wider bg-purple-50 px-2 py-0.5 rounded border border-purple-200/60">
+              FIG. {String(pageNumber).padStart(2, '0')}
+            </span>
           </div>
         </div>
 
-        {/* Title & Description */}
-        <div className="space-y-1 flex-shrink-0 mt-1">
-          <h3 className="text-sm sm:text-base lg:text-lg font-black text-slate-900 tracking-tight leading-snug line-clamp-1">
-            {project.title}
-          </h3>
-          <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-3">
+        {/* Title & Description Section: Clear Hierarchy with comfortable padding */}
+        <div className="space-y-1.5 flex-1 min-h-0 flex flex-col justify-start pt-1 px-1 sm:px-2">
+          <div>
+            <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">
+              {mainTitle}
+            </h3>
+            {subTitle && (
+              <p className="text-[11.5px] sm:text-xs font-semibold text-purple-700/90 line-clamp-1 mt-0.5">
+                {subTitle}
+              </p>
+            )}
+          </div>
+          <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3 sm:line-clamp-4 font-normal">
             {project.description}
           </p>
         </div>
       </div>
 
-      {/* Bottom Section: Tech Stack & Action Links + Navigation (if Right page) */}
-      <div className="space-y-2 pt-2 border-t border-stone-200/80 mt-2 flex-shrink-0">
-        {/* Tech stack pills */}
-        <div className="flex flex-wrap gap-1">
-          {project.technologies?.slice(0, 4).map((tech, idx) => (
+      {/* Bottom Section: Tech Stack & Page Number Aligned Harmoniously */}
+      <div className="pt-3 border-t border-stone-200/80 mt-auto flex-shrink-0 flex items-center justify-between gap-3 flex-wrap">
+        {/* Tech stack sticker pills */}
+        <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+          <span className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-0.5">
+            STACK:
+          </span>
+          {project.technologies?.slice(0, 5).map((tech, idx) => (
             <span
               key={idx}
-              className="px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-white text-purple-900 border border-purple-200 shadow-2xs hover:bg-purple-100 transition-colors"
+              className="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[10.5px] font-semibold bg-white text-slate-700 border border-stone-200/90 shadow-2xs hover:border-purple-300 hover:text-purple-900 transition-colors"
             >
               {tech}
             </span>
           ))}
-          {project.technologies?.length > 4 && (
-            <span className="px-1.5 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-semibold text-slate-500 bg-slate-100">
-              +{project.technologies.length - 4}
+          {project.technologies?.length > 5 && (
+            <span className="px-1.5 py-0.5 rounded-md text-[9.5px] font-bold text-slate-500 bg-stone-100 border border-stone-200">
+              +{project.technologies.length - 5}
             </span>
           )}
         </div>
 
-        {/* Bottom row: Action Buttons on Left, Nav Controls on Right (if Right page) */}
-        <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
-          {/* Action Buttons */}
-          <div className="flex items-center gap-1.5">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-xs hover:shadow-md hover:shadow-purple-500/25 transition-all hover:scale-102"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Live Demo</span>
-              </a>
-            )}
-
-            {/* {project.repositoryUrl && (
-              <a
-                href={project.repositoryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs font-bold bg-white text-slate-800 border border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-2xs"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </a>
-            )} */}
-          </div>
-
-          {/* Navigation Controls Tucked in the Bottom-Right Corner of the Book */}
-          {navControls && (
-            <div className="flex items-center gap-1 bg-purple-100/80 border border-purple-200/90 px-2 py-1 rounded-xl shadow-2xs ml-auto">
-              <button
-                onClick={navControls.onPrev}
-                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold text-purple-900 hover:bg-purple-200/70 transition-colors"
-                title="Previous Spread"
-              >
-                <ChevronLeft className="w-3.5 h-3.5 text-purple-700" />
-                <span className="hidden sm:inline">{navControls.currentSpread === 0 ? 'Close' : 'Prev'}</span>
-              </button>
-
-              <div className="flex items-center gap-1 px-1">
-                {Array.from({ length: navControls.totalSpreads }).map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => navControls.onSelectSpread(i)}
-                    aria-label={`Spread ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${navControls.currentSpread === i
-                      ? 'w-4 bg-purple-600'
-                      : 'w-1.5 bg-purple-300 hover:bg-purple-400'
-                      }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={navControls.onNext}
-                disabled={navControls.currentSpread === navControls.totalSpreads - 1}
-                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${navControls.currentSpread === navControls.totalSpreads - 1
-                  ? 'text-slate-400 cursor-not-allowed'
-                  : 'text-purple-900 hover:bg-purple-200/70'
-                  }`}
-                title="Next Spread"
-              >
-                <span className="hidden sm:inline">Next</span>
-                <ChevronRight className="w-3.5 h-3.5 text-purple-700" />
-              </button>
-            </div>
-          )}
-        </div>
+        {/* Page Watermark */}
+        <span className="text-xs font-mono text-slate-400 tracking-widest font-bold flex-shrink-0">
+          — {String(pageNumber).padStart(2, '0')} —
+        </span>
       </div>
     </div>
   );
@@ -627,7 +547,6 @@ export default function FlipBook({ projects = [] }) {
                       pageNumber={rightIdx + 1}
                       totalProjects={projects.length}
                       isLeft={false}
-                      navControls={navControls}
                     />
                   </>
                 )}
@@ -648,16 +567,20 @@ export default function FlipBook({ projects = [] }) {
                       pageNumber={rightIdx + 1}
                       totalMilestones={milestones.length}
                       isLeft={false}
-                      navControls={navControls}
                     />
                   </>
                 )}
 
-                {/* ================= CENTER BINDER RINGS ================= */}
-                <div className="hidden lg:flex absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 flex-col justify-between py-6 pointer-events-none z-30">
+                {/* ================= CENTER BINDER RINGS & HOLE PUNCHES ================= */}
+                <div className="hidden lg:flex absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-12 flex-col justify-between py-6 pointer-events-none z-30">
                   {Array.from({ length: 14 }).map((_, i) => (
-                    <div key={i} className="flex items-center justify-center">
-                      <div className="w-8 h-3.5 rounded-full bg-gradient-to-r from-stone-400 via-stone-100 to-stone-400 shadow-md border border-stone-400/80" />
+                    <div key={i} className="flex items-center justify-between w-full px-0.5">
+                      {/* Left Paper Hole Punch */}
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#181624]/70 shadow-[inset_0_1.5px_2px_rgba(0,0,0,0.6)] border border-stone-300/40" />
+                      {/* Center Metallic Ring Bar */}
+                      <div className="w-7 h-3 rounded-full bg-gradient-to-r from-stone-400 via-stone-100 to-stone-400 shadow-md border border-stone-400/80 -mx-1 relative z-10" />
+                      {/* Right Paper Hole Punch */}
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#181624]/70 shadow-[inset_0_1.5px_2px_rgba(0,0,0,0.6)] border border-stone-300/40" />
                     </div>
                   ))}
                 </div>
@@ -690,6 +613,52 @@ export default function FlipBook({ projects = [] }) {
 
               </div>
 
+            </div>
+
+            {/* ================= BOTTOM SPREAD CONTROLLER DOCK ================= */}
+            <div className="mt-4 flex items-center justify-center">
+              <div className="inline-flex items-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 rounded-2xl shadow-[0_10px_25px_rgba(30,20,60,0.12)] border border-purple-200/90">
+                <button
+                  onClick={handlePrevPage}
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-purple-950 bg-purple-50 hover:bg-purple-100 transition-all hover:scale-102 active:scale-98 shadow-2xs"
+                  title="Previous Spread"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-700" />
+                  <span>{currentSpread === 0 ? 'Close 📕' : 'Prev Spread'}</span>
+                </button>
+
+                <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-xl bg-purple-50/60 border border-purple-100/80">
+                  <span className="text-[10.5px] sm:text-[11px] font-mono font-black text-purple-900 hidden sm:inline">
+                    SPREAD {currentSpread + 1} / {totalSpreads}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {Array.from({ length: totalSpreads }).map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => handleSelectSpread(i)}
+                        aria-label={`Spread ${i + 1}`}
+                        className={`h-2 rounded-full transition-all duration-300 ${currentSpread === i
+                          ? 'w-5 bg-gradient-to-r from-purple-600 to-indigo-600 shadow-xs'
+                          : 'w-2 bg-purple-200 hover:bg-purple-300'
+                          }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleNextPage}
+                  disabled={currentSpread === totalSpreads - 1}
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentSpread === totalSpreads - 1
+                    ? 'text-slate-400 bg-stone-100 cursor-not-allowed'
+                    : 'text-white bg-gradient-to-r from-purple-600 to-indigo-600 shadow-xs hover:shadow-md hover:shadow-purple-500/25 hover:scale-102 active:scale-98'
+                    }`}
+                  title="Next Spread"
+                >
+                  <span>Next Spread</span>
+                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </button>
+              </div>
             </div>
 
           </motion.div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ImageOff } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, ImageOff, ZoomIn, X, ExternalLink, Maximize2 } from 'lucide-react';
 
 /**
  * NoImageCard:
@@ -78,6 +79,7 @@ function NoImageCard({ alt = 'Project', figNumber }) {
  * High-aesthetic Polaroid image container with:
  * 1. Immediate animated skeleton loader upon page click/turn (clears old image instantly).
  * 2. Elegant "NO IMAGE" placeholder card when no image is provided or when image fails to load.
+ * 3. Interactive Fullscreen Lightbox Modal when the image is clicked to view the full resolution image!
  */
 export default function ProjectImagePreview({
   src,
@@ -91,6 +93,7 @@ export default function ProjectImagePreview({
   const [isLoading, setIsLoading] = useState(!isExplicitNoImage);
   const [hasError, setHasError] = useState(isExplicitNoImage);
   const [activeSrc, setActiveSrc] = useState(isExplicitNoImage ? null : src);
+  const [isOpenModal, setIsOpenModal] = useState(false);
 
   // Whenever src changes (e.g. flipping pages), IMMEDIATELY switch to skeleton state
   // and clear the old image so the old image never flashes on the newly opened page!
@@ -138,74 +141,188 @@ export default function ProjectImagePreview({
     };
   }, [src, minLoadingMs]);
 
+  // Listen for Escape key to close modal
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsOpenModal(false);
+      }
+    };
+
+    if (isOpenModal) {
+      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpenModal]);
+
+  const canExpand = activeSrc && !hasError && !isLoading;
+
   return (
-    <div
-      className={`w-full h-full rounded-lg bg-slate-900 overflow-hidden relative border border-stone-200/80 shadow-inner flex items-center justify-center min-h-0 ${className}`}
-    >
-      {/* ================= SKELETON LOADER (Shown immediately on page turn) ================= */}
-      {isLoading && !hasError && (
-        <div
-          className="absolute inset-0 bg-[#0f172a] z-20 flex flex-col justify-between p-3 sm:p-4 select-none overflow-hidden"
-          aria-busy="true"
-          aria-label="Loading preview"
-        >
-          {/* Top Fake Browser / App Header Bar */}
-          <div className="flex items-center justify-between w-full pb-2 border-b border-slate-800/80">
-            <div className="flex items-center gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-slate-700/80 animate-pulse" />
-              <div className="w-2 h-2 rounded-full bg-slate-700/80 animate-pulse" style={{ animationDelay: '150ms' }} />
-              <div className="w-2 h-2 rounded-full bg-slate-700/80 animate-pulse" style={{ animationDelay: '300ms' }} />
-            </div>
-            <div className="w-24 sm:w-28 h-2 rounded-full bg-slate-800 border border-slate-700/50 animate-pulse" />
-          </div>
-
-          {/* Center Blueprint / Skeleton Icon & Status */}
-          <div className="flex flex-col items-center justify-center gap-2 my-auto py-2">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shadow-inner animate-pulse">
-              <Sparkles className="w-5 h-5 text-purple-300 animate-spin" style={{ animationDuration: '4s' }} />
-            </div>
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-800/40 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
-              <span className="text-[9.5px] font-mono tracking-wider text-purple-200 font-bold uppercase">
-                Loading Preview{figNumber ? ` • FIG. ${figNumber}` : ''}...
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom Wireframe Layout Lines */}
-          <div className="space-y-1.5 w-full pt-1">
-            <div className="w-3/4 h-2 rounded-full bg-slate-800 animate-pulse" />
-            <div className="w-1/2 h-1.5 rounded-full bg-slate-800/70 animate-pulse" />
-          </div>
-
-          {/* Animated Shimmer Sweep Highlight */}
+    <>
+      <div
+        onClick={() => {
+          if (canExpand) {
+            setIsOpenModal(true);
+          }
+        }}
+        className={`w-full h-full rounded-lg bg-slate-900 overflow-hidden relative border border-stone-200/80 shadow-inner flex items-center justify-center min-h-0 select-none ${
+          canExpand ? 'cursor-zoom-in group' : ''
+        } ${className}`}
+        title={canExpand ? 'Click to view full image' : undefined}
+      >
+        {/* ================= SKELETON LOADER (Shown immediately on page turn) ================= */}
+        {isLoading && !hasError && (
           <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%)',
-              animation: 'shimmer 1.8s infinite',
-            }}
+            className="absolute inset-0 bg-[#0f172a] z-20 flex flex-col justify-between p-3 sm:p-4 select-none overflow-hidden"
+            aria-busy="true"
+            aria-label="Loading preview"
+          >
+            {/* Top Fake Browser / App Header Bar */}
+            <div className="flex items-center justify-between w-full pb-2 border-b border-slate-800/80">
+              <div className="flex items-center gap-1.5">
+                <div className="w-2 h-2 rounded-full bg-slate-700/80 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-slate-700/80 animate-pulse" style={{ animationDelay: '150ms' }} />
+                <div className="w-2 h-2 rounded-full bg-slate-700/80 animate-pulse" style={{ animationDelay: '300ms' }} />
+              </div>
+              <div className="w-24 sm:w-28 h-2 rounded-full bg-slate-800 border border-slate-700/50 animate-pulse" />
+            </div>
+
+            {/* Center Blueprint / Skeleton Icon & Status */}
+            <div className="flex flex-col items-center justify-center gap-2 my-auto py-2">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-purple-950/70 border border-purple-500/30 flex items-center justify-center text-purple-300 shadow-inner animate-pulse">
+                <Sparkles className="w-5 h-5 text-purple-300 animate-spin" style={{ animationDuration: '4s' }} />
+              </div>
+              <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-800/40 shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
+                <span className="text-[9.5px] font-mono tracking-wider text-purple-200 font-bold uppercase">
+                  Loading Preview{figNumber ? ` • FIG. ${figNumber}` : ''}...
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom Wireframe Layout Lines */}
+            <div className="space-y-1.5 w-full pt-1">
+              <div className="w-3/4 h-2 rounded-full bg-slate-800 animate-pulse" />
+              <div className="w-1/2 h-1.5 rounded-full bg-slate-800/70 animate-pulse" />
+            </div>
+
+            {/* Animated Shimmer Sweep Highlight */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%)',
+                animation: 'shimmer 1.8s infinite',
+              }}
+            />
+          </div>
+        )}
+
+        {/* ================= NO IMAGE PLACEHOLDER CARD ================= */}
+        {hasError ? (
+          <NoImageCard alt={alt} figNumber={figNumber} />
+        ) : activeSrc ? (
+          /* ================= THE ACTUAL PROJECT IMAGE ================= */
+          <img
+            key={activeSrc}
+            src={activeSrc}
+            alt={alt}
+            className={`w-full h-full ${imgClassName} transition-all duration-300 opacity-100 group-hover:scale-102`}
           />
-        </div>
-      )}
+        ) : null}
 
-      {/* ================= NO IMAGE PLACEHOLDER CARD ================= */}
-      {hasError ? (
-        <NoImageCard alt={alt} figNumber={figNumber} />
-      ) : activeSrc ? (
-        /* ================= THE ACTUAL PROJECT IMAGE ================= */
-        <img
-          key={activeSrc}
-          src={activeSrc}
-          alt={alt}
-          className={`w-full h-full ${imgClassName} transition-opacity duration-300 opacity-100`}
-        />
-      ) : null}
+        {/* Subtle soft gradient overlay */}
+        {!hasError && activeSrc && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none z-10" />
+        )}
 
-      {/* Subtle soft gradient overlay */}
-      {!hasError && activeSrc && (
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none z-10" />
-      )}
-    </div>
+        {/* Hover Zoom-In Hint Overlay */}
+        {canExpand && (
+          <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20 pointer-events-none">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-white text-xs font-semibold shadow-lg border border-white/25 transform group-hover:scale-105 transition-transform duration-200">
+              <ZoomIn className="w-3.5 h-3.5 text-purple-300" />
+              <span>Lihat Ukuran Penuh</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ================= FULLSCREEN LIGHTBOX MODAL ================= */}
+      <AnimatePresence>
+        {isOpenModal && activeSrc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsOpenModal(false)}
+            className="fixed inset-0 z-[99999] bg-black/90 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6"
+          >
+            {/* Top Modal Header Bar */}
+            <div
+              className="w-full max-w-5xl flex items-center justify-between pb-2 text-white z-10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2">
+                {figNumber && (
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 border border-purple-400/30 font-bold">
+                    FIG. {figNumber}
+                  </span>
+                )}
+                <h4 className="font-bold text-sm sm:text-base text-slate-100 truncate max-w-[240px] sm:max-w-md">
+                  {alt}
+                </h4>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={activeSrc}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  title="Buka gambar di tab baru"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={() => setIsOpenModal(false)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-red-500 text-white font-bold text-xs transition-colors shadow-md"
+                  title="Tutup (Esc)"
+                >
+                  <X className="w-4 h-4" />
+                  <span>Tutup</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Center Image Display */}
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl max-h-[82vh] overflow-hidden rounded-2xl bg-slate-950 border border-white/20 shadow-2xl flex items-center justify-center p-1 sm:p-2 my-auto"
+            >
+              <img
+                src={activeSrc}
+                alt={alt}
+                className="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-xl select-none"
+              />
+            </motion.div>
+
+            {/* Bottom Keyboard Hint */}
+            <p className="text-slate-400 text-xs font-mono text-center select-none pt-2">
+              Klik di luar gambar atau tekan <kbd className="px-1.5 py-0.5 rounded bg-white/10 border border-white/20 text-white font-semibold">ESC</kbd> untuk menutup
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
