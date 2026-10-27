@@ -34,22 +34,72 @@ function WashiTape({ className = '', variant = 'white' }) {
  * Includes puffy 3D title, gingham photo frame with chibi avatar, botanical daisy flower,
  * gold paperclip, washi tapes, and 4 ticket-shaped tabs sticking out on the right.
  */
-export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] }) {
-  // 4 tabs matching reference ticket aesthetic, dynamically populated from projects
-  const defaultIcons = ['cloche', 'hoodie', 'house', 'car'];
-  const tabs = [0, 1, 2, 3].map((idx) => {
-    const proj = projects[idx];
-    if (proj?.tabInfo) {
-      return proj.tabInfo;
-    }
-    const shortName = proj?.title?.split(' - ')[0] || `Project ${idx + 1}`;
-    return {
-      category: proj?.role?.toUpperCase() || 'DEVELOPMENT',
-      titleLines: [shortName, 'Featured Solution', '& Digital Architecture.'],
+export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [], tabs: propTabs }) {
+  // 4 bookmark tabs representing the 4 key sections/highlights from the user:
+  // 1. Projects - Web and mobile projects I've built with code.
+  // 2. Certificates & Achievements - My certifications and milestones along the way.
+  // 3. My Designs - UI/UX designs and creative works made in Figma.
+  // 4. Coming Soon - More cool stuff is on the way. Stay tuned!
+  // Note: projects array in projects.js remains completely untouched.
+  const defaultTabs = [
+    {
+      category: 'CODE & BUILD',
+      titleLines: [
+        'Projects',
+        'Web & mobile projects',
+        "I've built with code."
+      ],
       highlightLineIndex: 1,
-      iconType: defaultIcons[idx % defaultIcons.length],
-    };
-  });
+      iconType: 'cloche',
+      onClick: () => {
+        if (onOpenBook) onOpenBook(0);
+      }
+    },
+    {
+      category: 'MILESTONES',
+      titleLines: [
+        'Certificates',
+        '& Achievements',
+        'Milestones along the way.'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'hoodie',
+      onClick: () => {
+        const el = document.getElementById('certificates');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else if (onOpenBook) onOpenBook();
+      }
+    },
+    {
+      category: 'UI/UX & FIGMA',
+      titleLines: [
+        'My Designs',
+        'UI/UX creative works',
+        'Made in Figma.'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'house',
+      onClick: () => {
+        const el = document.getElementById('skills');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else if (onOpenBook) onOpenBook();
+      }
+    },
+    {
+      category: 'EXPLORATION',
+      titleLines: [
+        'Coming Soon',
+        'More cool stuff is on',
+        'the way. Stay tuned!'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'car',
+      onClick: () => {
+        if (onOpenBook) onOpenBook();
+      }
+    }
+  ];
+  const tabs = propTabs || defaultTabs;
 
   return (
     <div className="relative w-full max-w-[820px] mx-auto select-none py-6 flex items-center justify-center">
@@ -179,9 +229,11 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [] 
                   highlightLineIndex={tab.highlightLineIndex}
                   iconType={tab.iconType}
                   showChibi={idx === 1}
+                  isActive={tab.isActive}
                   onClick={(e) => {
                     e?.stopPropagation();
-                    if (onSelectTab) onSelectTab(idx);
+                    if (tab.onClick) tab.onClick();
+                    else if (onSelectTab) onSelectTab(idx);
                     else if (onOpenBook) onOpenBook();
                   }}
                 />

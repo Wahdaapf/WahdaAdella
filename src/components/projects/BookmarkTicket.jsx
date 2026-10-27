@@ -11,6 +11,8 @@ export default function BookmarkTicket({
   highlightLineIndex = 2, // 0, 1, or 2 (which line gets the yellow pastel marker)
   iconType = 'cloche', // 'cloche' | 'hoodie' | 'house' | 'car'
   showChibi = false,
+  isActive = false,
+  id,
   onClick,
   className = '',
 }) {
@@ -127,8 +129,13 @@ export default function BookmarkTicket({
 
   return (
     <div
+      id={id}
       onClick={onClick}
-      className={`group/ticket relative select-none cursor-pointer transition-transform duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] hover:translate-x-4 will-change-transform ${className}`}
+      className={`group/ticket relative select-none cursor-pointer transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform ${
+        isActive 
+          ? 'translate-x-3.5 sm:translate-x-5 drop-shadow-[0_8px_20px_rgba(110,95,190,0.38)]' 
+          : 'hover:translate-x-3 sm:hover:translate-x-4 opacity-90 hover:opacity-100'
+      } ${className}`}
       style={{
         width: '100%',
         maxWidth: '290px',

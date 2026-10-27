@@ -5,8 +5,39 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isProjectsSection, setIsProjectsSection] = useState(false);
   const dropdownRef = useRef(null);
   const timeoutRef = useRef(null);
+
+  // Detect whether user is currently viewing the Projects section
+  useEffect(() => {
+    const handleScrollCheck = () => {
+      const section = document.getElementById('projects');
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      // Active when projects section is covering the focal reading area of the screen
+      const isInProjects = rect.top <= viewportHeight * 0.45 && rect.bottom >= viewportHeight * 0.35;
+      setIsProjectsSection(isInProjects);
+    };
+
+    window.addEventListener('scroll', handleScrollCheck, { passive: true });
+    window.addEventListener('resize', handleScrollCheck, { passive: true });
+    handleScrollCheck();
+
+    const checkHash = () => {
+      if (window.location.hash === '#projects') {
+        setIsProjectsSection(true);
+      }
+    };
+    window.addEventListener('hashchange', checkHash);
+
+    return () => {
+      window.removeEventListener('scroll', handleScrollCheck);
+      window.removeEventListener('resize', handleScrollCheck);
+      window.removeEventListener('hashchange', checkHash);
+    };
+  }, []);
 
   // 3 Primary links displayed directly with pastel pill borders
   const primaryLinks = [
@@ -63,11 +94,29 @@ export default function Navbar() {
   return (
     <header className="fixed top-5 sm:top-6 lg:top-7 left-0 right-0 z-50 pointer-events-none">
       {/* 
-        Aligned to the RIGHT on desktop:
-        Right margin exactly matches the avatar's left distance to the laptop edge!
+        Aligned to the LEFT when on Projects section, and RIGHT on other sections.
+        No conflicting CSS transition on flex container so Framer Motion handles 100% of the movement smoothly.
       */}
-      <div className="w-full max-w-5xl lg:max-w-6xl mx-auto flex justify-end overflow-visible px-4 sm:px-0">
-        <div className="rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#c4d6cd] shadow-xl shadow-[#59786d]/15 px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3 pointer-events-auto transition-all -mr-0 sm:-mr-8 md:-mr-14 lg:-mr-[76px] xl:-mr-[76px]">
+      <div
+        className={`w-full max-w-5xl lg:max-w-6xl mx-auto flex overflow-visible px-4 sm:px-0 ${
+          isProjectsSection ? 'justify-start' : 'justify-end'
+        }`}
+      >
+        <motion.div
+          layout="position"
+          transition={{
+            type: 'spring',
+            stiffness: 110,
+            damping: 20,
+            mass: 0.9,
+          }}
+          style={{ willChange: 'transform' }}
+          className={`rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#c4d6cd] shadow-xl shadow-[#59786d]/15 px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3 pointer-events-auto ${
+            isProjectsSection
+              ? '-ml-0 sm:-ml-8 md:-ml-14 lg:-ml-[76px] xl:-ml-[76px]'
+              : '-mr-0 sm:-mr-8 md:-mr-14 lg:-mr-[76px] xl:-mr-[76px]'
+          }`}
+        >
           
           {/* Desktop Navigation Links - Individual Pill Borders matching reference image */}
           <nav className="hidden sm:flex items-center gap-2 sm:gap-2.5">
@@ -110,7 +159,9 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.95 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute right-0 mt-2 w-48 rounded-2xl bg-white/98 backdrop-blur-md border-[1.5px] border-[#c4d6cd] shadow-2xl p-2 space-y-1 text-xs sm:text-sm font-semibold z-50"
+                    className={`absolute mt-2 w-48 rounded-2xl bg-white/98 backdrop-blur-md border-[1.5px] border-[#c4d6cd] shadow-2xl p-2 space-y-1 text-xs sm:text-sm font-semibold z-50 ${
+                      isProjectsSection ? 'left-0 sm:left-auto sm:right-0 md:left-0' : 'right-0'
+                    }`}
                   >
                     {dropdownLinks.map((item) => (
                       <a
@@ -138,7 +189,7 @@ export default function Navbar() {
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-        </div>
+        </motion.div>
       </div>
 
       {/* Mobile Drawer */}

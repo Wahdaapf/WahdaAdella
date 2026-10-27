@@ -1,16 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ExternalLink, 
-  Github, 
-  ChevronLeft, 
-  ChevronRight, 
-  X, 
-  Sparkles, 
-  BookOpen, 
+import {
+  ExternalLink,
+  Github,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Sparkles,
+  BookOpen,
   Mail
 } from 'lucide-react';
 import ScrapbookCover from './ScrapbookCover';
+import BookmarkTicket from './BookmarkTicket';
+import { milestones } from '../../data/scrapbookMilestones';
+import { designs } from '../../data/scrapbookDesigns';
+import MilestonePage from './MilestonePage';
+import DesignPage from './DesignPage';
+import { ComingSoonLeftPage, ComingSoonRightPage } from './ComingSoonPage';
 
 /**
  * ProjectPage: Renders an individual project inside one page (Left or Right) of the open spread.
@@ -21,7 +27,7 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
   if (!project) {
     // Bonus contact & closing note on the final right page
     return (
-      <div 
+      <div
         className="p-4 sm:p-6 lg:p-7 relative flex flex-col justify-between h-full w-full self-stretch bg-[#fbfaf7]"
         style={{
           backgroundImage: `
@@ -101,11 +107,10 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
                     key={i}
                     onClick={() => navControls.onSelectSpread(i)}
                     aria-label={`Spread ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      navControls.currentSpread === i
-                        ? 'w-4 bg-purple-600'
-                        : 'w-1.5 bg-purple-300 hover:bg-purple-400'
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${navControls.currentSpread === i
+                      ? 'w-4 bg-purple-600'
+                      : 'w-1.5 bg-purple-300 hover:bg-purple-400'
+                      }`}
                   />
                 ))}
               </div>
@@ -113,11 +118,10 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
               <button
                 onClick={navControls.onNext}
                 disabled={navControls.currentSpread === navControls.totalSpreads - 1}
-                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${
-                  navControls.currentSpread === navControls.totalSpreads - 1
-                    ? 'text-slate-400 cursor-not-allowed'
-                    : 'text-purple-900 hover:bg-purple-200/70'
-                }`}
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${navControls.currentSpread === navControls.totalSpreads - 1
+                  ? 'text-slate-400 cursor-not-allowed'
+                  : 'text-purple-900 hover:bg-purple-200/70'
+                  }`}
                 title="Next Spread"
               >
                 <span className="hidden sm:inline">Next</span>
@@ -132,14 +136,12 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
 
   return (
     <div
-      className={`p-3.5 sm:p-5 lg:p-6 relative flex flex-col justify-between h-full w-full self-stretch ${
-        isLeft ? 'border-b lg:border-b-0 lg:border-r border-stone-200' : ''
-      }`}
+      className={`p-3.5 sm:p-5 lg:p-6 relative flex flex-col justify-between h-full w-full self-stretch ${isLeft ? 'border-b lg:border-b-0 lg:border-r border-stone-200' : ''
+        }`}
       style={{
         backgroundColor: isLeft ? '#faf8f5' : '#fbfaf7',
         backgroundImage: `
-          radial-gradient(circle at ${isLeft ? '10% 20%' : '90% 80%'}, ${
-            isLeft ? 'rgba(200, 196, 240, 0.22)' : 'rgba(254, 240, 138, 0.22)'
+          radial-gradient(circle at ${isLeft ? '10% 20%' : '90% 80%'}, ${isLeft ? 'rgba(200, 196, 240, 0.22)' : 'rgba(254, 240, 138, 0.22)'
           } 0%, transparent 40%),
           linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
           linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
@@ -148,10 +150,9 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
       }}
     >
       {/* Decorative Washi Tape */}
-      <div 
-        className={`absolute top-2.5 ${
-          isLeft ? 'left-4 rotate-[-5deg]' : 'right-4 rotate-[4deg]'
-        } w-20 h-4 sm:h-5 bg-purple-200/60 border border-purple-300/40 backdrop-blur-xs shadow-xs pointer-events-none`} 
+      <div
+        className={`absolute top-2.5 ${isLeft ? 'left-4 rotate-[-5deg]' : 'right-4 rotate-[4deg]'
+          } w-20 h-4 sm:h-5 bg-purple-200/60 border border-purple-300/40 backdrop-blur-xs shadow-xs pointer-events-none`}
       />
 
       <div className="space-y-1.5 sm:space-y-2 flex-1 flex flex-col justify-start min-h-0">
@@ -261,11 +262,10 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
                     key={i}
                     onClick={() => navControls.onSelectSpread(i)}
                     aria-label={`Spread ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      navControls.currentSpread === i
-                        ? 'w-4 bg-purple-600'
-                        : 'w-1.5 bg-purple-300 hover:bg-purple-400'
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${navControls.currentSpread === i
+                      ? 'w-4 bg-purple-600'
+                      : 'w-1.5 bg-purple-300 hover:bg-purple-400'
+                      }`}
                   />
                 ))}
               </div>
@@ -273,11 +273,10 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
               <button
                 onClick={navControls.onNext}
                 disabled={navControls.currentSpread === navControls.totalSpreads - 1}
-                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${
-                  navControls.currentSpread === navControls.totalSpreads - 1
-                    ? 'text-slate-400 cursor-not-allowed'
-                    : 'text-purple-900 hover:bg-purple-200/70'
-                }`}
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors ${navControls.currentSpread === navControls.totalSpreads - 1
+                  ? 'text-slate-400 cursor-not-allowed'
+                  : 'text-purple-900 hover:bg-purple-200/70'
+                  }`}
                 title="Next Spread"
               >
                 <span className="hidden sm:inline">Next</span>
@@ -300,23 +299,51 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
  */
 export default function FlipBook({ projects = [] }) {
   const [isOpen, setIsOpen] = useState(false);
-  const totalSpreads = Math.ceil(projects.length / 2); // 7 spreads for 13 projects
+  const [activeTab, setActiveTab] = useState('projects'); // 'projects' | 'certificates' | 'designs' | 'coming-soon'
   const [currentSpread, setCurrentSpread] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
   const [flipDirection, setFlipDirection] = useState('next'); // 'next' or 'prev'
 
-  // Projects for current spread
-  const leftProjectIndex = currentSpread * 2;
-  const rightProjectIndex = currentSpread * 2 + 1;
+  // Calculate total spreads based on current active tab
+  const getTotalSpreadsForTab = (tab) => {
+    switch (tab) {
+      case 'projects':
+        return Math.ceil(projects.length / 2); // 7 spreads
+      case 'certificates':
+        return Math.ceil(milestones.length / 2); // 5 spreads (10 items)
+      case 'designs':
+        return Math.ceil(designs.length / 2); // 1 spread (2 items)
+      case 'coming-soon':
+        return 1;
+      default:
+        return 1;
+    }
+  };
 
-  const projectLeft = projects[leftProjectIndex];
-  const projectRight = projects[rightProjectIndex];
+  const totalSpreads = getTotalSpreadsForTab(activeTab);
 
-  // Open book directly to the spread containing the selected project
-  const handleOpenToProject = (projectIdx) => {
-    const targetSpread = Math.floor(projectIdx / 2);
-    setCurrentSpread(targetSpread);
-    setIsOpen(true);
+  // Switch between tabs or navigate within tab
+  const handleSwitchSection = (tabKey, targetSpread = 0) => {
+    if (!isOpen) {
+      setActiveTab(tabKey);
+      setCurrentSpread(targetSpread);
+      setIsOpen(true);
+      return;
+    }
+
+    if (activeTab === tabKey) {
+      handleSelectSpread(targetSpread);
+      return;
+    }
+
+    // Trigger page flipping animation to new section
+    setFlipDirection('next');
+    setIsFlipping(true);
+    setTimeout(() => {
+      setActiveTab(tabKey);
+      setCurrentSpread(targetSpread);
+      setIsFlipping(false);
+    }, 450);
   };
 
   const handleNextPage = () => {
@@ -327,7 +354,7 @@ export default function FlipBook({ projects = [] }) {
       setTimeout(() => {
         setCurrentSpread((prev) => prev + 1);
         setIsFlipping(false);
-      }, 550);
+      }, 500);
     }
   };
 
@@ -339,7 +366,7 @@ export default function FlipBook({ projects = [] }) {
       setTimeout(() => {
         setCurrentSpread((prev) => prev - 1);
         setIsFlipping(false);
-      }, 550);
+      }, 500);
     } else {
       setIsOpen(false);
     }
@@ -353,12 +380,68 @@ export default function FlipBook({ projects = [] }) {
     setTimeout(() => {
       setCurrentSpread(targetIdx);
       setIsFlipping(false);
-    }, 550);
+    }, 500);
   };
 
   const handleClose = () => {
     setIsOpen(false);
   };
+
+  // 4 bookmark tabs representing the 4 key sections/highlights:
+  // 1. Projects - Web and mobile projects I've built with code.
+  // 2. Certificates & Achievements - Milestones from user reference (10 items).
+  // 3. My Designs - UI/UX creative works made in Figma (2 items).
+  // 4. Coming Soon - Exploration and exciting lab roadmap.
+  const bookmarkTabs = [
+    {
+      id: 'projects',
+      category: 'CODE & BUILD',
+      titleLines: [
+        'Projects',
+        'Web & mobile projects',
+        "I've built with code."
+      ],
+      highlightLineIndex: 1,
+      iconType: 'cloche',
+      onClick: () => handleSwitchSection('projects', 0)
+    },
+    {
+      id: 'certificates',
+      category: 'MILESTONES',
+      titleLines: [
+        'Certificates',
+        '& Achievements',
+        'Milestones along the way.'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'hoodie',
+      onClick: () => handleSwitchSection('certificates', 0)
+    },
+    {
+      id: 'designs',
+      category: 'UI/UX & FIGMA',
+      titleLines: [
+        'My Designs',
+        'UI/UX creative works',
+        'Made in Figma.'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'house',
+      onClick: () => handleSwitchSection('designs', 0)
+    },
+    {
+      id: 'coming-soon',
+      category: 'EXPLORATION',
+      titleLines: [
+        'Coming Soon',
+        'More cool stuff is on',
+        'the way. Stay tuned!'
+      ],
+      highlightLineIndex: 1,
+      iconType: 'car',
+      onClick: () => handleSwitchSection('coming-soon', 0)
+    }
+  ];
 
   const navControls = {
     onPrev: handlePrevPage,
@@ -366,7 +449,12 @@ export default function FlipBook({ projects = [] }) {
     currentSpread,
     totalSpreads,
     onSelectSpread: handleSelectSpread,
+    onClose: handleClose,
   };
+
+  // Active spread item indices for current tab
+  const leftIdx = currentSpread * 2;
+  const rightIdx = currentSpread * 2 + 1;
 
   return (
     <div className="relative w-full select-none">
@@ -396,8 +484,9 @@ export default function FlipBook({ projects = [] }) {
             <div className="flex flex-col items-start space-y-2 sm:space-y-3 flex-shrink-0 z-10">
 
               {/* Word 1: W E L C O M E */}
-              <div className="font-mono text-xs sm:text-sm lg:text-base font-black tracking-[0.45em] text-[#3b75cb] uppercase drop-shadow-xs">
-                R E C O R D \t O F
+              <div className="font-mono text-xs sm:text-sm lg:text-base font-black tracking-[0.45em] text-[#3b75cb] uppercase drop-shadow-xs flex items-center gap-4 sm:gap-6">
+                <span>R E C O R D</span>
+                <span>O F</span>
               </div>
 
               {/* Word 2: HONKAI (Tall bold condensed font with blue gradient) */}
@@ -413,7 +502,7 @@ export default function FlipBook({ projects = [] }) {
 
               {/* Word 3: STAR RAIL */}
               <div className="text-xl sm:text-xl lg:text-2xl font-black tracking-[0.22em] text-[#3b75cb] uppercase">
-                Certificate &amp; Prestasi
+                Certificates &amp; Achievements
               </div>
 
             </div>
@@ -423,7 +512,7 @@ export default function FlipBook({ projects = [] }) {
             {/* ---------------------------------------------------- */}
             <div className="flex justify-center flex-shrink-0 cursor-pointer group relative z-20">
               <div
-                onClick={() => handleOpenToProject(0)}
+                onClick={() => handleSwitchSection(activeTab, 0)}
                 className="relative"
               >
                 {/* Realistic Book Shadow */}
@@ -431,9 +520,10 @@ export default function FlipBook({ projects = [] }) {
 
                 {/* The Scrapbook Cover with meai.png and 4 ticket tabs */}
                 <ScrapbookCover
-                  onOpenBook={() => handleOpenToProject(0)}
-                  onSelectTab={(idx) => handleOpenToProject(idx)}
+                  onOpenBook={() => handleSwitchSection(activeTab, 0)}
+                  onSelectTab={(idx) => handleSwitchSection(bookmarkTabs[idx].id, 0)}
                   projects={projects}
+                  tabs={bookmarkTabs.map(tab => ({ ...tab, isActive: activeTab === tab.id }))}
                 />
               </div>
             </div>
@@ -442,7 +532,7 @@ export default function FlipBook({ projects = [] }) {
         )}
 
         {/* ========================================================================= */}
-        {/* CASE 2: BOOK IS OPEN -> 2 PROJECTS SHOWN AT ONCE ON 2-PAGE SPREAD        */}
+        {/* CASE 2: BOOK IS OPEN -> 2 PAGES SHOWN AT ONCE ON 2-PAGE SPREAD            */}
         {/* ========================================================================= */}
         {isOpen && (
           <motion.div
@@ -456,12 +546,22 @@ export default function FlipBook({ projects = [] }) {
             {/* Book Spine Center Drop Shadow */}
             <div className="absolute inset-x-8 -bottom-6 h-12 bg-black/40 rounded-full blur-2xl pointer-events-none" />
 
-            {/* Top Bar: Spread Counter, Close Button */}
-            <div className="flex items-center justify-between mb-2.5 px-2">
+            {/* Top Bar: Spread Counter & Close Button arranged to the right on desktop */}
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 mb-2.5 px-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/90 border border-purple-200/80 text-purple-900 font-mono text-[11px] font-bold shadow-2xs">
-                <span>SPREAD {String(currentSpread + 1).padStart(2, '0')} / {String(totalSpreads).padStart(2, '0')}</span>
+                <span>
+                  {activeTab === 'projects' && `SPREAD ${String(currentSpread + 1).padStart(2, '0')} / ${String(totalSpreads).padStart(2, '0')}`}
+                  {activeTab === 'certificates' && `SPREAD ${String(currentSpread + 1).padStart(2, '0')} / ${String(totalSpreads).padStart(2, '0')}`}
+                  {activeTab === 'designs' && `SPREAD 01 / 01`}
+                  {activeTab === 'coming-soon' && `SPREAD 01 / 01`}
+                </span>
                 <span className="text-purple-400">•</span>
-                <span>PROJECTS {leftProjectIndex + 1}{projectRight ? ` & ${rightProjectIndex + 1}` : ''}</span>
+                <span>
+                  {activeTab === 'projects' && `PROJECTS ${leftIdx + 1}${projects[rightIdx] ? ` & ${rightIdx + 1}` : ''}`}
+                  {activeTab === 'certificates' && `MILESTONES ${leftIdx + 1}${milestones[rightIdx] ? ` & ${rightIdx + 1}` : ''}`}
+                  {activeTab === 'designs' && `FIGMA & UI/UX DESIGNS`}
+                  {activeTab === 'coming-soon' && `EXPLORATION & COMING SOON`}
+                </span>
               </div>
 
               <button
@@ -476,28 +576,111 @@ export default function FlipBook({ projects = [] }) {
             {/* ================= THE OPEN BOOK BINDER ================= */}
             <div className="relative rounded-3xl bg-[#fdfcfa] shadow-[0_30px_70px_rgba(0,0,0,0.4)] border-4 border-[#8e88c5] overflow-visible">
 
+              {/* 4 Ticket Bookmarks protruding from the right page of the open binder */}
+              <div className="hidden lg:flex absolute left-[calc(100%-34px)] xl:left-[calc(100%-40px)] top-12 sm:top-14 bottom-14 flex-col justify-between w-[190px] xl:w-[245px] pointer-events-none z-10">
+                {bookmarkTabs.map((tab, idx) => {
+                  const isCurrent = activeTab === tab.id;
+                  const rotationTransform =
+                    idx === 1 ? 'rotate(3deg)' :
+                    idx === 2 ? 'rotate(-3deg)' : 'none';
+
+                  return (
+                    <div
+                      key={tab.id}
+                      className="relative pointer-events-auto transition-transform duration-300"
+                      style={{
+                        transform: rotationTransform,
+                        transformOrigin: 'left center',
+                      }}
+                    >
+                      <BookmarkTicket
+                        id={`open-bookmark-${tab.id}`}
+                        category={tab.category}
+                        titleLines={tab.titleLines}
+                        highlightLineIndex={tab.highlightLineIndex}
+                        iconType={tab.iconType}
+                        showChibi={idx === 1}
+                        isActive={isCurrent}
+                        onClick={(e) => {
+                          e?.stopPropagation();
+                          if (tab.onClick) tab.onClick();
+                        }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+
               {/* Outer paper edge thickness */}
               <div className="absolute -bottom-2 inset-x-4 h-3 bg-stone-300 rounded-b-2xl border border-stone-400 pointer-events-none" />
 
               {/* 2-Page Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 relative min-h-[540px] sm:min-h-[580px] lg:min-h-[600px]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 relative min-h-[540px] sm:min-h-[580px] lg:min-h-[600px] z-20">
 
-                {/* ================= LEFT PAGE: PROJECT A ================= */}
-                <ProjectPage
-                  project={projectLeft}
-                  pageNumber={leftProjectIndex + 1}
-                  totalProjects={projects.length}
-                  isLeft={true}
-                />
+                {/* 1. PROJECTS TAB (Bookmark 1) */}
+                {activeTab === 'projects' && (
+                  <>
+                    <ProjectPage
+                      project={projects[leftIdx]}
+                      pageNumber={leftIdx + 1}
+                      totalProjects={projects.length}
+                      isLeft={true}
+                    />
+                    <ProjectPage
+                      project={projects[rightIdx]}
+                      pageNumber={rightIdx + 1}
+                      totalProjects={projects.length}
+                      isLeft={false}
+                      navControls={navControls}
+                    />
+                  </>
+                )}
 
-                {/* ================= RIGHT PAGE: PROJECT B (With Nav Controls at Bottom-Right) ================= */}
-                <ProjectPage
-                  project={projectRight}
-                  pageNumber={rightProjectIndex + 1}
-                  totalProjects={projects.length}
-                  isLeft={false}
-                  navControls={navControls}
-                />
+                {/* 2. CERTIFICATES & ACHIEVEMENTS TAB (Bookmark 2) */}
+                {activeTab === 'certificates' && (
+                  <>
+                    <MilestonePage
+                      milestone={milestones[leftIdx]}
+                      pageNumber={leftIdx + 1}
+                      totalMilestones={milestones.length}
+                      isLeft={true}
+                    />
+                    <MilestonePage
+                      milestone={milestones[rightIdx]}
+                      pageNumber={rightIdx + 1}
+                      totalMilestones={milestones.length}
+                      isLeft={false}
+                      navControls={navControls}
+                    />
+                  </>
+                )}
+
+                {/* 3. FIGMA & UI/UX DESIGNS TAB (Bookmark 3) */}
+                {activeTab === 'designs' && (
+                  <>
+                    <DesignPage
+                      design={designs[0]}
+                      pageNumber={1}
+                      totalDesigns={designs.length}
+                      isLeft={true}
+                    />
+                    <DesignPage
+                      design={designs[1]}
+                      pageNumber={2}
+                      totalDesigns={designs.length}
+                      isLeft={false}
+                      navControls={navControls}
+                    />
+                  </>
+                )}
+
+                {/* 4. EXPLORATION & COMING SOON TAB (Bookmark 4) */}
+                {activeTab === 'coming-soon' && (
+                  <>
+                    <ComingSoonLeftPage />
+                    <ComingSoonRightPage navControls={navControls} />
+                  </>
+                )}
 
                 {/* ================= CENTER BINDER RINGS ================= */}
                 <div className="hidden lg:flex absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 flex-col justify-between py-6 pointer-events-none z-30">
@@ -512,7 +695,7 @@ export default function FlipBook({ projects = [] }) {
                 <AnimatePresence>
                   {isFlipping && (
                     <motion.div
-                      key={`flip-${currentSpread}-${flipDirection}`}
+                      key={`flip-${activeTab}-${currentSpread}-${flipDirection}`}
                       initial={{
                         rotateY: flipDirection === 'next' ? 0 : -180,
                         boxShadow: '0 0 0 rgba(0,0,0,0)',
@@ -522,7 +705,7 @@ export default function FlipBook({ projects = [] }) {
                         boxShadow: '0 25px 50px rgba(0,0,0,0.3)',
                       }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.55, ease: [0.645, 0.045, 0.355, 1.0] }}
+                      transition={{ duration: 0.5, ease: [0.645, 0.045, 0.355, 1.0] }}
                       style={{
                         transformOrigin: 'left center',
                         transformStyle: 'preserve-3d',

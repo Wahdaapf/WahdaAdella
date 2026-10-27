@@ -73,7 +73,7 @@ export default function ScrapbookOpen({
 
             {/* Polaroid / Photo Mockup Card */}
             <div className="relative mx-auto w-full aspect-[16/11] rounded-xl bg-white p-3 shadow-lg border border-stone-200 rotate-[-1deg] transition-transform hover:rotate-0 duration-300 mb-4">
-              
+
               {/* Top Masking Tape */}
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-24 h-4 bg-amber-100/80 border border-amber-300/40 backdrop-blur-xs rotate-[1deg] shadow-xs pointer-events-none z-20" />
 
@@ -84,7 +84,7 @@ export default function ScrapbookOpen({
                   alt={currentProject?.title}
                   className="w-full h-full object-cover object-top"
                 />
-                
+
                 {/* Subtle soft gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               </div>
@@ -154,27 +154,27 @@ export default function ScrapbookOpen({
                 {currentProject?.description}
               </p>
 
-              </div>
             </div>
+          </div>
 
-            {/* Action Buttons & Page Flipper */}
-            <div className="pt-5 border-t border-stone-200 space-y-4">
+          {/* Action Buttons & Page Flipper */}
+          <div className="pt-5 border-t border-stone-200 space-y-4">
 
-              {/* Action Buttons (Demo & Github) */}
-              <div className="flex items-center gap-3 flex-wrap">
-                {currentProject?.demoUrl && (
-                  <a
-                    href={currentProject.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all hover:scale-102"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    <span>Live Demo</span>
-                  </a>
-                )}
+            {/* Action Buttons (Demo & Github) */}
+            <div className="flex items-center gap-3 flex-wrap">
+              {currentProject?.demoUrl && (
+                <a
+                  href={currentProject.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all hover:scale-102"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Live Demo</span>
+                </a>
+              )}
 
-                {currentProject?.repositoryUrl && (
+              {/* {currentProject?.repositoryUrl && (
                   <a
                     href={currentProject.repositoryUrl}
                     target="_blank"
@@ -184,61 +184,59 @@ export default function ScrapbookOpen({
                     <Github className="w-4 h-4" />
                     <span>View Repository</span>
                   </a>
-                )}
-              </div>
+                )} */}
+            </div>
 
-              {/* Bottom Page Navigation Controls */}
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  onClick={onPrev}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-800 hover:bg-purple-100 transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>Previous Page</span>
-                </button>
+            {/* Bottom Page Navigation Controls */}
+            <div className="flex items-center justify-between pt-2">
+              <button
+                onClick={onPrev}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-800 hover:bg-purple-100 transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Previous Page</span>
+              </button>
 
-                {/* Quick-Jump Project Page Dots */}
-                <div className="flex items-center gap-1.5">
-                  {projects.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => onSelectIndex(i)}
-                      className={`w-2.5 h-2.5 rounded-full transition-all ${
-                        currentIndex === i
-                          ? 'w-6 bg-purple-600 shadow-xs'
-                          : 'bg-purple-200 hover:bg-purple-400'
+              {/* Quick-Jump Project Page Dots */}
+              <div className="flex items-center gap-1.5">
+                {projects.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => onSelectIndex(i)}
+                    className={`w-2.5 h-2.5 rounded-full transition-all ${currentIndex === i
+                      ? 'w-6 bg-purple-600 shadow-xs'
+                      : 'bg-purple-200 hover:bg-purple-400'
                       }`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  onClick={onNext}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-800 hover:bg-purple-100 transition-colors"
-                >
-                  <span>Next Page</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  />
+                ))}
               </div>
 
+              <button
+                onClick={onNext}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-800 hover:bg-purple-100 transition-colors"
+              >
+                <span>Next Page</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
 
           </div>
 
-          {/* ================= CENTER BINDER SPIRAL / RINGS ================= */}
-          <div className="hidden lg:flex absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 flex-col justify-between py-6 pointer-events-none z-30">
-            {Array.from({ length: 14 }).map((_, i) => (
-              <div key={i} className="flex items-center justify-center">
-                {/* Silver Metal Ring Loop */}
-                <div className="w-8 h-3.5 rounded-full bg-gradient-to-r from-stone-400 via-stone-100 to-stone-400 shadow-md border border-stone-400/80" />
-              </div>
-            ))}
-          </div>
+        </div>
 
+        {/* ================= CENTER BINDER SPIRAL / RINGS ================= */}
+        <div className="hidden lg:flex absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 flex-col justify-between py-6 pointer-events-none z-30">
+          {Array.from({ length: 14 }).map((_, i) => (
+            <div key={i} className="flex items-center justify-center">
+              {/* Silver Metal Ring Loop */}
+              <div className="w-8 h-3.5 rounded-full bg-gradient-to-r from-stone-400 via-stone-100 to-stone-400 shadow-md border border-stone-400/80" />
+            </div>
+          ))}
         </div>
 
       </div>
 
     </div>
+
   );
 }
