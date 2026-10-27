@@ -230,8 +230,10 @@ export default function ScrapbookCover({ onOpenBook, onSelectTab, projects = [],
                   iconType={tab.iconType}
                   showChibi={idx === 1}
                   isActive={tab.isActive}
+                  disabled={tab.disabled}
                   onClick={(e) => {
                     e?.stopPropagation();
+                    if (tab.disabled) return;
                     if (tab.onClick) tab.onClick();
                     else if (onSelectTab) onSelectTab(idx);
                     else if (onOpenBook) onOpenBook();

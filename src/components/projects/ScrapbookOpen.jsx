@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ExternalLink, Github, CheckCircle2, ChevronLeft, ChevronRight, X, Sparkles, BookMarked } from 'lucide-react';
+import ProjectImagePreview from './ProjectImagePreview';
 
 /**
  * ScrapbookOpen: 2-page open scrapbook spread ("isian buku").
@@ -15,6 +16,16 @@ export default function ScrapbookOpen({
   onCloseBook
 }) {
   const currentProject = projects[currentIndex] || projects[0];
+
+  // Preload project images in background to optimize page turns
+  useEffect(() => {
+    projects.forEach((proj) => {
+      if (proj?.image) {
+        const img = new window.Image();
+        img.src = proj.image;
+      }
+    });
+  }, [projects]);
 
   return (
     <div className="relative w-full max-w-5xl mx-auto select-none py-2 px-2 sm:px-4">
@@ -77,17 +88,12 @@ export default function ScrapbookOpen({
               {/* Top Masking Tape */}
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-24 h-4 bg-amber-100/80 border border-amber-300/40 backdrop-blur-xs rotate-[1deg] shadow-xs pointer-events-none z-20" />
 
-              {/* Project Image Display */}
-              <div className="w-full h-full rounded-lg bg-slate-900 overflow-hidden relative border border-stone-200/80 shadow-inner flex items-center justify-center">
-                <img
-                  src={currentProject?.image || '/images/project-dashboard.svg'}
-                  alt={currentProject?.title}
-                  className="w-full h-full object-cover object-top"
-                />
-
-                {/* Subtle soft gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-              </div>
+              {/* Project Image Display with Skeleton */}
+              <ProjectImagePreview
+                src={currentProject?.image || '/images/project-dashboard.svg'}
+                alt={currentProject?.title}
+                figNumber={currentIndex + 1}
+              />
 
               {/* Polaroid Bottom Caption Note */}
               <div className="pt-2 flex items-center justify-between text-[11px] text-slate-500 font-mono font-medium">
@@ -174,17 +180,17 @@ export default function ScrapbookOpen({
                 </a>
               )}
 
-              {/* {currentProject?.repositoryUrl && (
-                  <a
-                    href={currentProject.repositoryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border-2 border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-xs"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>View Repository</span>
-                  </a>
-                )} */}
+              {currentProject?.repositoryUrl && (
+                <a
+                  href={currentProject.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border-2 border-slate-300 hover:border-purple-400 hover:bg-purple-50 transition-all shadow-xs"
+                >
+                  <Github className="w-4 h-4" />
+                  <span>View Repository</span>
+                </a>
+              )}
             </div>
 
             {/* Bottom Page Navigation Controls */}

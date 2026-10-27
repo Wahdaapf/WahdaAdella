@@ -12,6 +12,7 @@ export default function BookmarkTicket({
   iconType = 'cloche', // 'cloche' | 'hoodie' | 'house' | 'car'
   showChibi = false,
   isActive = false,
+  disabled = false,
   id,
   onClick,
   className = '',
@@ -130,11 +131,13 @@ export default function BookmarkTicket({
   return (
     <div
       id={id}
-      onClick={onClick}
-      className={`group/ticket relative select-none cursor-pointer transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform ${
-        isActive 
-          ? 'translate-x-3.5 sm:translate-x-5 drop-shadow-[0_8px_20px_rgba(110,95,190,0.38)]' 
-          : 'hover:translate-x-3 sm:hover:translate-x-4 opacity-90 hover:opacity-100'
+      onClick={disabled ? (e) => e?.stopPropagation() : onClick}
+      className={`group/ticket relative select-none transition-all duration-350 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform ${
+        disabled
+          ? 'cursor-not-allowed opacity-80'
+          : isActive 
+            ? 'cursor-pointer translate-x-3.5 sm:translate-x-5 drop-shadow-[0_8px_20px_rgba(110,95,190,0.38)]' 
+            : 'cursor-pointer hover:translate-x-3 sm:hover:translate-x-4 opacity-90 hover:opacity-100'
       } ${className}`}
       style={{
         width: '100%',

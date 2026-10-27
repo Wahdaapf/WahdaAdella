@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ExternalLink,
@@ -13,10 +13,8 @@ import {
 import ScrapbookCover from './ScrapbookCover';
 import BookmarkTicket from './BookmarkTicket';
 import { milestones } from '../../data/scrapbookMilestones';
-import { designs } from '../../data/scrapbookDesigns';
 import MilestonePage from './MilestonePage';
-import DesignPage from './DesignPage';
-import { ComingSoonLeftPage, ComingSoonRightPage } from './ComingSoonPage';
+import ProjectImagePreview from './ProjectImagePreview';
 
 /**
  * ProjectPage: Renders an individual project inside one page (Left or Right) of the open spread.
@@ -52,17 +50,6 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Thank you for exploring my project portfolio! I am continuously learning new technologies, experimenting with creative problem-solving, and developing responsive fullstack software.
-            </p>
-          </div>
-
-          {/* Motivational note sticker */}
-          <div className="bg-amber-50/80 p-3.5 sm:p-4 rounded-2xl border border-amber-200/80 space-y-1.5 sm:space-y-2 rotate-[-1deg] shadow-sm">
-            <div className="text-xs font-black text-amber-900 uppercase tracking-wide flex items-center gap-1.5">
-              <span>✦</span>
-              <span>Let's Build Together</span>
-            </div>
-            <p className="text-xs text-amber-950/80 leading-relaxed font-medium">
-              Interested in collaborating, hiring for an internship, or discussing an exciting project? Feel free to connect!
             </p>
           </div>
         </div>
@@ -171,13 +158,12 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
           {/* Masking tape on polaroid top */}
           <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-amber-100/80 border border-amber-300/40 backdrop-blur-xs rotate-[1deg] shadow-xs pointer-events-none z-20" />
 
-          <div className="w-full flex-1 rounded-lg bg-slate-900 overflow-hidden relative border border-stone-200/80 shadow-inner flex items-center justify-center min-h-0">
-            <img
-              src={project.image || '/images/project-bli-ocr.svg'}
-              alt={project.title}
-              className="w-full h-full object-cover object-top"
-            />
-          </div>
+          <ProjectImagePreview
+            src={project.image || '/images/project-bli-ocr.png'}
+            alt={project.title}
+            figNumber={pageNumber}
+            className="flex-1"
+          />
 
           <div className="pt-1 flex items-center justify-between text-[10px] text-slate-500 font-mono font-medium flex-shrink-0">
             <span className="truncate max-w-[180px] sm:max-w-[220px] font-bold text-slate-700">{project.title.split(' - ')[0]}</span>
@@ -231,7 +217,7 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
               </a>
             )}
 
-            {project.repositoryUrl && (
+            {/* {project.repositoryUrl && (
               <a
                 href={project.repositoryUrl}
                 target="_blank"
@@ -241,7 +227,7 @@ function ProjectPage({ project, pageNumber, totalProjects, isLeft = true, navCon
                 <Github className="w-3.5 h-3.5" />
                 <span>GitHub</span>
               </a>
-            )}
+            )} */}
           </div>
 
           {/* Navigation Controls Tucked in the Bottom-Right Corner of the Book */}
@@ -304,17 +290,23 @@ export default function FlipBook({ projects = [] }) {
   const [isFlipping, setIsFlipping] = useState(false);
   const [flipDirection, setFlipDirection] = useState('next'); // 'next' or 'prev'
 
+  // Preload project images in background so navigating between spreads is instantaneous
+  useEffect(() => {
+    projects.forEach((proj) => {
+      if (proj?.image) {
+        const img = new window.Image();
+        img.src = proj.image;
+      }
+    });
+  }, [projects]);
+
   // Calculate total spreads based on current active tab
   const getTotalSpreadsForTab = (tab) => {
     switch (tab) {
       case 'projects':
-        return Math.ceil(projects.length / 2); // 7 spreads
+        return Math.ceil(projects.length / 2);
       case 'certificates':
-        return Math.ceil(milestones.length / 2); // 5 spreads (10 items)
-      case 'designs':
-        return Math.ceil(designs.length / 2); // 1 spread (2 items)
-      case 'coming-soon':
-        return 1;
+        return Math.ceil(milestones.length / 2);
       default:
         return 1;
     }
@@ -351,8 +343,8 @@ export default function FlipBook({ projects = [] }) {
     if (currentSpread < totalSpreads - 1) {
       setFlipDirection('next');
       setIsFlipping(true);
+      setCurrentSpread((prev) => prev + 1);
       setTimeout(() => {
-        setCurrentSpread((prev) => prev + 1);
         setIsFlipping(false);
       }, 500);
     }
@@ -363,8 +355,8 @@ export default function FlipBook({ projects = [] }) {
     if (currentSpread > 0) {
       setFlipDirection('prev');
       setIsFlipping(true);
+      setCurrentSpread((prev) => prev - 1);
       setTimeout(() => {
-        setCurrentSpread((prev) => prev - 1);
         setIsFlipping(false);
       }, 500);
     } else {
@@ -377,8 +369,8 @@ export default function FlipBook({ projects = [] }) {
     const dir = targetIdx > currentSpread ? 'next' : 'prev';
     setFlipDirection(dir);
     setIsFlipping(true);
+    setCurrentSpread(targetIdx);
     setTimeout(() => {
-      setCurrentSpread(targetIdx);
       setIsFlipping(false);
     }, 500);
   };
@@ -387,11 +379,11 @@ export default function FlipBook({ projects = [] }) {
     setIsOpen(false);
   };
 
-  // 4 bookmark tabs representing the 4 key sections/highlights:
-  // 1. Projects - Web and mobile projects I've built with code.
-  // 2. Certificates & Achievements - Milestones from user reference (10 items).
-  // 3. My Designs - UI/UX creative works made in Figma (2 items).
-  // 4. Coming Soon - Exploration and exciting lab roadmap.
+  // 4 bookmark tabs:
+  // 1. Projects - Web and mobile projects I've built with code (clickable).
+  // 2. Certificates & Achievements - Milestones along the way (clickable).
+  // 3. Coming Soon - Non-clickable teaser bookmark.
+  // 4. Coming Soon - Non-clickable teaser bookmark.
   const bookmarkTabs = [
     {
       id: 'projects',
@@ -403,6 +395,7 @@ export default function FlipBook({ projects = [] }) {
       ],
       highlightLineIndex: 1,
       iconType: 'cloche',
+      disabled: false,
       onClick: () => handleSwitchSection('projects', 0)
     },
     {
@@ -415,22 +408,24 @@ export default function FlipBook({ projects = [] }) {
       ],
       highlightLineIndex: 1,
       iconType: 'hoodie',
+      disabled: false,
       onClick: () => handleSwitchSection('certificates', 0)
     },
     {
-      id: 'designs',
-      category: 'UI/UX & FIGMA',
+      id: 'coming-soon-1',
+      category: 'COMING SOON',
       titleLines: [
-        'My Designs',
-        'UI/UX creative works',
-        'Made in Figma.'
+        'Coming Soon',
+        'More cool stuff is on',
+        'the way. Stay tuned!'
       ],
       highlightLineIndex: 1,
       iconType: 'house',
-      onClick: () => handleSwitchSection('designs', 0)
+      disabled: true,
+      onClick: undefined
     },
     {
-      id: 'coming-soon',
+      id: 'coming-soon-2',
       category: 'EXPLORATION',
       titleLines: [
         'Coming Soon',
@@ -439,7 +434,8 @@ export default function FlipBook({ projects = [] }) {
       ],
       highlightLineIndex: 1,
       iconType: 'car',
-      onClick: () => handleSwitchSection('coming-soon', 0)
+      disabled: true,
+      onClick: undefined
     }
   ];
 
@@ -552,15 +548,11 @@ export default function FlipBook({ projects = [] }) {
                 <span>
                   {activeTab === 'projects' && `SPREAD ${String(currentSpread + 1).padStart(2, '0')} / ${String(totalSpreads).padStart(2, '0')}`}
                   {activeTab === 'certificates' && `SPREAD ${String(currentSpread + 1).padStart(2, '0')} / ${String(totalSpreads).padStart(2, '0')}`}
-                  {activeTab === 'designs' && `SPREAD 01 / 01`}
-                  {activeTab === 'coming-soon' && `SPREAD 01 / 01`}
                 </span>
                 <span className="text-purple-400">•</span>
                 <span>
                   {activeTab === 'projects' && `PROJECTS ${leftIdx + 1}${projects[rightIdx] ? ` & ${rightIdx + 1}` : ''}`}
                   {activeTab === 'certificates' && `MILESTONES ${leftIdx + 1}${milestones[rightIdx] ? ` & ${rightIdx + 1}` : ''}`}
-                  {activeTab === 'designs' && `FIGMA & UI/UX DESIGNS`}
-                  {activeTab === 'coming-soon' && `EXPLORATION & COMING SOON`}
                 </span>
               </div>
 
@@ -582,7 +574,7 @@ export default function FlipBook({ projects = [] }) {
                   const isCurrent = activeTab === tab.id;
                   const rotationTransform =
                     idx === 1 ? 'rotate(3deg)' :
-                    idx === 2 ? 'rotate(-3deg)' : 'none';
+                      idx === 2 ? 'rotate(-3deg)' : 'none';
 
                   return (
                     <div
@@ -601,8 +593,10 @@ export default function FlipBook({ projects = [] }) {
                         iconType={tab.iconType}
                         showChibi={idx === 1}
                         isActive={isCurrent}
+                        disabled={tab.disabled}
                         onClick={(e) => {
                           e?.stopPropagation();
+                          if (tab.disabled) return;
                           if (tab.onClick) tab.onClick();
                         }}
                       />
@@ -621,12 +615,14 @@ export default function FlipBook({ projects = [] }) {
                 {activeTab === 'projects' && (
                   <>
                     <ProjectPage
+                      key={`project-page-${leftIdx}-${projects[leftIdx]?.id}`}
                       project={projects[leftIdx]}
                       pageNumber={leftIdx + 1}
                       totalProjects={projects.length}
                       isLeft={true}
                     />
                     <ProjectPage
+                      key={`project-page-${rightIdx}-${projects[rightIdx]?.id || 'end'}`}
                       project={projects[rightIdx]}
                       pageNumber={rightIdx + 1}
                       totalProjects={projects.length}
@@ -640,45 +636,20 @@ export default function FlipBook({ projects = [] }) {
                 {activeTab === 'certificates' && (
                   <>
                     <MilestonePage
+                      key={`milestone-left-${leftIdx}-${milestones[leftIdx]?.id}`}
                       milestone={milestones[leftIdx]}
                       pageNumber={leftIdx + 1}
                       totalMilestones={milestones.length}
                       isLeft={true}
                     />
                     <MilestonePage
+                      key={`milestone-right-${rightIdx}-${milestones[rightIdx]?.id || 'finale'}`}
                       milestone={milestones[rightIdx]}
                       pageNumber={rightIdx + 1}
                       totalMilestones={milestones.length}
                       isLeft={false}
                       navControls={navControls}
                     />
-                  </>
-                )}
-
-                {/* 3. FIGMA & UI/UX DESIGNS TAB (Bookmark 3) */}
-                {activeTab === 'designs' && (
-                  <>
-                    <DesignPage
-                      design={designs[0]}
-                      pageNumber={1}
-                      totalDesigns={designs.length}
-                      isLeft={true}
-                    />
-                    <DesignPage
-                      design={designs[1]}
-                      pageNumber={2}
-                      totalDesigns={designs.length}
-                      isLeft={false}
-                      navControls={navControls}
-                    />
-                  </>
-                )}
-
-                {/* 4. EXPLORATION & COMING SOON TAB (Bookmark 4) */}
-                {activeTab === 'coming-soon' && (
-                  <>
-                    <ComingSoonLeftPage />
-                    <ComingSoonRightPage navControls={navControls} />
                   </>
                 )}
 

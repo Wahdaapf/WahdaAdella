@@ -15,7 +15,7 @@ export const milestones = [
     category: "Prestasi Akademik",
     badge: "MAPRES 2026",
     accentColor: "amber",
-    image: "/images/milestone-mapres-1.svg",
+    image: "/images/sertifikat1.png",
     description: "Penganugerahan Mahasiswa Berprestasi atas dedikasi dan keaktifan akademik dalam forum Dialog Dosen Mahasiswa Jurusan Teknologi Informasi Politeknik Negeri Malang."
   },
   {
@@ -27,7 +27,7 @@ export const milestones = [
     category: "Prestasi Akademik",
     badge: "AKADEMIK 2026",
     accentColor: "purple",
-    image: "/images/milestone-mapres-2.svg",
+    image: "/images/sertifikat2.jpeg",
     description: "Penghargaan atas capaian indeks prestasi kumulatif dan rekam jejak akademik unggul pada Malam Keakraban KIP Kuliah dan Afirmasi Pendidikan."
   },
   {
@@ -39,7 +39,7 @@ export const milestones = [
     category: "Pengalaman Kerja",
     badge: "WORK VERIFIED",
     accentColor: "blue",
-    image: "/images/milestone-expinc.svg",
+    image: "/images/sertifikat3.jpg",
     description: "Surat Keterangan Kerja resmi dari Expinc atas kontribusi profesional dalam pengembangan solusi rekayasa perangkat lunak dan kolaborasi tim."
   },
   {
@@ -51,7 +51,7 @@ export const milestones = [
     category: "Sertifikasi Kompetensi",
     badge: "COMPETENT",
     accentColor: "emerald",
-    image: "/images/milestone-hummatech.svg",
+    image: "/images/sertifikat4.png",
     description: "Pengakuan standarisasi kompetensi kejuruan dalam rekayasa perangkat lunak dan implementasi arsitektur aplikasi dari industri mitra PT. Hummatech Indonesia."
   },
   {
@@ -63,7 +63,7 @@ export const milestones = [
     category: "Pengalaman Magang",
     badge: "INTERNSHIP",
     accentColor: "indigo",
-    image: "/images/milestone-pkl.svg",
+    image: "/images/sertifikat5.jpg",
     description: "Penyelesaian program Praktik Kerja Lapangan di PT. Get Aplikasi Indonesia dengan fokus pada integrasi sistem aplikasi dan alur kerja pengembangan nyata."
   },
   {
@@ -75,7 +75,7 @@ export const milestones = [
     category: "Kompetisi Ilmiah",
     badge: "2ND PLACE",
     accentColor: "teal",
-    image: "/images/milestone-pkm-pm.svg",
+    image: "/images/sertifikat6.jpg",
     description: "Meraih Juara 2 pada Program Kreativitas Mahasiswa Pengabdian Masyarakat (PKM-PM) tingkat kampus dengan inovasi solusi nyata bagi masyarakat mitra."
   },
   {
@@ -87,7 +87,7 @@ export const milestones = [
     category: "Kompetisi Nasional",
     badge: "CHAMPION",
     accentColor: "rose",
-    image: "/images/milestone-videografi.svg",
+    image: "/images/sertifikat7.png",
     description: "Pemenang Juara 1 tingkat nasional pada bidang Videografi di ajang KIP-K Art Festival Universitas Airlangga melalui karya sinematik dan storytelling kreatif."
   },
   {
@@ -99,7 +99,7 @@ export const milestones = [
     category: "Medali Emas",
     badge: "GOLD MEDAL",
     accentColor: "amber",
-    image: "/images/milestone-gold-medal.svg",
+    image: "/images/sertifikat8.jpeg",
     description: "Medali Emas (Gold Medal) pada kompetisi bergengsi Tech and Trade Competition Universitas Negeri Malang untuk kategori Inovasi Teknologi dan Media."
   },
   {
@@ -111,19 +111,7 @@ export const milestones = [
     category: "Kompetisi Kewirausahaan",
     badge: "WINNER PKM-K",
     accentColor: "purple",
-    image: "/images/milestone-pkm-k.svg",
+    image: "/images/sertifikat9.jpg",
     description: "Penghargaan Juara Kategori PKM-Kewirausahaan pada Seminar Nasional Himpunan Mahasiswa Teknologi Informasi Politeknik Negeri Malang atas ide bisnis teknologi terapan."
-  },
-  {
-    id: 10,
-    title: "Juara 1 Poster Digital PESTADIKSI",
-    institution: "Politeknik Negeri Malang",
-    event: "PESTADIKSI - Politeknik Negeri Malang",
-    year: "2024",
-    category: "Desain Grafis",
-    badge: "1ST PLACE",
-    accentColor: "sky",
-    image: "/images/milestone-pestadiksi.svg",
-    description: "Meraih Juara 1 lomba desain poster digital pada PESTADIKSI Politeknik Negeri Malang dengan keunggulan visual, komposisi tipografi, dan pesan yang kuat."
   }
 ];

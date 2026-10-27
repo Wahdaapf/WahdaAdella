@@ -6,7 +6,7 @@ export const projects = [
     period: "2026 - Present",
     description: "Web-based application designed to recognize and extract diagnostic data from WiFiman and Speedtest test screenshots using Optical Character Recognition (OCR). Automatically digitizes and parses image metrics into editable, processable structured text.",
     technologies: ["React.js", "Vite", "Tesseract.js", "JavaScript", "Tailwind CSS"],
-    image: "/images/project-bli-ocr.svg",
+    image: "/images/project-bli-ocr.png",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: true,
@@ -114,7 +114,7 @@ export const projects = [
     period: "2025",
     description: "Interactive story-driven web learning platform crafted for students in the Netherlands. Students embark on narrative adventures with Eve, an AI companion robot who acts as a study partner, helps complete educational mini-tasks, and engages via an AI chatbot. Includes a teacher admin panel to curate missions and customize chatbot themes.",
     technologies: ["React.js", "Adonis.js", "Firebase", "Tailwind CSS"],
-    image: "/images/project-guy-roni.svg",
+    image: "/images/no-image.svg",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: false
@@ -126,7 +126,7 @@ export const projects = [
     period: "2025",
     description: "Interactive medical escape box simulation web application designed to deliver scenario-based clinical training. Trainee doctors analyze simulated patient medical records, conduct tele-consultations through live chat and video call interfaces, and diagnose complex pathologies. Features high-stakes countdown timers, tiered hint engines, point scoring, and trainer administrative panels.",
     technologies: ["React.js", "Adonis.js", "MySQL", "Firebase", "Azure"],
-    image: "/images/project-huisarts.svg",
+    image: "/images/project-huisarts.png",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: false
@@ -138,7 +138,7 @@ export const projects = [
     period: "2025",
     description: "Interactive airport-themed escape box simulation web game engineered to provide dynamic operational training. Players take on specific aviation staff roles to maintain high Passenger Satisfaction Points while solving escalating operational emergencies against strict deadlines. Features synchronized timers, scheduled clue releases, and instructor control tools.",
     technologies: ["React.js", "Adonis.js", "MySQL", "Firebase"],
-    image: "/images/project-schipool.svg",
+    image: "/images/project-schipool.png",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: false
@@ -150,7 +150,7 @@ export const projects = [
     period: "2024",
     description: "Accessible interactive web platform tailored for seniors in the Netherlands, centered around group social interaction. Users participate in collaborative group activities such as karaoke sing-alongs and trivia games, earning points while engaging in friendly group competitions. Equipped with mood survey tools and a 3-tier role architecture (User, Admin, and Mentor).",
     technologies: ["React.js", "Adonis.js", "MySQL", "Firebase"],
-    image: "/images/project-anbo.svg",
+    image: "/images/project-anbo.png",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: false
@@ -162,7 +162,7 @@ export const projects = [
     period: "2024",
     description: "High-adrenaline mobile escape room puzzle application developed with Flutter and Firebase. Players race against a ticking digital bomb timer to decipher riddles and cut circuit wires. Includes progressive hints, auditory feedback, and global real-time leaderboards that rank players based on fastest clear times.",
     technologies: ["Flutter", "Firebase", "Dart"],
-    image: "/images/project-fixbox.svg",
+    image: "/images/project-fixbox.png",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: false
@@ -174,7 +174,7 @@ export const projects = [
     period: "2024",
     description: "Holistic women's wellness web platform that enables users to track and forecast menstrual cycles through an intuitive interactive calendar. Features predictive cycle algorithms, historical logs, daily symptom logging, and an intelligent AI chatbot assistant answering health queries, cycle forecasting, and nutritional recommendations.",
     technologies: ["React.js", "Adonis.js", "MySQL", "MongoDB"],
-    image: "/images/project-bloom.svg",
+    image: "/images/no-image.svg",
     demoUrl: "https://wahdaadella.vercel.app",
     repositoryUrl: "https://github.com/Wahdaapf",
     featured: false
