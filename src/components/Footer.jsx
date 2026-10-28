@@ -19,7 +19,7 @@ export default function Footer() {
   };
 
   const email = profileData?.contact?.email || 'wahdaadella.ba@gmail.com';
-  const phone = profileData?.contact?.phone || '+62 812-3456-7890';
+  const phone = profileData?.contact?.phone || '+62 815-1538-5477';
   const currentYear = new Date().getFullYear();
 
   const handleCopyEmail = (e) => {
@@ -39,14 +39,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#1c91d9] overflow-hidden select-none text-white font-sans">
-      
+    <footer className="relative w-full bg-[#346a1d] overflow-hidden select-none text-white font-sans">
+
       {/* ========================================================================= */}
       {/* DESKTOP / TABLET PANORAMIC VIEW (md:block)                                */}
       {/* Inline SVG renders directly without relying on external image loading.    */}
       {/* ========================================================================= */}
       <div className="hidden md:block relative w-full aspect-[1440/380] min-h-[380px] max-h-[520px]">
-        
+
         {/* INLINE VECTOR SVG BACKGROUND */}
         <svg
           viewBox="0 0 1440 380"
@@ -54,286 +54,652 @@ export default function Footer() {
           preserveAspectRatio="xMidYMid slice"
         >
           <defs>
+            {/* 3D Mud / Dirt Ball Gradients & Filters */}
+            <radialGradient id="mudBall3D" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#c5a47e" />
+              <stop offset="25%" stopColor="#a7835b" />
+              <stop offset="60%" stopColor="#7a5a3a" />
+              <stop offset="85%" stopColor="#573e26" />
+              <stop offset="100%" stopColor="#382515" />
+            </radialGradient>
+
+            <radialGradient id="mudHighlight" cx="30%" cy="25%" r="45%">
+              <stop offset="0%" stopColor="#edd8bf" stopOpacity="0.55" />
+              <stop offset="60%" stopColor="#c5a47e" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#c5a47e" stopOpacity="0" />
+            </radialGradient>
+
+            <radialGradient id="mudRoughShade" cx="68%" cy="72%" r="55%">
+              <stop offset="0%" stopColor="#24160c" stopOpacity="0.6" />
+              <stop offset="70%" stopColor="#24160c" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#24160c" stopOpacity="0" />
+            </radialGradient>
+            {/* 1. SKY GRADIENT (BG 1) */}
             <linearGradient id="footerSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#f7eedc" />
-              <stop offset="65%" stopColor="#f4e5c8" />
-              <stop offset="100%" stopColor="#edd8b4" />
+              <stop offset="0%" stopColor="#2ba2ef" />
+              <stop offset="45%" stopColor="#49b6f8" />
+              <stop offset="85%" stopColor="#85d3fc" />
+              <stop offset="100%" stopColor="#b6e5fd" />
             </linearGradient>
 
-            <linearGradient id="footerWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#1e9be6" />
-              <stop offset="50%" stopColor="#29a3ec" />
-              <stop offset="100%" stopColor="#1483c6" />
+            {/* 2. BACK HILL GRADIENT (Soft Lime / Meadow) */}
+            <linearGradient id="footerBackHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#9cd757" />
+              <stop offset="100%" stopColor="#7bbd38" />
             </linearGradient>
 
+            {/* 3. FOREGROUND MAIN HILL GRADIENT (BG 2 - Lush Meadow Green) */}
+            <linearGradient id="footerFrontHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#67ad3f" />
+              <stop offset="35%" stopColor="#559b32" />
+              <stop offset="75%" stopColor="#438426" />
+              <stop offset="100%" stopColor="#346a1d" />
+            </linearGradient>
+
+            {/* Badge drop shadow */}
             <filter id="footerBadgeShadow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#000000" floodOpacity="0.35" />
             </filter>
           </defs>
 
-          {/* 1. SKY / UPPER SURFACE LAYER */}
+          {/* 1. BLUE SKY (BG 1) */}
           <rect x="0" y="0" width="1440" height="380" fill="url(#footerSkyGrad)" />
 
-          {/* 2. THE UNDERWATER TEAL LAYER */}
+          {/* 2. FLUFFY CUMULUS CLOUDS ALONG HORIZON (MATCHING REFERENCE IMAGE 2) */}
+          <g fill="#ffffff" fillOpacity="0.75">
+            <ellipse cx="60" cy="115" rx="90" ry="45" />
+            <ellipse cx="140" cy="100" rx="70" ry="40" />
+            <ellipse cx="230" cy="115" rx="80" ry="40" />
+            <ellipse cx="320" cy="120" rx="60" ry="30" />
+            <ellipse cx="660" cy="120" rx="75" ry="38" />
+            <ellipse cx="740" cy="105" rx="85" ry="44" />
+            <ellipse cx="830" cy="110" rx="75" ry="40" />
+            <ellipse cx="910" cy="125" rx="65" ry="32" />
+            <ellipse cx="1180" cy="110" rx="85" ry="42" />
+            <ellipse cx="1270" cy="98" rx="80" ry="45" />
+            <ellipse cx="1360" cy="105" rx="90" ry="42" />
+            <ellipse cx="1430" cy="115" rx="60" ry="35" />
+          </g>
+          <g fill="#ffffff" fillOpacity="0.95">
+            <ellipse cx="80" cy="125" rx="75" ry="35" />
+            <ellipse cx="170" cy="115" rx="65" ry="35" />
+            <ellipse cx="250" cy="125" rx="70" ry="30" />
+            <ellipse cx="700" cy="125" rx="70" ry="35" />
+            <ellipse cx="780" cy="118" rx="75" ry="35" />
+            <ellipse cx="860" cy="126" rx="60" ry="28" />
+            <ellipse cx="1220" cy="122" rx="75" ry="34" />
+            <ellipse cx="1310" cy="116" rx="80" ry="35" />
+            <ellipse cx="1390" cy="124" rx="70" ry="30" />
+          </g>
+
+          {/* Drifting Clouds in Upper Sky */}
+          <g fill="#ffffff" fillOpacity="0.85">
+            <path d="M 120,45 Q 135,30 155,34 Q 175,25 195,38 Q 215,35 225,48 Q 225,60 210,60 L 130,60 Q 115,60 120,45 Z" />
+            <path d="M 620,38 Q 635,24 655,28 Q 675,18 695,30 Q 715,26 725,40 Q 722,52 705,52 L 630,52 Q 615,50 620,38 Z" />
+            <path d="M 1020,42 Q 1035,28 1055,32 Q 1075,22 1095,34 Q 1115,30 1125,44 Q 1122,54 1105,54 L 1030,54 Q 1015,52 1020,42 Z" />
+          </g>
+
+          {/* 3. BG 2: BUKIT BERGELOMBANG (ROLLING HILLS) */}
+          {/* Back Hill Layer (Soft Lime Green) */}
           <path
-            d="M 0,140 Q 60,135 120,138 T 240,142 Q 320,130 400,135 T 560,132 Q 680,144 780,136 T 960,140 C 970,140 985,150 990,190 C 995,245 1075,255 1105,245 C 1135,235 1145,190 1150,145 Q 1220,140 1300,138 T 1440,135 L 1440,380 L 0,380 Z"
-            fill="url(#footerWaterGrad)"
+            d="M 0,135 Q 220,102 460,122 T 920,112 Q 1180,128 1440,115 L 1440,380 L 0,380 Z"
+            fill="url(#footerBackHillGrad)"
+          />
+          {/* Main Foreground Hill Layer (Lush Meadow Green with dipped badge trench) */}
+          <path
+            d="M 0,140 Q 60,132 140,136 T 300,138 Q 440,126 580,134 T 840,128 Q 920,135 960,140 C 970,140 985,150 990,190 C 995,245 1075,255 1105,245 C 1135,235 1145,190 1150,145 Q 1240,135 1330,132 T 1440,134 L 1440,380 L 0,380 Z"
+            fill="url(#footerFrontHillGrad)"
+          />
+          <path
+            d="M 0,140 Q 240,158 520,148 T 960,140"
+            stroke="#ffffff"
+            strokeWidth="2"
+            strokeOpacity="0.22"
+            fill="none"
+          />
+          <path
+            d="M 1150,145 Q 1280,155 1440,142"
+            stroke="#ffffff"
+            strokeWidth="2"
+            strokeOpacity="0.22"
+            fill="none"
           />
 
-          {/* 3. DARK BROWN SOIL AND SILHOUETTE HORIZON */}
-          <g fill="#2b1a11">
-            {/* Main soil mass */}
-            <path
-              d="M 0,118 L 15,116 L 18,102 L 21,115 L 32,114 L 35,96 L 39,114 L 52,112 L 55,88 L 59,113 L 70,115 L 75,98 L 78,114 L 95,113 L 98,104 L 102,112 L 130,111 L 134,92 L 138,112 L 155,113 L 158,100 L 163,111 L 180,112 L 184,95 L 188,110 L 210,112 L 214,103 L 218,110 L 245,108 L 249,94 L 253,109 L 280,110 L 285,99 L 290,108 Q 340,105 380,108 L 410,106 L 413,92 L 417,105 L 435,104 L 439,88 L 443,105 L 460,105 L 464,96 L 468,105 L 490,106 L 493,90 L 498,104 Q 560,102 610,106 L 640,108 L 643,95 L 647,107 L 680,106 L 684,98 L 688,106 Q 740,108 800,114 L 830,115 L 833,102 L 838,114 L 860,115 L 864,106 L 868,114 Q 920,116 960,122 C 972,125 982,150 985,190 C 990,248 1070,258 1105,248 C 1140,238 1150,185 1155,135 L 1165,114 L 1170,98 L 1174,113 L 1195,112 L 1200,94 L 1205,111 L 1230,110 L 1235,90 L 1240,110 Q 1270,110 1300,108 L 1335,107 L 1340,96 L 1345,108 L 1380,109 L 1385,95 L 1390,108 L 1410,108 L 1415,92 L 1420,107 L 1440,108 L 1440,135 Q 1300,138 1220,140 C 1150,145 1140,190 1110,238 C 1075,250 998,242 990,192 C 985,152 970,140 960,140 T 780,136 Q 680,144 560,132 T 400,135 Q 320,130 240,142 T 120,138 Q 60,135 0,140 Z"
-            />
+          {/* ========================================================================= */}
+          {/* SILUET KANDANG SAPI, KINCIR ANGIN, POHON, PAGAR KAYU, RUMPUT (BG 1)       */}
+          {/* ========================================================================= */}
+          <g fill="#1a4628">
+            {/* Far Left Trees & Bushes (x ≈ 15 - 85) */}
+            <circle cx="28" cy="112" r="14" />
+            <circle cx="44" cy="106" r="17" />
+            <circle cx="62" cy="112" r="13" />
+            <rect x="42" y="116" width="4.5" height="15" fill="#15361f" />
 
-            {/* Botanical Silhouettes: Far Left Stalk with beads */}
-            <path d="M 40,114 Q 38,70 36,35" stroke="#2b1a11" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-            <circle cx="36" cy="35" r="4.5" />
-            <circle cx="37" cy="45" r="4" />
-            <circle cx="37" cy="55" r="4" />
-            <circle cx="38" cy="65" r="4" />
-            <circle cx="39" cy="76" r="3.5" />
-            <circle cx="40" cy="88" r="3.5" />
-            <circle cx="41" cy="99" r="3.5" />
+            {/* SILUET KANDANG SAPI / BARN (x ≈ 105 - 190) */}
+            <path d="M 112,128 L 112,106 L 126,92 L 158,92 L 172,106 L 172,128 Z" />
+            <rect x="137" y="85" width="10" height="7" />
+            <polygon points="135,85 142,78 149,85" />
+            <line x1="142" y1="78" x2="142" y2="72" stroke="#1a4628" strokeWidth="1.8" />
+            {/* Silo next to barn */}
+            <rect x="175" y="94" width="14" height="34" rx="2" />
+            <path d="M 175,94 Q 182,86 189,94 Z" />
+            {/* Barn Door cross accent */}
+            <path d="M 134,128 L 134,112 L 150,112 L 150,128 Z" fill="#14361f" />
+            <line x1="134" y1="112" x2="150" y2="128" stroke="#ffffff" strokeWidth="1" strokeOpacity="0.7" />
+            <line x1="150" y1="112" x2="134" y2="128" stroke="#ffffff" strokeWidth="1" strokeOpacity="0.7" />
 
-            {/* Stalk 2: Oval seed pods */}
-            <path d="M 58,113 Q 59,75 60,42" stroke="#2b1a11" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-            <ellipse cx="60" cy="42" rx="3.5" ry="5" />
-            <ellipse cx="60" cy="53" rx="3.5" ry="4.5" />
-            <ellipse cx="59" cy="64" rx="3.5" ry="4.5" />
-            <ellipse cx="59" cy="76" rx="3.5" ry="4.5" />
-            <ellipse cx="58" cy="88" rx="3" ry="4" />
+            {/* PAGAR KAYU (Wooden Ranch Fence) Section 1 (x: 195 - 285) */}
+            <rect x="195" y="114" width="3" height="15" rx="1" />
+            <rect x="215" y="113" width="3" height="16" rx="1" />
+            <rect x="235" y="114" width="3" height="15" rx="1" />
+            <rect x="255" y="115" width="3" height="14" rx="1" />
+            <rect x="275" y="115" width="3" height="14" rx="1" />
+            <line x1="192" y1="118" x2="282" y2="119" stroke="#1a4628" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="192" y1="124" x2="282" y2="125" stroke="#1a4628" strokeWidth="2.2" strokeLinecap="round" />
 
-            {/* Stalk 3: Fern branches */}
-            <path d="M 75,114 Q 76,80 77,50" stroke="#2b1a11" strokeWidth="2" fill="none" />
-            <path d="M 76,85 Q 85,82 88,86 M 76,73 Q 86,70 89,74 M 76,61 Q 84,58 87,62" stroke="#2b1a11" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-            <path d="M 76,85 Q 67,82 64,86 M 76,73 Q 66,70 63,74 M 76,61 Q 68,58 65,62" stroke="#2b1a11" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            {/* Tree at x ≈ 370 */}
+            <circle cx="368" cy="104" r="16" />
+            <circle cx="382" cy="100" r="13" />
+            <rect x="372" y="115" width="4" height="14" fill="#14361f" />
 
-            {/* Wildflower star at x ≈ 208 */}
-            <path d="M 205,110 Q 206,85 208,68" stroke="#2b1a11" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-            <g transform="translate(208, 68)">
-              <circle cx="0" cy="0" r="3" />
-              <line x1="0" y1="-7" x2="0" y2="7" stroke="#2b1a11" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="-7" y1="0" x2="7" y2="0" stroke="#2b1a11" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="-5" y1="-5" x2="5" y2="5" stroke="#2b1a11" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="-5" y1="5" x2="5" y2="-5" stroke="#2b1a11" strokeWidth="1.5" strokeLinecap="round" />
+            {/* KINCIR ANGIN (Windmill) (x ≈ 460 - 520) */}
+            <polygon points="484,128 491,82 505,82 512,128" />
+            <ellipse cx="498" cy="82" rx="7" ry="5" />
+            <circle cx="498" cy="80" r="2.5" fill="#ffffff" />
+            <g stroke="#1a4628" strokeWidth="2" strokeLinecap="round">
+              <line x1="498" y1="80" x2="475" y2="57" />
+              <line x1="480" y1="62" x2="487" y2="57" strokeWidth="1.2" />
+              <line x1="486" y1="68" x2="493" y2="63" strokeWidth="1.2" />
+              <line x1="498" y1="80" x2="521" y2="57" />
+              <line x1="516" y1="62" x2="509" y2="57" strokeWidth="1.2" />
+              <line x1="510" y1="68" x2="503" y2="63" strokeWidth="1.2" />
+              <line x1="498" y1="80" x2="521" y2="103" />
+              <line x1="516" y1="98" x2="509" y2="103" strokeWidth="1.2" />
+              <line x1="510" y1="92" x2="503" y2="97" strokeWidth="1.2" />
+              <line x1="498" y1="80" x2="475" y2="103" />
+              <line x1="480" y1="98" x2="487" y2="103" strokeWidth="1.2" />
+              <line x1="486" y1="92" x2="493" y2="97" strokeWidth="1.2" />
             </g>
 
-            {/* Spiky tall grass blades in center */}
-            <path d="M 520,105 L 515,68 L 522,105 M 526,105 L 528,62 L 531,105 M 535,105 L 542,70 L 538,105" stroke="#2b1a11" strokeWidth="2" strokeLinecap="round" />
-            <path d="M 620,106 L 616,74 L 623,106 M 628,106 L 634,65 L 633,106 M 638,106 L 646,78 L 642,106" stroke="#2b1a11" strokeWidth="2" strokeLinecap="round" />
+            {/* Tree cluster near windmill (x ≈ 535) */}
+            <circle cx="532" cy="112" r="12" />
+            <circle cx="544" cy="107" r="14" />
+            <circle cx="556" cy="113" r="10" />
 
-            {/* Wildflower at x ≈ 722 */}
-            <path d="M 724,107 Q 723,88 722,72" stroke="#2b1a11" strokeWidth="1.6" fill="none" />
-            <circle cx="722" cy="72" r="3" />
-            <circle cx="718" cy="68" r="2" />
-            <circle cx="726" cy="68" r="2" />
-            <circle cx="722" cy="65" r="2" />
-            <circle cx="718" cy="76" r="2" />
-            <circle cx="726" cy="76" r="2" />
+            {/* PAGAR KAYU Section 2 (x: 580 - 660) */}
+            <rect x="585" y="118" width="3" height="14" rx="1" />
+            <rect x="605" y="117" width="3" height="15" rx="1" />
+            <rect x="625" y="118" width="3" height="14" rx="1" />
+            <rect x="645" y="119" width="3" height="13" rx="1" />
+            <line x1="580" y1="121" x2="652" y2="122" stroke="#1a4628" strokeWidth="2" strokeLinecap="round" />
+            <line x1="580" y1="127" x2="652" y2="128" stroke="#1a4628" strokeWidth="2" strokeLinecap="round" />
 
-            {/* Snail beside badge at x ≈ 925 */}
-            <g transform="translate(915, 96)">
-              <circle cx="16" cy="12" r="8" fill="#2b1a11" />
-              <path d="M 8,17 C 8,17 18,18 26,17 C 28,17 30,15 29,13 C 28,12 26,13 25,13" fill="#2b1a11" />
-              <line x1="28" y1="13" x2="31" y2="9" stroke="#2b1a11" strokeWidth="1.2" strokeLinecap="round" />
-              <line x1="29" y1="14" x2="33" y2="12" stroke="#2b1a11" strokeWidth="1.2" strokeLinecap="round" />
-            </g>
+            {/* Trees near badge (x ≈ 920 - 970) */}
+            <circle cx="930" cy="115" r="14" />
+            <circle cx="945" cy="108" r="18" />
+            <circle cx="962" cy="116" r="12" />
+            <rect x="943" y="120" width="4.5" height="15" fill="#14361f" />
 
-            {/* Dandelion puff stem at x ≈ 946 */}
-            <path d="M 948,116 Q 950,85 946,55" stroke="#2b1a11" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-            <circle cx="946" cy="55" r="5" />
-            <path d="M 946,50 L 946,45 M 941,53 L 936,50 M 951,53 L 956,50 M 943,58 L 938,62 M 949,58 L 954,62" stroke="#2b1a11" strokeWidth="1.5" strokeLinecap="round" />
+            {/* Far Right Farm Trees & Fence (x: 1180 - 1440) */}
+            <rect x="1190" y="118" width="3" height="14" rx="1" />
+            <rect x="1210" y="117" width="3" height="15" rx="1" />
+            <rect x="1230" y="118" width="3" height="14" rx="1" />
+            <line x1="1185" y1="121" x2="1238" y2="121" stroke="#1a4628" strokeWidth="2" strokeLinecap="round" />
+            <line x1="1185" y1="127" x2="1238" y2="127" stroke="#1a4628" strokeWidth="2" strokeLinecap="round" />
 
-            {/* Curved botanical branch at x ≈ 1180 */}
-            <path d="M 1178,114 Q 1185,80 1205,52" stroke="#2b1a11" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <circle cx="1205" cy="52" r="4" />
-            <path d="M 1182,90 Q 1195,85 1198,75 Q 1188,78 1182,90 Z" />
-            <path d="M 1190,75 Q 1205,70 1210,60 Q 1200,64 1190,75 Z" />
+            <circle cx="1265" cy="110" r="15" />
+            <circle cx="1280" cy="102" r="19" />
+            <circle cx="1298" cy="110" r="14" />
+            <rect x="1278" y="118" width="4.5" height="15" fill="#14361f" />
 
-            {/* Vintage Mushroom on Right at x ≈ 1300 */}
-            <g transform="translate(1300, 52)">
-              <path
-                d="M 10,48 C 10,22 28,6 50,6 C 72,6 90,22 90,48 C 85,50 75,52 50,52 C 25,52 15,50 10,48 Z"
-                fill="#2b1a11"
-              />
-              <ellipse cx="32" cy="22" rx="4" ry="2.5" fill="#f4ebd9" opacity="0.85" />
-              <ellipse cx="56" cy="18" rx="5" ry="3" fill="#f4ebd9" opacity="0.85" />
-              <ellipse cx="72" cy="28" rx="3.5" ry="2.5" fill="#f4ebd9" opacity="0.85" />
-              <ellipse cx="22" cy="35" rx="3" ry="2" fill="#f4ebd9" opacity="0.85" />
-              <path d="M 16,48 Q 50,46 84,48" stroke="#f4ebd9" strokeWidth="1.5" fill="none" opacity="0.7" />
-              <path d="M 22,48 L 26,45 M 34,49 L 36,44 M 46,50 L 46,44 M 58,50 L 56,44 M 68,49 L 66,45 M 76,48 L 74,45" stroke="#f4ebd9" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-              <path d="M 38,51 C 36,65 34,70 32,80 L 66,80 C 64,70 62,65 60,51 Z" fill="#2b1a11" />
-              <path d="M 44,56 Q 43,68 42,76 M 54,56 Q 55,68 56,76" stroke="#f4ebd9" strokeWidth="1" opacity="0.5" strokeLinecap="round" />
-            </g>
+            <circle cx="1380" cy="112" r="14" />
+            <circle cx="1395" cy="106" r="16" />
+            <circle cx="1412" cy="113" r="11" />
+
+            {/* Rumput Siluet (Grass blade spikes along the ridge) */}
+            <path d="M 85,128 L 88,118 L 91,128 L 94,115 L 97,128" stroke="#1a4628" strokeWidth="2" fill="none" />
+            <path d="M 330,128 L 333,119 L 336,128 L 339,116 L 342,128" stroke="#1a4628" strokeWidth="2" fill="none" />
+            <path d="M 670,128 L 673,118 L 676,128 L 679,115 L 682,128" stroke="#1a4628" strokeWidth="2" fill="none" />
+            <path d="M 880,128 L 883,119 L 886,128 L 889,116 L 892,128" stroke="#1a4628" strokeWidth="2" fill="none" />
+            <path d="M 1150,128 L 1153,118 L 1156,128 L 1159,115 L 1162,128" stroke="#1a4628" strokeWidth="2" fill="none" />
+            <path d="M 1340,128 L 1343,119 L 1346,128 L 1349,116 L 1352,128" stroke="#1a4628" strokeWidth="2" fill="none" />
           </g>
 
-          {/* 4. WHITE HAND-DRAWN UNDERWATER ILLUSTRATIONS */}
-          <g stroke="#ffffff" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            
-            {/* Left Seaweed Fronds */}
-            <g transform="translate(15, 290)">
-              <path d="M 12,90 C 8,60 4,40 18,15 C 22,35 24,60 22,90" fill="#ffffff" fillOpacity="0.12" strokeWidth="2" />
-              <path d="M 14,75 L 19,72 M 12,60 L 18,57 M 11,45 L 17,42" strokeWidth="1.3" />
-              <path d="M 35,90 C 25,50 35,30 45,5 C 50,30 45,60 48,90" fill="#ffffff" fillOpacity="0.12" strokeWidth="2" />
-              <path d="M 34,80 L 42,75 M 33,65 L 41,60 M 35,50 L 42,45 M 38,35 L 43,30" strokeWidth="1.3" />
-              <path d="M 60,90 C 65,65 75,45 68,22 C 60,40 55,65 52,90" fill="#ffffff" fillOpacity="0.12" strokeWidth="2" />
-              <path d="M 58,78 L 64,74 M 60,62 L 67,58 M 62,48 L 68,44" strokeWidth="1.3" />
-            </g>
+          {/* ========================================================================= */}
+          {/* SAPI PERAH DENGAN OUTLINE COKLAT JELAS & JEJAK KAKI SAPI (BG 1)            */}
+          {/* ========================================================================= */}
+          {/* Sapi Perah 1 (Standing Cow Grazing on ridge near barn, x ≈ 305, y ≈ 108) */}
+          <g transform="translate(295, 96)" stroke="#5c3818" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            {/* White Body */}
+            <path d="M 10,24 C 10,14 18,12 32,12 C 42,12 48,15 50,22 L 50,30 C 46,31 42,31 38,30 C 35,32 30,32 25,30 C 18,31 10,29 10,24 Z" fill="#ffffff" />
+            {/* Rich Brown Dairy Patches */}
+            <path d="M 20,13 C 24,15 26,20 23,23 C 18,24 15,18 20,13 Z" fill="#5c3818" stroke="none" />
+            <path d="M 36,14 C 40,14 43,18 41,22 C 37,24 33,20 36,14 Z" fill="#5c3818" stroke="none" />
+            {/* Cow Head and Muzzle */}
+            <path d="M 12,18 C 10,12 4,14 2,19 C 0,23 6,26 10,24" />
+            <path d="M 2,19 C 1,22 4,24 7,23" fill="#ffffff" />
+            {/* Horns & Ears */}
+            <path d="M 6,14 L 5,10 M 9,13 L 9,9" strokeWidth="1.8" />
+            <path d="M 3,14 Q 0,14 2,16" />
+            {/* Legs */}
+            <line x1="14" y1="30" x2="14" y2="39" />
+            <line x1="18" y1="30" x2="18" y2="38" />
+            <line x1="42" y1="30" x2="42" y2="39" />
+            <line x1="46" y1="30" x2="46" y2="38" />
+            {/* Tail */}
+            <path d="M 50,22 Q 54,26 53,32" />
+            <circle cx="53" cy="33" r="1.8" fill="#5c3818" stroke="none" />
+            {/* Bell */}
+            <path d="M 11,23 L 9,27 L 13,27 Z" fill="#fed44a" stroke="#5c3818" strokeWidth="1.2" />
+          </g>
 
-            {/* Hand-drawn Sketch Fish at x ≈ 140 */}
-            <g transform="translate(140, 240)">
+          {/* Sapi Perah 2 (Smaller Cow grazing further in meadow at x ≈ 720, y ≈ 104) */}
+          <g transform="translate(715, 102) scale(0.75)" stroke="#5c3818" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            {/* White Body */}
+            <path d="M 10,24 C 10,14 18,12 32,12 C 42,12 48,15 50,22 L 50,30 C 46,31 42,31 38,30 C 35,32 30,32 25,30 C 18,31 10,29 10,24 Z" fill="#ffffff" />
+            {/* Rich Brown Dairy Patches */}
+            <path d="M 22,14 C 26,16 27,21 23,24 C 18,24 16,18 22,14 Z" fill="#5c3818" stroke="none" />
+            <path d="M 38,15 C 41,15 43,19 41,23 C 37,24 34,20 38,15 Z" fill="#5c3818" stroke="none" />
+            <path d="M 12,18 C 10,12 4,14 2,19 C 0,23 6,26 10,24" />
+            <line x1="14" y1="30" x2="14" y2="39" />
+            <line x1="18" y1="30" x2="18" y2="38" />
+            <line x1="42" y1="30" x2="42" y2="39" />
+            <line x1="46" y1="30" x2="46" y2="38" />
+            <path d="M 50,22 Q 53,26 52,31" />
+            <circle cx="52" cy="32" r="1.8" fill="#5c3818" stroke="none" />
+          </g>
+
+          {/* JEJAK KAKI SAPI (Hoofprints Trail in earth-brown trotting across the ridge) */}
+          <g fill="#5c3818" fillOpacity="0.85">
+            <ellipse cx="250" cy="129" rx="1.8" ry="2.4" transform="rotate(25 250 129)" />
+            <ellipse cx="254" cy="128" rx="1.8" ry="2.4" transform="rotate(25 254 128)" />
+            <ellipse cx="264" cy="127" rx="1.8" ry="2.4" transform="rotate(15 264 127)" />
+            <ellipse cx="268" cy="126" rx="1.8" ry="2.4" transform="rotate(15 268 126)" />
+            <ellipse cx="279" cy="128" rx="1.8" ry="2.4" transform="rotate(20 279 128)" />
+            <ellipse cx="283" cy="127" rx="1.8" ry="2.4" transform="rotate(20 283 127)" />
+            <ellipse cx="365" cy="129" rx="1.8" ry="2.4" transform="rotate(30 365 129)" />
+            <ellipse cx="369" cy="128" rx="1.8" ry="2.4" transform="rotate(30 369 128)" />
+            <ellipse cx="380" cy="128" rx="1.8" ry="2.4" transform="rotate(20 380 128)" />
+            <ellipse cx="384" cy="127" rx="1.8" ry="2.4" transform="rotate(20 384 127)" />
+          </g>
+
+          {/* ========================================================================= */}
+          {/* BG 2 DEKORASI: BOTOL SUSU, BERCAK SAPI, BUNGA DAISY, RUMPUT, LONCENG SAPI */}
+          {/* ========================================================================= */}
+
+          {/* --- A. BERCAK SAPI (ORGANIC COW PATCHES ACROSS HILLSIDE) --- */}
+          <g fill="#ffffff" fillOpacity="0.12">
+            <path d="M 60,180 C 80,170 110,175 125,195 C 140,215 125,240 100,245 C 75,250 50,235 45,210 C 40,190 45,185 60,180 Z" />
+            <path d="M 220,290 C 240,285 265,295 270,315 C 275,335 255,355 230,355 C 205,355 190,335 195,315 C 200,295 210,290 220,290 Z" />
+            <path d="M 520,180 C 545,175 570,185 580,205 C 590,225 575,245 550,250 C 525,255 500,240 495,220 C 490,200 500,185 520,180 Z" />
+            <path d="M 760,280 C 790,270 825,285 835,310 C 845,335 825,360 795,365 C 765,370 735,350 730,325 C 725,295 740,285 760,280 Z" />
+            <path d="M 1260,190 C 1285,180 1320,190 1335,215 C 1350,240 1335,270 1305,275 C 1275,280 1245,260 1240,235 C 1235,210 1245,195 1260,190 Z" />
+            <path d="M 1360,290 C 1385,285 1415,295 1425,320 C 1435,345 1415,370 1385,375 C 1360,375 1340,355 1345,330 C 1350,305 1350,295 1360,290 Z" />
+          </g>
+
+          {/* --- B. BOTOL SUSU (MILK BOTTLES WITH FRESH MILK LABEL) --- */}
+          <g transform="translate(155, 205) rotate(-8)" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <path d="M 10,12 L 10,6 L 24,6 L 24,12 L 28,18 L 28,52 C 28,56 25,58 20,58 L 14,58 C 9,58 6,56 6,52 L 6,18 Z" fill="#ffffff" fillOpacity="0.2" />
+            <path d="M 8,6 L 26,6 L 25,2 L 9,2 Z" fill="#fed44a" stroke="#fed44a" strokeWidth="1.5" />
+            <path d="M 7,24 Q 17,20 27,24 L 27,52 C 27,55 24,57 20,57 L 14,57 C 10,57 7,55 7,52 Z" fill="#ffffff" fillOpacity="0.45" stroke="none" />
+            <rect x="8" y="30" width="18" height="12" rx="2" fill="#ffffff" stroke="none" />
+            <text x="17" y="39" fontSize="6.5" fontWeight="900" fill="#055a38" stroke="none" textAnchor="middle" fontFamily="sans-serif">
+              MILK
+            </text>
+          </g>
+
+          <g transform="translate(885, 255) rotate(12)" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <path d="M 10,12 L 10,6 L 24,6 L 24,12 L 28,18 L 28,52 C 28,56 25,58 20,58 L 14,58 C 9,58 6,56 6,52 L 6,18 Z" fill="#ffffff" fillOpacity="0.2" />
+            <path d="M 8,6 L 26,6 L 25,2 L 9,2 Z" fill="#fed44a" stroke="#fed44a" strokeWidth="1.5" />
+            <path d="M 7,24 Q 17,20 27,24 L 27,52 C 27,55 24,57 20,57 L 14,57 C 10,57 7,55 7,52 Z" fill="#ffffff" fillOpacity="0.45" stroke="none" />
+            <rect x="8" y="30" width="18" height="12" rx="2" fill="#ffffff" stroke="none" />
+            <text x="17" y="39" fontSize="6.5" fontWeight="900" fill="#055a38" stroke="none" textAnchor="middle" fontFamily="sans-serif">
+              MILK
+            </text>
+          </g>
+
+          {/* --- C. LONCENG SAPI (COW BELLS WITH LEATHER STRAP) --- */}
+          <g transform="translate(460, 305) rotate(14)">
+            <path d="M 12,0 C 8,0 8,8 12,8 L 22,8 C 26,8 26,0 22,0 Z" fill="#5c3818" stroke="#ffffff" strokeWidth="1.5" />
+            <path d="M 10,8 L 6,28 C 6,32 10,34 17,34 C 24,34 28,32 28,28 L 24,8 Z" fill="#fed44a" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+            <ellipse cx="17" cy="33" rx="10" ry="2.5" fill="#f59e0b" stroke="#ffffff" strokeWidth="1.2" />
+            <circle cx="17" cy="36" r="2.8" fill="#ffffff" stroke="#1f2937" strokeWidth="1" />
+          </g>
+
+          <g transform="translate(1210, 215) rotate(-16)">
+            <path d="M 12,0 C 8,0 8,8 12,8 L 22,8 C 26,8 26,0 22,0 Z" fill="#5c3818" stroke="#ffffff" strokeWidth="1.5" />
+            <path d="M 10,8 L 6,28 C 6,32 10,34 17,34 C 24,34 28,32 28,28 L 24,8 Z" fill="#fed44a" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+            <ellipse cx="17" cy="33" rx="10" ry="2.5" fill="#f59e0b" stroke="#ffffff" strokeWidth="1.2" />
+            <circle cx="17" cy="36" r="2.8" fill="#ffffff" stroke="#1f2937" strokeWidth="1" />
+          </g>
+
+          {/* --- D. BUNGA DAISY (DAISY FLOWERS SCATTERED IN MEADOW) --- */}
+          <g transform="translate(85, 300)">
+            <path d="M 20,40 Q 18,25 20,15" stroke="#ffffff" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <path d="M 19,28 Q 12,24 14,20 Q 20,24 19,28 Z" fill="#8ec63f" stroke="#ffffff" strokeWidth="1" />
+            <circle cx="20" cy="5" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="25" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="10" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="30" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="15" r="5.5" fill="#facc15" stroke="#ffffff" strokeWidth="1.2" />
+          </g>
+
+          <g transform="translate(120, 320) scale(0.85)">
+            <path d="M 20,35 Q 22,25 20,15" stroke="#ffffff" strokeWidth="2" fill="none" />
+            <circle cx="20" cy="5" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="25" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="10" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="30" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="15" r="5.5" fill="#facc15" stroke="#ffffff" strokeWidth="1.2" />
+          </g>
+
+          <g transform="translate(680, 315)">
+            <path d="M 20,40 Q 22,25 20,15" stroke="#ffffff" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <circle cx="20" cy="5" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="25" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="10" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="30" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="15" r="5.5" fill="#facc15" stroke="#ffffff" strokeWidth="1.2" />
+          </g>
+
+          <g transform="translate(925, 320) scale(0.9)">
+            <circle cx="20" cy="5" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="25" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="10" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="30" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="15" r="5.5" fill="#facc15" stroke="#ffffff" strokeWidth="1.2" />
+          </g>
+
+          <g transform="translate(1340, 250) scale(0.95)">
+            <circle cx="20" cy="5" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="25" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="10" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="30" cy="15" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="8" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="13" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="27" cy="22" r="4.5" fill="#ffffff" stroke="#e2e8f0" strokeWidth="0.8" />
+            <circle cx="20" cy="15" r="5.5" fill="#facc15" stroke="#ffffff" strokeWidth="1.2" />
+          </g>
+
+          {/* --- E. RUMPUT MEADOW (LUSH WHITE LINE-ART GRASS TUFTS) --- */}
+          <g stroke="#ffffff" strokeWidth="2" strokeLinecap="round" fill="none">
+            <path d="M 45,260 Q 42,245 38,240 M 45,260 Q 45,242 47,238 M 45,260 Q 50,246 54,242" />
+            <path d="M 190,270 Q 187,255 183,250 M 190,270 Q 190,252 192,248 M 190,270 Q 195,256 199,252" />
+            <path d="M 530,340 Q 527,325 523,320 M 530,340 Q 530,322 532,318 M 530,340 Q 535,326 539,322" />
+            <path d="M 740,350 Q 737,335 733,330 M 740,350 Q 740,332 742,328 M 740,350 Q 745,336 749,332" />
+            <path d="M 980,345 Q 977,330 973,325 M 980,345 Q 980,327 982,323 M 980,345 Q 985,331 989,327" />
+            <path d="M 1280,310 Q 1277,295 1273,290 M 1280,310 Q 1280,292 1282,288 M 1280,310 Q 1285,296 1289,292" />
+          </g>
+
+          {/* 5. ROLLING DIRT / MUD BALL IN DUGOUT TRENCH (BOLA TANAH BERPUTAR DENGAN KUMBANG) */}
+          <g transform="translate(1070, 185)" filter="url(#footerBadgeShadow)">
+            {/* Ground Contact Shadow under the rolling mud ball */}
+            <ellipse cx="0" cy="72" rx="56" ry="12" fill="#1b3d16" opacity="0.5" />
+
+            {/* ROTATING MUD BALL GROUP (Animasi Muter Berkesinambungan) */}
+            <g className="dirt-ball-rolling">
+              {/* Organic Molded Ball Silhouette (Uneven round contour like clay in hand) */}
               <path
-                d="M 22,50 C 15,48 5,52 0,55 C 5,58 14,60 22,58 C 35,68 65,75 105,72 C 125,70 142,60 152,56 L 175,70 L 168,54 L 178,42 L 152,48 C 138,42 115,32 90,32 C 60,32 38,40 22,50 Z"
-                strokeWidth="2.6"
+                d="M 0 -72 C 12.5 -72.2 26 -70.5 37 -64 C 47.5 -57.5 55.5 -46 61.5 -35 C 67.5 -24 71.8 -12 72 0 C 72.2 12 70 26 64 36.5 C 58 47 47 56 36 61.5 C 25 67 12 69.5 0 70 C -12 70.2 -25.5 68 -36 62.5 C -46.5 57 -57 47 -62.5 36.5 C -68 26 -69.8 12 -70 0 C -70.2 -12 -68 -25.5 -62 -36 C -56 -46.5 -46.5 -56.5 -36 -62.5 C -25.5 -68.5 -12 -71.8 0 -72 Z"
+                fill="url(#mudBall3D)"
+                stroke="#332113"
+                strokeWidth="3.5"
+                strokeLinejoin="round"
+              />
+
+              {/* Hand-molded Clay Facets (Subtle flat pressed planar angles like in user image) */}
+              <path
+                d="M -35,-50 L -5,-58 L 22,-45 L 12,-20 L -20,-18 Z"
                 fill="#ffffff"
-                fillOpacity="0.08"
+                opacity="0.08"
               />
-              <path d="M 0,55 C 6,53 14,53 18,54" strokeWidth="2" />
-              <circle cx="28" cy="48" r="4.5" strokeWidth="2" />
-              <circle cx="28" cy="48" r="2" fill="#ffffff" />
-              <path d="M 45,42 C 48,50 48,58 44,65" strokeWidth="2.2" />
-              <path d="M 85,32 C 95,18 112,14 116,28" strokeWidth="2" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 92,30 L 96,22 M 99,28 L 103,20 M 106,29 L 109,22" strokeWidth="1.3" />
-              <path d="M 52,65 C 55,78 68,82 72,70" strokeWidth="2" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 57,68 L 60,76 M 62,68 L 65,77 M 67,69 L 69,75" strokeWidth="1.2" />
-              {/* Parallel sketch lines */}
-              <path d="M 46,45 Q 85,42 135,48" strokeWidth="1.4" />
-              <path d="M 48,49 Q 90,46 142,52" strokeWidth="1.4" />
-              <path d="M 48,53 Q 92,50 146,55" strokeWidth="1.4" />
-              <path d="M 48,57 Q 95,55 140,58" strokeWidth="1.4" />
-              <path d="M 46,61 Q 90,60 130,62" strokeWidth="1.4" />
-              <path d="M 44,65 Q 80,65 115,67" strokeWidth="1.4" />
-              {/* Bubble trail */}
-              <circle cx="-10" cy="52" r="3" strokeWidth="1.5" />
-              <circle cx="-22" cy="46" r="2" strokeWidth="1.3" />
-              <circle cx="-32" cy="42" r="3.5" strokeWidth="1.4" />
-              <circle cx="-45" cy="40" r="2" strokeWidth="1.2" />
+              <path
+                d="M 22,-45 L 50,-30 L 58,-2 L 30,12 L 12,-20 Z"
+                fill="#000000"
+                opacity="0.07"
+              />
+              <path
+                d="M -50,-10 L -20,-18 L 12,-20 L 5,18 L -32,25 L -58,10 Z"
+                fill="#ffffff"
+                opacity="0.05"
+              />
+              <path
+                d="M -32,25 L 5,18 L 30,12 L 48,35 L 20,58 L -15,55 Z"
+                fill="#000000"
+                opacity="0.12"
+              />
+              <path
+                d="M -58,10 L -32,25 L -15,55 L -45,45 L -62,28 Z"
+                fill="#000000"
+                opacity="0.1"
+              />
+
+              {/* Deep Crevice Shadow & Spherical Volume Shading */}
+              <path
+                d="M 0 -72 C 38 -72 72 -38 72 0 C 72 38 38 70 0 70 C 28 65 52 35 52 0 C 52 -35 28 -65 0 -72 Z"
+                fill="url(#mudRoughShade)"
+              />
+              <ellipse cx="-22" cy="-24" rx="42" ry="34" fill="url(#mudHighlight)" />
+
+              {/* AUTHENTIC DIRT CRACKS & FISSURES (Retakan & Lekukan Tanah Kering) */}
+              {/* Primary jagged fault line across the mud ball */}
+              <path
+                d="M -22,-58 Q -12,-44 0,-30 Q 8,-18 20,-2 Q 28,12 34,32 Q 40,48 42,62"
+                stroke="#24160a"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+              {/* Highlight ridge edge alongside the primary crack for 3D depth */}
+              <path
+                d="M -20,-58 Q -10,-44 2,-30 Q 10,-18 22,-2 Q 30,12 36,32 Q 42,48 44,62"
+                stroke="#c5a47e"
+                strokeWidth="1.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+                opacity="0.7"
+              />
+              {/* Major Branch Cracks */}
+              <path
+                d="M 0,-30 Q -10,-24 -24,-20 Q -38,-16 -50,-10"
+                stroke="#24160a"
+                strokeWidth="2"
+                strokeLinecap="round"
+                fill="none"
+              />
+              <path
+                d="M 20,-2 Q 34,-6 48,2 Q 56,8 60,15"
+                stroke="#24160a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+              <path
+                d="M 8,-18 Q 15,-28 28,-34 Q 38,-38 46,-36"
+                stroke="#24160a"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                fill="none"
+              />
+              <path
+                d="M 28,12 Q 18,22 10,35 Q 2,46 -8,52"
+                stroke="#24160a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+
+              {/* Secondary hairline fractures */}
+              <path
+                d="M -42,5 Q -28,15 -12,18 Q 0,20 12,16"
+                stroke="#2e1c0d"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+                fill="none"
+                opacity="0.8"
+              />
+              <path
+                d="M -18,-42 Q -6,-46 8,-44"
+                stroke="#2e1c0d"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                fill="none"
+                opacity="0.8"
+              />
+
+              {/* Pores, Small Craters, Soil Granules & Embedded Pebbles */}
+              {/* Cluster 1: Top-Center Craters */}
+              <circle cx="-5" cy="-35" r="2.2" fill="#24160a" />
+              <circle cx="-4" cy="-34" r="1" fill="#d2bba0" opacity="0.75" />
+              <circle cx="6" cy="-24" r="1.6" fill="#24160a" />
+              <circle cx="-14" cy="-28" r="1.8" fill="#24160a" />
+              <circle cx="-13" cy="-27" r="0.8" fill="#d2bba0" opacity="0.75" />
+
+              {/* Cluster 2: Center Texture Pits */}
+              <circle cx="12" cy="-8" r="2.5" fill="#24160a" />
+              <circle cx="13" cy="-7" r="1.2" fill="#d2bba0" opacity="0.8" />
+              <circle cx="2" cy="5" r="1.9" fill="#24160a" />
+              <circle cx="-10" cy="8" r="2.2" fill="#24160a" />
+              <circle cx="-9" cy="9" r="1" fill="#d2bba0" opacity="0.8" />
+              <circle cx="22" cy="18" r="2" fill="#24160a" />
+
+              {/* Cluster 3: Bottom-Right Shaded Craters */}
+              <circle cx="35" cy="38" r="2.8" fill="#1b1007" />
+              <circle cx="26" cy="48" r="2" fill="#1b1007" />
+              <circle cx="48" cy="22" r="1.8" fill="#1b1007" />
+              <circle cx="-25" cy="38" r="2" fill="#24160a" />
+
+              {/* Embedded Tiny Pebbles in the Mud (Kerikil di bola tanah) */}
+              <ellipse cx="-28" cy="-8" rx="3.5" ry="2.5" fill="#584e44" stroke="#24160a" strokeWidth="0.8" transform="rotate(25 -28 -8)" />
+              <circle cx="-29" cy="-9" r="1" fill="#8f857a" opacity="0.8" />
+
+              <ellipse cx="28" cy="-18" rx="3" ry="2" fill="#695f54" stroke="#24160a" strokeWidth="0.8" transform="rotate(-15 28 -18)" />
+              <circle cx="27" cy="-19" r="0.9" fill="#9d9387" opacity="0.8" />
+
+              <ellipse cx="-4" cy="28" rx="3.2" ry="2.2" fill="#4d443a" stroke="#24160a" strokeWidth="0.8" transform="rotate(10 -4 28)" />
+
+              {/* Fine Soil Speckles across surface */}
+              <g fill="#24160a" opacity="0.55">
+                <circle cx="-38" cy="-30" r="1.2" />
+                <circle cx="-45" cy="-18" r="1" />
+                <circle cx="-32" cy="-42" r="1.1" />
+                <circle cx="-48" cy="18" r="1.2" />
+                <circle cx="-36" cy="30" r="1" />
+                <circle cx="38" cy="-32" r="1.1" />
+                <circle cx="45" cy="-15" r="1.3" />
+                <circle cx="52" cy="0" r="1.2" />
+                <circle cx="42" cy="8" r="1" />
+                <circle cx="16" cy="-45" r="1.2" />
+                <circle cx="-18" cy="45" r="1.2" />
+                <circle cx="5" cy="52" r="1.1" />
+              </g>
             </g>
 
-            {/* Filmstrip with dashed loop-de-loop trail */}
-            <g transform="translate(230, 150)">
-              <path d="M 5,2 C 18,3 32,8 42,16 L 36,42 C 28,34 16,30 2,28 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 4,10 C 14,11 26,15 38,23" strokeWidth="2.5" />
-              <path d="M 3,18 C 12,19 22,23 35,31" strokeWidth="2.5" />
-              <path d="M 2,26 C 10,27 18,30 33,39" strokeWidth="2.5" />
-            </g>
-            <path
-              d="M 245,195 C 260,225 290,228 300,215 C 310,200 290,185 270,182 C 230,175 190,195 180,225 C 170,255 195,275 220,275"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-            />
-            <polyline points="214,270 222,275 214,280" strokeWidth="1.8" />
+            {/* KUMBANG (BEETLE) PERCHED ON TOP - BALANCING & WALKING AS BALL ROLLS */}
+            <g className="beetle-balancing">
+              {/* Little Legs Gripping the Mud Ball Surface */}
+              {/* Left Legs */}
+              <path d="M -10,3 Q -16,8 -20,10" stroke="#23150c" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+              <path d="M -14,-2 Q -22,2 -25,5" stroke="#23150c" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+              <path d="M -8,-6 Q -18,-5 -22,-3" stroke="#23150c" strokeWidth="2" strokeLinecap="round" fill="none" />
+              {/* Right Legs */}
+              <path d="M 10,3 Q 16,8 20,10" stroke="#23150c" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+              <path d="M 14,-2 Q 22,2 25,5" stroke="#23150c" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+              <path d="M 8,-6 Q 18,-5 22,-3" stroke="#23150c" strokeWidth="2" strokeLinecap="round" fill="none" />
 
-            {/* Center Coral Brain Dome at x ≈ 365 */}
-            <g transform="translate(365, 320)">
-              <path d="M 5,60 C 5,25 35,5 75,5 C 115,5 145,25 145,60" strokeWidth="2.5" fill="#ffffff" fillOpacity="0.1" />
-              <path d="M 25,55 C 25,40 35,28 50,28 C 65,28 65,45 80,45 C 95,45 105,30 120,30 C 130,30 135,42 135,55" strokeWidth="2" />
-              <path d="M 40,55 C 40,42 55,38 65,48" strokeWidth="1.8" />
-              <path d="M 75,25 C 80,16 95,16 102,24" strokeWidth="1.8" />
-              <circle cx="35" cy="40" r="2" fill="#ffffff" />
-              <circle cx="60" cy="34" r="2" fill="#ffffff" />
-              <circle cx="85" cy="36" r="2" fill="#ffffff" />
-              <circle cx="110" cy="24" r="2" fill="#ffffff" />
-              <circle cx="125" cy="42" r="2" fill="#ffffff" />
-            </g>
+              {/* Beetle Body / Shell (Red Ladybug / Beetle Shell) */}
+              <path
+                d="M -17,2 C -17,-14 17,-14 17,2 Z"
+                fill="#e53935"
+                stroke="#23150c"
+                strokeWidth="2.6"
+              />
+              {/* Wing Center Seam */}
+              <line x1="0" y1="-14" x2="0" y2="2" stroke="#23150c" strokeWidth="2.2" />
 
-            {/* Floating seed pods with dashed trails (adjusted to avoid overlapping text) */}
-            <g transform="translate(515, 195) rotate(-15)">
-              <path d="M 0,25 C -5,12 5,0 20,0 C 35,0 45,12 40,25 C 35,38 5,38 0,25 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 8,24 Q 20,6 32,24 M 14,25 Q 20,10 26,25" strokeWidth="1.4" />
-              <path d="M 0,25 C -12,30 -18,22 -22,12" strokeWidth="1.6" strokeDasharray="3 3" />
-            </g>
-            <g transform="translate(695, 168) rotate(20)">
-              <path d="M 0,20 C -4,10 4,0 16,0 C 28,0 36,10 32,20 C 28,30 4,30 0,20 Z" strokeWidth="1.8" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 6,19 Q 16,5 26,19" strokeWidth="1.2" />
-              <path d="M 0,20 C -10,24 -15,18 -18,10" strokeWidth="1.5" strokeDasharray="3 3" />
-            </g>
-            <g transform="translate(560, 300) rotate(15)">
-              <path d="M 0,22 C -4,11 4,0 18,0 C 32,0 40,11 36,22 C 32,33 4,33 0,22 Z" strokeWidth="1.9" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 7,21 Q 18,5 29,21" strokeWidth="1.3" />
-              <path d="M 0,22 C -10,26 -16,20 -20,10" strokeWidth="1.5" strokeDasharray="3 3" />
-            </g>
-            <g transform="translate(665, 310) rotate(-25)">
-              <path d="M 0,24 C -5,12 5,0 20,0 C 35,0 45,12 40,24 C 35,36 5,36 0,24 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.15" />
-              <path d="M 8,23 Q 20,6 32,23" strokeWidth="1.4" />
-              <path d="M 0,24 C -12,28 -18,22 -22,12" strokeWidth="1.6" strokeDasharray="3 3" />
-            </g>
+              {/* Head & Antennae */}
+              <path d="M -8,2 C -8,8 8,8 8,2 Z" fill="#23150c" />
+              <path
+                d="M -4,7 Q -8,12 -11,11 M 4,7 Q 8,12 11,11"
+                stroke="#23150c"
+                strokeWidth="1.8"
+                fill="none"
+                strokeLinecap="round"
+              />
 
-            {/* Pebble / Ripple clusters under badge */}
-            <g transform="translate(870, 205)">
-              <path d="M 8,14 C 8,8 14,4 20,6 C 26,8 28,15 22,20 C 16,25 8,20 8,14 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 28,10 C 28,5 35,2 41,5 C 47,8 48,15 42,18 C 36,21 28,16 28,10 Z" strokeWidth="1.8" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 4,32 C 4,25 12,20 18,22 C 24,24 26,32 20,38 C 14,44 4,39 4,32 Z" strokeWidth="2.2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 26,27 C 26,20 34,16 42,19 C 50,22 52,31 44,36 C 36,41 26,34 26,27 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 50,24 C 50,18 57,15 63,17 C 69,19 70,27 64,31 C 58,35 50,30 50,24 Z" strokeWidth="1.8" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 12,50 C 12,42 22,38 30,41 C 38,44 40,54 32,60 C 24,66 12,59 12,50 Z" strokeWidth="2.2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 38,45 C 38,38 48,34 56,37 C 64,40 66,50 58,55 C 50,60 38,53 38,45 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 66,40 C 66,34 74,31 81,33 C 88,35 90,43 83,47 C 76,51 66,47 66,40 Z" strokeWidth="1.8" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 28,68 C 28,60 38,56 46,59 C 54,62 56,72 48,77 C 40,82 28,76 28,68 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 56,62 C 56,55 65,51 73,54 C 81,57 82,66 75,71 C 68,76 56,70 56,62 Z" strokeWidth="1.8" fill="#ffffff" fillOpacity="0.2" />
-            </g>
+              {/* Black Spots on Shell */}
+              <circle cx="-8" cy="-4" r="2.6" fill="#23150c" />
+              <circle cx="8" cy="-4" r="2.6" fill="#23150c" />
+              <circle cx="-5" cy="-9" r="2" fill="#23150c" />
+              <circle cx="5" cy="-9" r="2" fill="#23150c" />
+              <circle cx="-12" cy="-1" r="1.6" fill="#23150c" />
+              <circle cx="12" cy="-1" r="1.6" fill="#23150c" />
 
-            {/* Giant Kelp Stalks on Right at x ≈ 1230 */}
-            <g transform="translate(1230, 160)">
-              <path d="M 40,220 C 30,160 50,100 35,20 C 45,70 42,140 55,220" strokeWidth="2.5" fill="#ffffff" fillOpacity="0.12" />
-              <path d="M 20,200 C 10,180 30,165 48,175 C 42,190 32,205 20,200 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 52,185 C 65,165 48,150 36,160 C 42,175 48,180 52,185 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 25,155 C 15,135 32,120 45,130 C 40,145 32,158 25,155 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 48,140 C 60,122 45,110 35,118 C 40,130 45,136 48,140 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 28,115 C 20,98 34,88 44,95 C 40,108 34,118 28,115 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-            </g>
-
-            {/* Giant Braided Seaweed at x ≈ 1335 */}
-            <g transform="translate(1335, 120)">
-              <path d="M 50,260 C 40,180 60,110 45,20 C 58,80 55,170 65,260" strokeWidth="2.8" fill="#ffffff" fillOpacity="0.12" />
-              <path d="M 48,230 C 25,210 15,185 30,175 C 42,192 46,215 48,230 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 25,188 L 44,208 M 28,198 L 46,216" strokeWidth="1.3" />
-              <path d="M 58,215 C 80,195 90,170 75,160 C 62,178 58,200 58,215 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 78,172 L 60,192 M 75,182 L 58,202" strokeWidth="1.3" />
-              <path d="M 46,180 C 24,162 16,138 30,130 C 40,146 44,166 46,180 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
-              <path d="M 56,165 C 76,148 86,125 72,118 C 60,134 56,152 56,165 Z" strokeWidth="2" fill="#ffffff" fillOpacity="0.2" />
+              {/* Glossy Shell Highlight */}
+              <path
+                d="M -13,-4 C -13,-10 -6,-12 -2,-12 C -7,-10 -11,-7 -11,-3 Z"
+                fill="#ffffff"
+                opacity="0.45"
+              />
             </g>
           </g>
 
-          {/* 5. CIRCULAR BADGE IN DUGOUT TRENCH */}
-          <g transform="translate(1048, 185)" filter="url(#footerBadgeShadow)">
-            <circle cx="0" cy="0" r="76" fill="#f4ead5" stroke="#2b1a11" strokeWidth="4" />
-            <circle cx="0" cy="0" r="66" fill="#8ec63f" stroke="#ffffff" strokeWidth="3" />
-            <circle cx="0" cy="0" r="54" fill="#055a38" stroke="#fed44a" strokeWidth="2" />
+          {/* Keyframe Animations for Rolling Mud Ball & Balancing Beetle */}
+          <style>{`
+          @keyframes rollDirtBall {
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
+          }
+          @keyframes beetleBalance {
+            0%, 100% {
+              transform: translate(0px, -68px) rotate(0deg);
+            }
+            25% {
+              transform: translate(0.5px, -69.5px) rotate(-2deg);
+            }
+            50% {
+              transform: translate(0px, -67.5px) rotate(0.5deg);
+            }
+            75% {
+              transform: translate(-0.5px, -69.5px) rotate(2deg);
+            }
+          }
+          .dirt-ball-rolling {
+            transform-origin: 0px 0px;
+            animation: rollDirtBall 14s linear infinite;
+          }
+          .beetle-balancing {
+            transform-origin: 0px -68px;
+            animation: beetleBalance 1.8s ease-in-out infinite;
+          }
+          .group:hover .dirt-ball-rolling {
+            animation-duration: 4s;
+          }
+        `}</style>
 
-            <g textAnchor="middle" fontFamily="'Plus Jakarta Sans', system-ui, sans-serif">
-              <text x="0" y="-18" fontSize="10.5" fontWeight="800" fill="#fed44a" letterSpacing="2">
-                FULLSTACK
-              </text>
-              <text x="0" y="5" fontSize="16" fontWeight="900" fill="#ffffff" letterSpacing="1">
-                WAHDA
-              </text>
-              <text x="0" y="22" fontSize="14" fontWeight="900" fill="#a3e635" letterSpacing="1.5">
-                ADELLA
-              </text>
-              <circle cx="-16" cy="34" r="1.8" fill="#fed44a" />
-              <text x="0" y="38" fontSize="8" fontWeight="700" fill="#fed44a" letterSpacing="1">
-                PORTFOLIO
-              </text>
-              <circle cx="16" cy="34" r="1.8" fill="#fed44a" />
-            </g>
-
-            {/* Ladybug perched on top */}
-            <g transform="translate(0, -76)">
-              <path d="M -16,4 C -16,-12 16,-12 16,4 Z" fill="#e53935" stroke="#2b1a11" strokeWidth="2.5" />
-              <line x1="0" y1="-12" x2="0" y2="4" stroke="#2b1a11" strokeWidth="2" />
-              <path d="M -8,4 C -8,10 8,10 8,4 Z" fill="#2b1a11" />
-              <path d="M -4,9 Q -8,14 -11,13 M 4,9 Q 8,14 11,13" stroke="#2b1a11" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-              <circle cx="-7" cy="-3" r="2.5" fill="#2b1a11" />
-              <circle cx="7" cy="-3" r="2.5" fill="#2b1a11" />
-              <circle cx="-4" cy="-8" r="1.8" fill="#2b1a11" />
-              <circle cx="4" cy="-8" r="1.8" fill="#2b1a11" />
-              <line x1="-15" y1="2" x2="-20" y2="4" stroke="#2b1a11" strokeWidth="2" strokeLinecap="round" />
-              <line x1="15" y1="2" x2="20" y2="4" stroke="#2b1a11" strokeWidth="2" strokeLinecap="round" />
-            </g>
-          </g>
         </svg>
 
         {/* ----------------- INTERACTIVE OVERLAY ELEMENTS ----------------- */}
@@ -386,19 +752,6 @@ export default function Footer() {
                 resume
               </span>
               <FileText className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 transition-opacity" />
-            </a>
-
-            {/* Instagram */}
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-all text-[13px] lg:text-[14px] font-medium tracking-tight drop-shadow-sm hover:translate-x-1"
-            >
-              <span className="underline decoration-white/30 group-hover:decoration-white">
-                instagram
-              </span>
-              <Instagram className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 transition-opacity" />
             </a>
           </div>
 
@@ -453,7 +806,7 @@ export default function Footer() {
           <div
             className="absolute cursor-pointer group"
             style={{
-              left: '72.8%',
+              left: '74.3%',
               top: '48.5%',
               transform: 'translate(-50%, -50%)',
               width: '155px',
@@ -488,6 +841,9 @@ export default function Footer() {
       {/* ========================================================================= */}
       {/* MOBILE RESPONSIVE VIEW (block md:hidden)                                  */}
       {/* ========================================================================= */}
+      {/* ========================================================================= */}
+      {/* MOBILE RESPONSIVE VIEW (block md:hidden)                                  */}
+      {/* ========================================================================= */}
       <div className="block md:hidden">
         {/* Banner header showing the illustration */}
         <div className="relative w-full aspect-[1440/500] max-h-[220px] overflow-hidden">
@@ -496,29 +852,46 @@ export default function Footer() {
             className="w-full h-full object-cover object-bottom"
             preserveAspectRatio="xMidYMid slice"
           >
-            <rect x="0" y="0" width="1440" height="380" fill="#f7eedc" />
+            <rect x="0" y="0" width="1440" height="380" fill="#49b6f8" />
+            <circle cx="120" cy="110" r="60" fill="#ffffff" fillOpacity="0.8" />
+            <circle cx="200" cy="100" r="50" fill="#ffffff" fillOpacity="0.8" />
+            <circle cx="800" cy="110" r="70" fill="#ffffff" fillOpacity="0.8" />
             <path
-              d="M 0,140 Q 60,135 120,138 T 240,142 Q 320,130 400,135 T 560,132 Q 680,144 780,136 T 960,140 C 970,140 985,150 990,190 C 995,245 1075,255 1105,245 C 1135,235 1145,190 1150,145 Q 1220,140 1300,138 T 1440,135 L 1440,380 L 0,380 Z"
-              fill="#159894"
+              d="M 0,135 Q 220,102 460,122 T 920,112 Q 1180,128 1440,115 L 1440,380 L 0,380 Z"
+              fill="#9cd757"
             />
             <path
-              d="M 0,118 L 120,111 L 245,108 L 380,108 L 520,105 L 640,108 L 800,114 Q 920,116 960,122 C 972,125 982,150 985,190 C 990,248 1070,258 1105,248 C 1140,238 1150,185 1155,135 L 1240,110 L 1440,108 L 1440,135 Q 1220,140 1110,238 C 1075,250 998,242 990,192 C 985,152 960,140 780,136 T 400,135 Q 240,142 0,140 Z"
-              fill="#2b1a11"
+              d="M 0,140 Q 60,132 140,136 T 300,138 Q 440,126 580,134 T 840,128 Q 920,135 960,140 C 970,140 985,150 990,190 C 995,245 1075,255 1105,245 C 1135,235 1145,190 1150,145 Q 1240,135 1330,132 T 1440,134 L 1440,380 L 0,380 Z"
+              fill="#438426"
             />
-            {/* Simplified badge for mobile header */}
-            <g transform="translate(1048, 185)">
-              <circle cx="0" cy="0" r="70" fill="#f4ead5" stroke="#2b1a11" strokeWidth="4" />
-              <circle cx="0" cy="0" r="60" fill="#148e8a" stroke="#ffffff" strokeWidth="3" />
-              <circle cx="0" cy="0" r="48" fill="#361f14" stroke="#fed44a" strokeWidth="2" />
-              <text x="0" y="5" fontSize="15" fontWeight="900" fill="#ffffff" textAnchor="middle">
-                WAHDA
-              </text>
+            {/* Silo & Barn Silhouette on Mobile */}
+            <path d="M 120,130 L 120,108 L 132,96 L 158,96 L 170,108 L 170,130 Z" fill="#1a4628" />
+            {/* Windmill Silhouette */}
+            <polygon points="484,130 491,85 505,85 512,130" fill="#1a4628" />
+            <circle cx="498" cy="85" r="7" fill="#1a4628" />
+            {/* Rolling Mud Ball for mobile header */}
+            <g transform="translate(1070, 185)">
+              <ellipse cx="0" cy="72" rx="56" ry="12" fill="#1b3d16" opacity="0.5" />
+              <circle cx="0" cy="0" r="70" fill="url(#mudBall3D)" stroke="#332113" strokeWidth="3.5" />
+              <path d="M -22,-58 Q 0,-30 20,-2 Q 34,32 42,62" stroke="#24160a" strokeWidth="2.4" fill="none" />
+              <path d="M 0,-30 Q -24,-20 -50,-10" stroke="#24160a" strokeWidth="2" fill="none" />
+              <circle cx="-5" cy="-35" r="2.2" fill="#24160a" />
+              <circle cx="12" cy="-8" r="2.5" fill="#24160a" />
+              <circle cx="-10" cy="8" r="2.2" fill="#24160a" />
+              {/* Beetle perched on top */}
+              <g transform="translate(0, -68)">
+                <path d="M -17,2 C -17,-14 17,-14 17,2 Z" fill="#e53935" stroke="#23150c" strokeWidth="2.5" />
+                <line x1="0" y1="-14" x2="0" y2="2" stroke="#23150c" strokeWidth="2" />
+                <path d="M -8,2 C -8,8 8,8 8,2 Z" fill="#23150c" />
+                <circle cx="-7" cy="-4" r="2.5" fill="#23150c" />
+                <circle cx="7" cy="-4" r="2.5" fill="#23150c" />
+              </g>
             </g>
           </svg>
         </div>
 
         {/* Mobile Content Area */}
-        <div className="bg-[#1c91d9] px-6 py-8 flex flex-col items-center text-center space-y-6">
+        <div className="bg-[#438426] px-6 py-8 flex flex-col items-center text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-white text-xs font-bold tracking-wider uppercase">
             <span className="w-2 h-2 rounded-full bg-[#8ec63f]" />
             <span>Wahda Adella Portfolio</span>
@@ -553,16 +926,6 @@ export default function Footer() {
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
-            </a>
-
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
-            >
-              <Instagram className="w-3.5 h-3.5" />
-              <span>Instagram</span>
             </a>
           </div>
 

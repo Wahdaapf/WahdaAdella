@@ -25,13 +25,10 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative min-h-[100dvh] py-4 sm:py-6 lg:py-8 px-3 sm:px-6 lg:px-8 flex flex-col justify-center items-center overflow-hidden select-none"
-      style={{
-        background: 'linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #bae6fd 100%)',
-      }}
+      className="relative min-h-[100dvh] py-4 sm:py-6 lg:py-8 px-3 sm:px-6 lg:px-8 flex flex-col justify-center items-center overflow-hidden select-none bg-[#2ba2ef]"
     >
       {/* Soft ambient lighting overlay */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#299ee6]/15 rounded-full blur-[140px] pointer-events-none -z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/20 rounded-full blur-[140px] pointer-events-none -z-0" />
 
       <div className="w-full max-w-4xl xl:max-w-5xl my-auto relative z-10 flex flex-col justify-center">
         {/* Main Split-Card Container matching reference */}
@@ -114,12 +111,12 @@ export default function Contact() {
           </div>
 
           {/* ================================================================ */}
-          {/* RIGHT COLUMN: Dominant Sky Blue Area with Envelope & Paper Airplane */}
+          {/* RIGHT COLUMN: Light Blue Area with Envelope & Paper Airplane       */}
           {/* ================================================================ */}
-          <div className="bg-gradient-to-br from-[#299ee6] to-[#1c91d9] relative min-h-[320px] sm:min-h-[380px] lg:min-h-full flex items-center justify-center p-6 sm:p-8 lg:p-10 overflow-hidden select-none">
+          <div className="bg-gradient-to-br from-[#c5e8fd] to-[#8fd5fa] relative min-h-[320px] sm:min-h-[380px] lg:min-h-full flex items-center justify-center p-6 sm:p-8 lg:p-10 overflow-hidden select-none">
 
             {/* Top-Left Star */}
-            <div className="absolute top-10 left-8 text-white/90 text-xl font-bold pointer-events-none">
+            <div className="absolute top-10 left-8 text-white drop-shadow-[0_1px_2px_rgba(2,132,199,0.4)] text-xl font-bold pointer-events-none">
               ★
             </div>
 
@@ -129,12 +126,12 @@ export default function Contact() {
             </div>
 
             {/* Tiny Star middle-left */}
-            <div className="absolute top-1/3 left-16 text-white/70 text-sm font-bold pointer-events-none">
+            <div className="absolute top-1/3 left-16 text-white drop-shadow-[0_1px_2px_rgba(2,132,199,0.4)] text-sm font-bold pointer-events-none">
               ★
             </div>
 
             {/* Top-Right Star */}
-            <div className="absolute top-12 right-10 text-white/90 text-2xl font-bold pointer-events-none">
+            <div className="absolute top-12 right-10 text-white drop-shadow-[0_1px_2px_rgba(2,132,199,0.4)] text-2xl font-bold pointer-events-none">
               ★
             </div>
 
@@ -149,12 +146,12 @@ export default function Contact() {
             </div>
 
             {/* Bottom-Right White Star */}
-            <div className="absolute bottom-16 right-24 text-white/90 text-2xl font-bold pointer-events-none">
+            <div className="absolute bottom-16 right-24 text-white drop-shadow-[0_1px_2px_rgba(2,132,199,0.4)] text-2xl font-bold pointer-events-none">
               ★
             </div>
 
             {/* Tiny Star near bottom */}
-            <div className="absolute bottom-6 left-1/3 text-white/80 text-sm font-bold pointer-events-none">
+            <div className="absolute bottom-6 left-1/3 text-white drop-shadow-[0_1px_2px_rgba(2,132,199,0.4)] text-sm font-bold pointer-events-none">
               ★
             </div>
 

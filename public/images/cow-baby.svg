@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" width="100%" height="100%">
+  <!-- BABY COW / CALF (ANAK SAPI) - Cute chibi calf companion -->
+
+  <!-- 1. BACKGROUND LEGS & TAIL -->
+  <!-- Background Front Leg -->
+  <path
+    d="M 108 120
+       L 108 160
+       L 105 168
+       L 119 168
+       L 120 160
+       L 122 120 Z"
+    fill="#deded9"
+  />
+  <polygon points="105,168 119,168 118,172 106,172" fill="#c4c4bc" />
+
+  <!-- Background Rear Leg -->
+  <path
+    d="M 142 120
+       L 144 148
+       L 148 162
+       L 146 168
+       L 160 168
+       L 161 160
+       L 158 145
+       L 160 120 Z"
+    fill="#deded9"
+  />
+  <polygon points="146,168 160,168 159,172 147,172" fill="#c4c4bc" />
+
+  <!-- Playful Perky Tail -->
+  <path
+    d="M 172 78
+       C 188 74, 198 90, 192 118"
+    fill="none"
+    stroke="#262424"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+  <!-- Fluffy Tail Tuft -->
+  <path
+    d="M 192 115
+       C 186 120, 184 130, 189 136
+       C 194 142, 203 140, 205 132
+       C 207 124, 198 116, 192 115 Z"
+    fill="#262424"
+  />
+
+  <!-- 2. CHUBBY CALF BODY -->
+  <path
+    d="M 80 80
+       C 92 62, 110 56, 132 58
+       L 162 58
+       C 178 58, 184 68, 184 85
+       C 184 105, 185 125, 175 142
+       L 170 162
+       L 166 170
+       L 180 170
+       L 182 160
+       C 184 140, 184 118, 178 102
+       C 172 130, 162 148, 150 148
+       L 122 148
+       C 108 148, 102 140, 96 136
+       L 94 162
+       L 90 170
+       L 76 170
+       L 79 160
+       L 82 136
+       C 75 132, 68 118, 66 105
+       C 64 92, 72 84, 80 80 Z"
+    fill="#f8f8f6"
+  />
+
+  <!-- Hooves (Foreground legs) -->
+  <polygon points="76,170 90,170 89,174 77,174" fill="#d2d2c8" />
+  <polygon points="166,170 180,170 179,174 167,174" fill="#d2d2c8" />
+
+  <!-- 3. BLACK SPOTS (Cute Calf Patterns) -->
+  <!-- Back Spot -->
+  <path
+    d="M 125 58
+       C 134 58, 138 70, 150 66
+       C 160 62, 168 72, 174 65
+       L 174 58
+       L 125 58 Z"
+    fill="#262424"
+  />
+  <path
+    d="M 128 58
+       C 132 74, 140 85, 150 80
+       C 160 75, 168 84, 172 70
+       C 170 58, 148 58, 128 58 Z"
+    fill="#262424"
+  />
+
+  <!-- Cute Heart / Round Flank Spot -->
+  <path
+    d="M 154 105
+       C 150 99, 143 102, 143 108
+       C 143 116, 154 122, 154 122
+       C 154 122, 165 116, 165 108
+       C 165 102, 158 99, 154 105 Z"
+    fill="#262424"
+  />
+
+  <!-- Neck/Shoulder Black Patch -->
+  <path
+    d="M 88 68
+       C 96 72, 108 82, 110 98
+       C 112 114, 98 124, 86 118
+       C 78 112, 82 96, 80 82
+       C 78 72, 84 69, 88 68 Z"
+    fill="#262424"
+  />
+
+  <!-- 4. BABY COW HEAD (Proportionately larger & rounder) -->
+  <!-- Left Ear with Soft Pink Interior -->
+  <path
+    d="M 44 45
+       C 28 36, 18 42, 20 54
+       C 22 62, 36 58, 46 52 Z"
+    fill="#f8f8f6"
+    stroke="#e5e5e0"
+    stroke-width="1.2"
+  />
+  <path
+    d="M 40 47 C 28 41, 23 46, 25 53 C 27 58, 35 55, 41 51 Z"
+    fill="#fecdd3"
+  />
+
+  <!-- Right Ear with Soft Pink Interior -->
+  <path
+    d="M 78 38
+       C 92 30, 102 36, 100 48
+       C 98 56, 86 54, 76 46 Z"
+    fill="#f8f8f6"
+    stroke="#e5e5e0"
+    stroke-width="1.2"
+  />
+  <path
+    d="M 80 40 C 90 34, 97 39, 95 47 C 93 52, 85 50, 78 45 Z"
+    fill="#fecdd3"
+  />
+
+  <!-- Main Round Baby Face -->
+  <ellipse cx="62" cy="74" rx="28" ry="29" fill="#f8f8f6" />
+
+  <!-- Forehead Black Patch -->
+  <path
+    d="M 48 46
+       C 56 42, 66 43, 70 46
+       C 76 52, 68 64, 66 74
+       C 62 74, 56 74, 52 71
+       C 54 60, 44 50, 48 46 Z"
+    fill="#262424"
+  />
+
+  <!-- 5. BIG CUTE SPARKLING EYES -->
+  <!-- Left Eye -->
+  <ellipse cx="50" cy="67" rx="4" ry="5.5" fill="#262424" />
+  <circle cx="48.5" cy="65" r="1.8" fill="#ffffff" />
+  <circle cx="51" cy="69" r="0.9" fill="#ffffff" />
+
+  <!-- Right Eye -->
+  <ellipse cx="74" cy="67" rx="4" ry="5.5" fill="#262424" />
+  <circle cx="72.5" cy="65" r="1.8" fill="#ffffff" />
+  <circle cx="75" cy="69" r="0.9" fill="#ffffff" />
+
+  <!-- Cute Rosy Blush Cheeks -->
+  <ellipse cx="44" cy="76" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.5" />
+  <ellipse cx="80" cy="76" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.5" />
+
+  <!-- Cute Pink Snout / Muzzle -->
+  <ellipse cx="62" cy="88" rx="16" ry="11" fill="#fb7185" />
+  <!-- Small Nostrils -->
+  <ellipse cx="57" cy="88" rx="2.2" ry="2.8" fill="#881337" />
+  <ellipse cx="67" cy="88" rx="2.2" ry="2.8" fill="#881337" />
+
+  <!-- Gentle smile under snout -->
+  <path
+    d="M 60 92 Q 62 95 64 92"
+    stroke="#881337"
+    stroke-width="1.2"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

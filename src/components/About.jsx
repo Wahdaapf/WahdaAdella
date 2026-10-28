@@ -1,7 +1,7 @@
 import React from 'react';
 import IdBadge from './about/IdBadge';
 import ScrapMemo from './about/ScrapMemo';
-import Folder3D from './about/Folder3D';
+import CowMascot from './about/CowMascot';
 import PixelTitle from './about/PixelTitle';
 import StickyQr from './about/StickyQr';
 import TechIcons from './about/TechIcons';
@@ -110,6 +110,11 @@ export default function About() {
             }}
           />
 
+          {/* Top Right Cow Mascot Duo (Mother & Calf) - Positioned OUTSIDE the brown wooden clipboard */}
+          <div className="absolute -top-1 sm:-top-4 lg:-top-5 xl:-top-20 -right-12 sm:-right-16 lg:-right-20 xl:-right-24 z-30 pointer-events-auto w-52 sm:w-60 md:w-68 lg:w-[310px] xl:w-[450px] hover:scale-105 transition-transform duration-300">
+            <CowMascot />
+          </div>
+
           {/* ================= TORN SPIRAL GRAPH PAPER (Overflow Visible) ================= */}
           <div className="relative w-full bg-[#fbfbfa] text-slate-800 rounded-t-xl shadow-2xl pt-5 sm:pt-6 pb-6 sm:pb-8 px-3 sm:px-5 lg:px-6 overflow-visible">
 
@@ -135,10 +140,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* Top Right Floating 3D Folder (2x larger, popping out ~25% beyond the brown clipboard) */}
-            <div className="absolute -top-7 sm:-top-9 lg:-top-12 -right-6 sm:-right-8 lg:-right-11 w-32 sm:w-40 md:w-44 lg:w-48 z-20 hover:scale-105 transition-transform duration-300 rotate-[35deg]">
-              <Folder3D />
-            </div>
+
 
             {/* ================= PAPER CONTENT GRID ================= */}
             <div className="relative z-10 pt-2 sm:pt-3 overflow-visible">
@@ -189,13 +191,12 @@ export default function About() {
                                 {exp.period}
                               </span>
                               <span
-                                className={`px-2 py-0.5 rounded text-white text-[11px] sm:text-xs font-bold shadow-xs ${
-                                  idx === 0
-                                    ? 'bg-[#055a38]'
-                                    : idx === 1
+                                className={`px-2 py-0.5 rounded text-white text-[11px] sm:text-xs font-bold shadow-xs ${idx === 0
+                                  ? 'bg-[#055a38]'
+                                  : idx === 1
                                     ? 'bg-[#299ee6]'
                                     : 'bg-[#70a827]'
-                                }`}
+                                  }`}
                               >
                                 {exp.tag}
                               </span>

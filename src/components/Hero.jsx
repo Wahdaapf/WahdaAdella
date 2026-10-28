@@ -155,14 +155,14 @@ export default function Hero() {
                       </h3>
                       <div className="flex items-center -space-x-2 select-none shrink-0">
                         <img
-                          src="/images/flower.svg"
-                          alt="Flower decoration"
-                          className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 object-contain transform -rotate-12 filter drop-shadow-sm pointer-events-none"
+                          src="/images/white-daisy.svg?v=2"
+                          alt="Daisy decoration"
+                          className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 object-contain transform -rotate-12 filter drop-shadow-sm pointer-events-none hover:rotate-45 transition-transform"
                         />
                         <img
-                          src="/images/flower.svg"
-                          alt="Flower decoration"
-                          className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 object-contain transform rotate-12 filter drop-shadow-sm pointer-events-none"
+                          src="/images/white-daisy.svg?v=2"
+                          alt="Daisy decoration"
+                          className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 object-contain transform rotate-12 filter drop-shadow-sm pointer-events-none hover:-rotate-45 transition-transform"
                         />
                       </div>
                     </div>
@@ -226,12 +226,18 @@ export default function Hero() {
                         />
                       </motion.div>
 
-                      <img
-                        src="/images/star.svg"
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute -top-7 left-4 z-20 w-[48px] sm:w-[56px] h-auto select-none pointer-events-none drop-shadow"
-                      />
+                      {/* Cartoon Milk Bottle (replaces previous star) */}
+                      <motion.div
+                        animate={{ y: [0, -4, 0], rotate: [0, 2, 0] }}
+                        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute -top-10 sm:-top-8 left-2 sm:left-3.5 z-20 w-[46px] sm:w-[54px] lg:w-[60px] h-auto select-none pointer-events-none filter drop-shadow-md"
+                      >
+                        <img
+                          src="/images/milk.svg?v=2"
+                          alt="Milk Bottle"
+                          className="w-full h-full object-contain"
+                        />
+                      </motion.div>
 
                       <div
                         className="text-[#064e3b] px-8 sm:px-10 py-7 sm:py-8 relative z-10 text-center"
@@ -324,13 +330,18 @@ export default function Hero() {
                 click me!
               </span>
 
-              {/* Star Sticker ⭐ */}
-              <img
-                src="/images/star.svg"
-                alt=""
-                aria-hidden="true"
-                className="w-7 h-7 sm:w-8 sm:h-8 object-contain filter drop-shadow select-none hover:rotate-12 transition-transform"
-              />
+              {/* Cowbell Sticker */}
+              <motion.div
+                whileHover={{ rotate: [-12, 16, -10, 10, 0] }}
+                transition={{ duration: 0.5 }}
+                className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 cursor-pointer select-none filter drop-shadow"
+              >
+                <img
+                  src="/images/cowbell.svg"
+                  alt="Cowbell Sticker"
+                  className="w-full h-full object-contain"
+                />
+              </motion.div>
             </div>
 
             {/* 
@@ -423,7 +434,7 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Bunbun Mascot: On the RIGHT, vertically centered, protruding OUT of the large white card */}
+              {/* Cow Mascot: On the RIGHT, vertically centered, protruding OUT of the large white card */}
               <div className="absolute top-1/2 -translate-y-1/2 -right-10 sm:-right-14 lg:-right-16 xl:-right-18 z-30 pointer-events-none">
                 <motion.div
                   animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
@@ -431,8 +442,8 @@ export default function Hero() {
                   className="w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36"
                 >
                   <img
-                    src="/images/bunbun.svg"
-                    alt="Bunbun Mascot"
+                    src="/images/Cow Face.gif"
+                    alt="Cow Mascot"
                     className="w-full h-full object-contain filter drop-shadow-xl"
                   />
                 </motion.div>

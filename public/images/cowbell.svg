@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" width="100%" height="100%">
+  <!-- Tilted Cowbell Group matching user reference image (~15deg tilt) -->
+  <g transform="rotate(16 60 75)">
+
+    <!-- 1. BOLD WHITE DIE-CUT STICKER BACKING (Outline) -->
+    <!-- Clapper White Base -->
+    <circle cx="66" cy="116" r="11" fill="#ffffff" />
+
+    <!-- Main Silhouette White Base -->
+    <path
+      d="M 43 20
+         C 38 20, 36 24, 36 28
+         L 36 34
+         C 34 35, 33 38, 33 42
+         L 24 104
+         C 23 110, 26 116, 32 120
+         Q 60 134, 88 120
+         C 94 116, 97 110, 96 104
+         L 87 42
+         C 87 38, 86 35, 84 34
+         L 84 28
+         C 84 24, 82 20, 77 20
+         Z"
+      fill="#ffffff"
+    />
+
+    <!-- 2. TOP BROWN LEATHER STRAP LOOP -->
+    <rect
+      x="40"
+      y="22"
+      width="40"
+      height="18"
+      rx="9"
+      fill="#4a2511"
+    />
+    <!-- Strap subtle inner highlight -->
+    <rect
+      x="44"
+      y="24"
+      width="32"
+      height="7"
+      rx="3.5"
+      fill="#633418"
+    />
+
+    <!-- 3. MAIN GOLDEN BELL BODY -->
+    <path
+      d="M 44 38
+         L 76 38
+         C 78 38, 80 40, 80 43
+         L 89 104
+         C 89 106, 88 108, 86 109
+         Q 60 121, 34 109
+         C 32 108, 31 106, 31 104
+         L 40 43
+         C 40 40, 42 38, 44 38 Z"
+      fill="#ffcd2b"
+    />
+
+    <!-- Upper-Left Soft White Highlight Streak -->
+    <path
+      d="M 44 42
+         L 52 42
+         Q 46 72, 40 98
+         L 34 98
+         Q 39 70, 44 42 Z"
+      fill="#ffefa8"
+      opacity="0.85"
+    />
+
+    <!-- 4. BELL INTERIOR (Dark Orange Opening) -->
+    <path
+      d="M 32 105
+         Q 60 111, 88 105
+         Q 60 123, 32 105 Z"
+      fill="#ea580c"
+    />
+    <!-- Interior depth shade -->
+    <path
+      d="M 36 106
+         Q 60 110, 84 106
+         Q 60 118, 36 106 Z"
+      fill="#c2410c"
+    />
+
+    <!-- 5. CLAPPER (Bandul Lonceng) -->
+    <!-- Clapper stem wire -->
+    <line
+      x1="66"
+      y1="108"
+      x2="66"
+      y2="114"
+      stroke="#24140b"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+    <!-- Clapper Ball (White sphere with dark outline) -->
+    <circle
+      cx="66"
+      cy="116"
+      r="7"
+      fill="#ffffff"
+      stroke="#24140b"
+      stroke-width="2.5"
+    />
+
+    <!-- 6. CRISP WHITE OUTER BORDER STROKE -->
+    <path
+      d="M 43 21
+         C 39 21, 38 23, 38 27
+         L 38 34
+         L 28 104
+         Q 60 124, 92 104
+         L 82 34
+         L 82 27
+         C 82 23, 81 21, 77 21
+         Z"
+      stroke="#ffffff"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+  </g>
+</svg>

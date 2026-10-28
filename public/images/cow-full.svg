@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="100%" height="100%">
+  <!-- FULL BODY DAIRY COW (matching reference image) -->
+
+  <!-- 1. BACKGROUND LEGS & TAIL (rendered behind body for depth) -->
+  <!-- Background Front Leg (Right leg) -->
+  <path
+    d="M 125 155
+       L 125 205
+       L 121 216
+       L 137 216
+       L 138 205
+       L 142 155 Z"
+    fill="#deded9"
+  />
+  <polygon points="121,216 137,216 136,220 122,220" fill="#c4c4bc" />
+
+  <!-- Background Rear Leg (Right hind leg) -->
+  <path
+    d="M 195 150
+       L 198 185
+       L 205 205
+       L 202 216
+       L 218 216
+       L 220 205
+       L 216 180
+       L 218 150 Z"
+    fill="#deded9"
+  />
+  <polygon points="202,216 218,216 217,220 203,220" fill="#c4c4bc" />
+
+  <!-- Tail -->
+  <path
+    d="M 262 68
+       C 285 78, 292 110, 280 148"
+    fill="none"
+    stroke="#262424"
+    stroke-width="3.5"
+    stroke-linecap="round"
+  />
+  <!-- Fluffy Black Tail Tuft (Teardrop shape) -->
+  <path
+    d="M 280 144
+       C 272 150, 270 162, 276 170
+       C 282 178, 294 176, 296 166
+       C 298 156, 288 146, 280 144 Z"
+    fill="#262424"
+  />
+
+  <!-- 2. MAIN COW BODY & SPINE -->
+  <!-- Body Silhouette (Torso, rump, shoulders) -->
+  <path
+    d="M 85 85
+       C 100 58, 125 50, 155 52
+       L 230 52
+       C 255 52, 268 62, 268 85
+       C 268 115, 272 145, 255 170
+       L 248 205
+       L 242 218
+       L 258 218
+       L 262 205
+       C 266 180, 268 145, 260 120
+       C 255 160, 240 185, 225 185
+       L 165 185
+       C 145 185, 135 175, 125 170
+       L 120 205
+       L 115 218
+       L 98 218
+       L 102 205
+       L 105 170
+       C 95 165, 80 145, 78 125
+       C 75 105, 80 92, 85 85 Z"
+    fill="#f8f8f6"
+  />
+
+  <!-- Hooves (Foreground legs) -->
+  <polygon points="98,218 115,218 114,222 99,222" fill="#d2d2c8" />
+  <polygon points="242,218 258,218 257,222 243,222" fill="#d2d2c8" />
+
+  <!-- 3. PINK UDDER (Ambing Susu) with Teats on Belly -->
+  <path
+    d="M 160 162
+       C 160 150, 205 145, 222 150
+       C 230 152, 232 165, 225 172
+       C 215 182, 185 185, 168 178
+       C 162 175, 160 168, 160 162 Z"
+    fill="#fb7185"
+  />
+  <!-- Teats -->
+  <path
+    d="M 186 176 Q 186 186 190 186 Q 194 186 194 176 Z"
+    fill="#fb7185"
+  />
+  <path
+    d="M 206 172 Q 206 183 210 183 Q 214 183 214 172 Z"
+    fill="#fb7185"
+  />
+
+  <!-- 4. BLACK COW BODY PATCHES (Bercak Hitam Sapi) -->
+  <!-- Big Back/Spine Black Patch -->
+  <path
+    d="M 155 52
+       C 170 52, 175 68, 195 62
+       C 215 56, 230 70, 245 60
+       L 245 52
+       L 155 52 Z"
+    fill="#262424"
+  />
+  <path
+    d="M 160 52
+       C 165 75, 175 92, 190 85
+       C 205 78, 225 90, 238 72
+       C 246 64, 250 56, 252 52
+       C 230 52, 190 52, 160 52 Z"
+    fill="#262424"
+  />
+  <!-- Flank Oval Black Patch -->
+  <ellipse cx="236" cy="138" rx="14" ry="18" fill="#262424" />
+  <!-- Rear Hip Corner Black Patch -->
+  <path
+    d="M 264 88
+       C 260 100, 260 120, 266 130
+       C 267 115, 268 98, 264 88 Z"
+    fill="#262424"
+  />
+
+  <!-- 5. LARGE ORGANIC BLACK PATCH ON SHOULDER / NECK -->
+  <path
+    d="M 104 64
+       C 118 70, 134 85, 136 112
+       C 138 135, 115 152, 98 142
+       C 88 135, 94 110, 92 90
+       C 90 75, 96 66, 104 64 Z"
+    fill="#262424"
+  />
+
+  <!-- 6. COW HEAD & EARS -->
+  <!-- Left Ear (Far ear pointing upper-left) -->
+  <path
+    d="M 50 48
+       C 32 38, 22 46, 24 60
+       C 26 70, 42 66, 52 58 Z"
+    fill="#f8f8f6"
+    stroke="#e5e5e0"
+    stroke-width="1.2"
+  />
+  <!-- Right Ear (Upper right ear) -->
+  <path
+    d="M 88 42
+       C 102 34, 114 42, 112 55
+       C 110 65, 96 64, 86 54 Z"
+    fill="#f8f8f6"
+    stroke="#e5e5e0"
+    stroke-width="1.2"
+  />
+
+  <!-- Main Head Shape -->
+  <path
+    d="M 52 46
+       C 40 55, 38 72, 42 90
+       C 46 108, 62 120, 75 118
+       C 88 116, 96 102, 94 85
+       C 92 68, 88 52, 80 44
+       C 70 38, 60 40, 52 46 Z"
+    fill="#f8f8f6"
+  />
+
+  <!-- Black Forehead Patch (spans between ears and narrows down) -->
+  <path
+    d="M 54 44
+       C 64 38, 76 40, 80 44
+       C 88 52, 78 72, 76 88
+       C 70 88, 62 88, 58 84
+       C 60 68, 48 52, 54 44 Z"
+    fill="#262424"
+  />
+
+  <!-- Friendly Eyes (Cute curved dark lines) -->
+  <path
+    d="M 45 74 C 47 70, 52 70, 54 74"
+    stroke="#262424"
+    stroke-width="3"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M 78 74 C 80 70, 85 70, 87 74"
+    stroke="#262424"
+    stroke-width="3"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Coral Pink Snout / Muzzle -->
+  <ellipse cx="64" cy="100" rx="22" ry="16" fill="#fb7185" />
+  <!-- Nostrils -->
+  <ellipse cx="56" cy="100" rx="3.5" ry="4.5" fill="#881337" />
+  <ellipse cx="72" cy="100" rx="3.5" ry="4.5" fill="#881337" />
+
+  <!-- 7. CHEST / NECK WRINKLE CREASES (matching reference illustration) -->
+  <path
+    d="M 72 132 C 78 145, 95 158, 114 168"
+    stroke="#c8c8be"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M 94 150 C 98 140, 106 130, 110 124"
+    stroke="#c8c8be"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+</svg>
