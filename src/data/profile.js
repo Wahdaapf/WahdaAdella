@@ -23,7 +23,7 @@ export const profileData = {
     availability: "Available for Internships & Projects",
     socials: [
       { name: "GitHub", url: "https://github.com/Wahdaapf", icon: "Github" },
-      { name: "LinkedIn", url: "https://www.linkedin.com/in/wahda-adella-putri-febriana-7a778b293/", icon: "Linkedin" },
+      { name: "LinkedIn", url: "https://www.linkedin.com/in/wahda-adella-putri-febriana/", icon: "Linkedin" },
       { name: "CV / Resume", url: "https://drive.google.com/file/d/1josWXvcEE4-zyZGHM666vGlIe5UTL0Pd/view?usp=drive_link", icon: "FileText" },
       { name: "Instagram", url: "https://instagram.com", icon: "Instagram" }
     ]

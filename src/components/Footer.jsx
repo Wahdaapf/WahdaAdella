@@ -715,7 +715,7 @@ export default function Footer() {
           >
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com/in/wahda-adella-putri-febriana-7a778b293/"
+              href="https://www.linkedin.com/in/wahda-adella-putri-febriana/"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1.5 text-white/95 hover:text-white transition-all text-[13px] lg:text-[14px] font-medium tracking-tight drop-shadow-sm hover:translate-x-1"
@@ -899,7 +899,7 @@ export default function Footer() {
 
           <div className="w-full max-w-xs flex flex-wrap justify-center gap-2.5">
             <a
-              href="https://www.linkedin.com/in/wahda-adella-putri-febriana-7a778b293/"
+              href="https://www.linkedin.com/in/wahda-adella-putri-febriana/"
               target="_blank"
               rel="noopener noreferrer"
               className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
