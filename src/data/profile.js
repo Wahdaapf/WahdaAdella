@@ -18,13 +18,13 @@ export const profileData = {
   },
   contact: {
     email: "wahdaadella.ba@gmail.com",
-    phone: "+62 812-3456-7890",
+    phone: "+62 815-1538-5477",
     location: "Indonesia",
     availability: "Available for Internships & Projects",
     socials: [
       { name: "GitHub", url: "https://github.com/Wahdaapf", icon: "Github" },
       { name: "LinkedIn", url: "https://www.linkedin.com/in/wahda-adella-putri-febriana-7a778b293/", icon: "Linkedin" },
-      { name: "CV / Resume", url: "https://drive.google.com/file/d/1mad7bPZ2zotKi3_ZUedi-egCv6CWZ3T1/view?usp=sharing", icon: "FileText" },
+      { name: "CV / Resume", url: "https://drive.google.com/file/d/1-h0h21Fv6oIYl4eOVA-ZskrygPM0Hfbq/view?usp=drive_link", icon: "FileText" },
       { name: "Instagram", url: "https://instagram.com", icon: "Instagram" }
     ]
   }

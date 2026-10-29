@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="100%" height="100%">
+  <defs>
+    <!-- Clip path for the organic sky dome backdrop -->
+    <clipPath id="skyBlobClip">
+      <path d="M 155 600 C 90 520, 85 380, 165 275 C 245 170, 355 55, 510 55 C 655 55, 730 190, 715 365 C 705 475, 665 555, 610 600 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Soft background fill for corners outside the blob -->
+  <rect width="760" height="640" fill="#ffffff" />
+
+  <!-- ================= 1. SKY BLOB, FENCE & GREEN HILL ================= -->
+  <g clip-path="url(#skyBlobClip)">
+    <!-- Sky Blue Background -->
+    <rect width="760" height="640" fill="#d2f1ff" />
+
+    <!-- Wooden Ranch Fence (Behind Cow & Farmer) -->
+    <g id="ranch-fence">
+      <!-- Upper Horizontal Rail -->
+      <rect x="80" y="366" width="650" height="24" fill="#f7882f" />
+      <rect x="80" y="366" width="650" height="4" fill="#e07119" />
+      <rect x="80" y="386" width="650" height="4" fill="#d86918" />
+
+      <!-- Lower Horizontal Rail -->
+      <rect x="80" y="436" width="650" height="24" fill="#f7882f" />
+      <rect x="80" y="436" width="650" height="4" fill="#e07119" />
+      <rect x="80" y="456" width="650" height="4" fill="#d86918" />
+
+      <!-- Far Left Vertical Post -->
+      <rect x="112" y="350" width="26" height="255" fill="#f7882f" />
+      <rect x="132" y="350" width="6" height="255" fill="#d86918" />
+      <circle cx="122" cy="448" r="5.5" fill="#1e2224" />
+
+      <!-- Mid-Left Vertical Post -->
+      <rect x="295" y="410" width="26" height="195" fill="#f7882f" />
+      <rect x="315" y="410" width="6" height="195" fill="#d86918" />
+
+      <!-- Mid-Right Vertical Post -->
+      <rect x="490" y="410" width="24" height="195" fill="#d86918" />
+
+      <!-- Far Right Vertical Post -->
+      <rect x="655" y="350" width="26" height="255" fill="#f7882f" />
+      <rect x="675" y="350" width="6" height="255" fill="#d86918" />
+      <circle cx="665" cy="448" r="5.5" fill="#1e2224" />
+    </g>
+
+    <!-- Sloping Green Pasture Hill -->
+    <path d="M 110 585 Q 390 535 720 505 L 720 610 L 110 610 Z" fill="#a7d729" />
+  </g>
+
+  <!-- ================= 2. FLOATING CLOUDS ================= -->
+  <!-- Top Center Cloud -->
+  <path d="M 380 82 C 372 82, 368 74, 372 67 C 375 61, 383 60, 388 63 C 392 44, 418 40, 428 57 C 436 53, 447 58, 447 68 L 485 82 Z" fill="#93dfff" />
+  <!-- Mid Center Cloud -->
+  <path d="M 382 212 C 374 212, 371 203, 376 196 C 380 191, 387 191, 391 194 C 396 177, 419 175, 427 190 C 434 187, 443 192, 443 200 L 468 212 Z" fill="#93dfff" />
+  <!-- Upper Right Cloud (protruding outside blob) -->
+  <path d="M 632 168 L 656 156 C 655 147, 663 141, 671 144 C 677 129, 701 130, 706 146 C 715 144, 723 152, 720 161 C 724 163, 725 168, 718 168 Z" fill="#93dfff" />
+  <!-- Lower Right Cloud (behind cow head) -->
+  <path d="M 595 278 C 590 265, 600 254, 612 257 C 620 238, 650 240, 656 260 C 668 258, 678 268, 674 278 Z" fill="#93dfff" />
+
+  <!-- ================= 3. DAIRY COW ================= -->
+  <g id="dairy-cow">
+    <!-- Shaded Back/Inner Hind Leg & Udder -->
+    <path d="M 272 385 L 335 395 L 395 405 C 392 430, 368 442, 342 435 L 312 455 L 302 578 L 266 578 L 266 475 Z" fill="#cce3eb" />
+    <!-- Inner Hind Hoof -->
+    <path d="M 264 578 L 302 578 L 304 600 L 262 600 Z" fill="#635353" />
+
+    <!-- Shaded Inner Front Leg -->
+    <path d="M 488 400 L 535 400 L 530 578 L 495 578 L 485 455 Z" fill="#cce3eb" />
+    <!-- Inner Front Hoof -->
+    <path d="M 493 578 L 530 578 L 532 600 L 490 600 Z" fill="#635353" />
+
+    <!-- Shaded Belly & Neck Underside -->
+    <path d="M 330 388 C 390 422, 475 422, 535 398 L 535 365 L 330 365 Z" fill="#cce3eb" />
+    <path d="M 525 270 L 615 280 L 605 345 L 535 320 Z" fill="#cce3eb" />
+
+    <!-- Main White Cow Body, Outer Hind Leg & Outer Front Leg -->
+    <path d="M 220 295
+             C 220 250, 260 235, 325 238
+             C 395 242, 460 252, 528 242
+             C 565 236, 595 245, 610 272
+             L 575 395
+             L 568 578
+             L 525 578
+             L 522 405
+             C 455 392, 385 380, 328 405
+             L 285 445
+             L 266 578
+             L 234 578
+             L 228 430
+             C 218 380, 220 330, 220 295 Z" fill="#ffffff" />
+
+    <!-- Outer Hind Hoof -->
+    <path d="M 233 578 L 267 578 L 267 600 L 230 600 Z" fill="#786865" />
+
+    <!-- Leg Separation Line -->
+    <path d="M 240 425 L 246 392" stroke="#9ab8c4" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Black Saddle Patch on Back -->
+    <path d="M 346 240
+             C 395 244, 455 252, 505 244
+             C 512 262, 510 286, 492 296
+             C 472 306, 455 298, 444 316
+             C 432 335, 396 335, 385 314
+             C 376 296, 355 298, 344 282
+             C 334 268, 336 250, 346 240 Z" fill="#222426" />
+
+    <!-- Black Hip/Rump Wavy Patch -->
+    <path d="M 235 272
+             C 245 285, 255 302, 276 302
+             C 295 302, 304 312, 298 322
+             C 292 330, 268 324, 255 332
+             C 242 340, 245 358, 232 358
+             C 220 358, 218 325, 222 300
+             C 225 284, 230 276, 235 272 Z" fill="#222426" />
+
+    <!-- Black Chest/Shoulder Patch -->
+    <path d="M 538 338
+             C 560 335, 576 355, 594 365
+             C 612 375, 628 375, 626 392
+             C 624 405, 592 405, 578 416
+             C 562 428, 550 412, 546 392
+             C 542 372, 522 356, 538 338 Z" fill="#222426" />
+
+    <!-- Cow Tail -->
+    <path d="M 230 276 C 212 315, 224 358, 286 362" fill="none" stroke="#cce3eb" stroke-width="9" stroke-linecap="round" />
+    <!-- Black Tail Tuft -->
+    <path d="M 282 358 C 286 344, 304 342, 312 352 C 320 348, 326 355, 320 362 C 328 366, 322 375, 312 372 C 306 380, 290 378, 288 368 C 280 368, 278 362, 282 358 Z" fill="#222426" />
+
+    <!-- ================= COW HEAD ================= -->
+    <!-- Left Ear -->
+    <path d="M 600 296 C 572 284, 548 288, 536 300 C 550 315, 575 318, 602 310 Z" fill="#ffffff" />
+    <path d="M 596 302 C 574 296, 554 298, 540 302 C 552 312, 574 314, 598 308 Z" fill="#fbd3b3" />
+
+    <!-- Right Ear -->
+    <path d="M 678 296 C 706 284, 730 288, 742 300 C 728 315, 703 318, 676 310 Z" fill="#ffffff" />
+    <path d="M 682 302 C 704 296, 724 298, 738 302 C 726 312, 704 314, 680 308 Z" fill="#fbd3b3" />
+
+    <!-- Main White Head Shape -->
+    <path d="M 596 286
+             C 615 276, 665 276, 684 286
+             L 672 372
+             C 665 390, 615 390, 608 372 Z" fill="#ffffff" />
+
+    <!-- Black Forehead Patch -->
+    <path d="M 622 280
+             C 635 278, 650 278, 662 282
+             L 658 312
+             C 655 322, 646 322, 644 312
+             C 642 302, 634 300, 628 305
+             C 622 308, 618 296, 622 280 Z" fill="#222426" />
+
+    <!-- Left Horn -->
+    <path d="M 598 288 C 598 268, 604 252, 612 246 C 618 256, 620 274, 618 290 C 612 293, 604 292, 598 288 Z" fill="#786666" />
+    <!-- Right Horn -->
+    <path d="M 682 290 C 682 270, 676 254, 668 248 C 662 258, 660 276, 662 292 C 668 295, 676 294, 682 290 Z" fill="#635353" />
+
+    <!-- Eyes -->
+    <circle cx="614" cy="328" r="5.5" fill="#222426" />
+    <circle cx="662" cy="328" r="5.5" fill="#222426" />
+
+    <!-- Golden Hay / Straw Stalks in Mouth -->
+    <g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round">
+      <!-- Left stalks -->
+      <line x1="622" y1="368" x2="572" y2="382" />
+      <line x1="622" y1="371" x2="578" y2="394" />
+      <line x1="624" y1="374" x2="588" y2="404" />
+      <line x1="620" y1="366" x2="582" y2="372" stroke="#fbbf24" />
+      <!-- Right stalks -->
+      <line x1="656" y1="368" x2="706" y2="382" />
+      <line x1="656" y1="371" x2="700" y2="394" />
+      <line x1="654" y1="374" x2="690" y2="404" />
+      <line x1="658" y1="366" x2="696" y2="372" stroke="#fbbf24" />
+    </g>
+
+    <!-- Pink/Peach Oval Snout / Muzzle -->
+    <ellipse cx="639" cy="366" rx="26" ry="18" fill="#fdd6b5" />
+    <!-- Nostrils -->
+    <ellipse cx="628" cy="367" rx="3.2" ry="4.5" fill="#e5a97c" />
+    <ellipse cx="650" cy="367" rx="3.2" ry="4.5" fill="#e5a97c" />
+  </g>
+
+  <!-- ================= 4. FARMER MILKING THE COW ================= -->
+  <g id="farmer">
+    <!-- Wooden Milking Stool -->
+    <g id="stool">
+      <!-- Stool Legs -->
+      <polygon points="418,565 434,565 422,600 406,600" fill="#9e470f" />
+      <rect x="448" y="565" width="14" height="35" fill="#9e470f" />
+      <polygon points="476,565 492,565 502,600 486,600" fill="#b85414" />
+      <!-- Stool Seat -->
+      <rect x="410" y="546" width="90" height="20" rx="4" fill="#eb7a24" />
+      <rect x="410" y="560" width="90" height="6" rx="2" fill="#d46515" />
+    </g>
+
+    <!-- Farmer Boots -->
+    <!-- Back/Right Foot Boot -->
+    <path d="M 332 558 L 368 558 L 364 596 L 284 596 C 282 588, 294 582, 310 574 Z" fill="#c95b14" />
+    <rect x="283" y="595" width="82" height="5" fill="#3b1d08" />
+    <!-- Front/Left Foot Boot -->
+    <path d="M 382 558 L 418 558 L 414 596 L 334 596 C 332 588, 344 582, 360 574 Z" fill="#df6c20" />
+    <rect x="333" y="595" width="82" height="5" fill="#3b1d08" />
+    <circle cx="366" cy="576" r="2.2" fill="#1e2224" />
+    <circle cx="357" cy="582" r="2.2" fill="#1e2224" />
+
+    <!-- Farmer Jeans / Trousers -->
+    <!-- Back Leg -->
+    <path d="M 445 480 L 362 474 C 348 474, 336 484, 330 500 L 306 562 L 352 562 L 382 508 L 455 535 Z" fill="#395869" />
+    <!-- Front Leg -->
+    <path d="M 495 495 L 398 476 C 382 474, 370 484, 362 502 L 348 562 L 402 562 L 422 522 L 485 552 C 508 552, 516 525, 495 495 Z" fill="#486b7f" />
+    <!-- Trouser Seam Dash Lines -->
+    <line x1="395" y1="498" x2="365" y2="554" stroke="#345061" stroke-width="2" stroke-dasharray="6 5" />
+
+    <!-- Farmer Left Arm (Reaching to Udder) -->
+    <path d="M 390 398 C 378 396, 368 404, 360 416 L 344 442 C 336 456, 344 470, 360 472 L 406 476 L 416 446 L 382 436 Z" fill="#6e473b" />
+    <path d="M 390 398 C 378 396, 368 404, 360 416 L 352 430 L 382 440 L 395 415 Z" fill="#59372d" />
+
+    <!-- Farmer Head & Neck -->
+    <path d="M 412 335 C 406 352, 412 372, 424 382 L 454 382 L 452 335 Z" fill="#59372d" />
+    <!-- Ear -->
+    <ellipse cx="430" cy="358" rx="4" ry="6" fill="#6e473b" />
+
+    <!-- Straw Hat -->
+    <!-- Hat Brim Back/Under -->
+    <ellipse cx="434" cy="340" rx="39" ry="12" transform="rotate(8 434 340)" fill="#c9880c" />
+    <!-- Hat Brim Top -->
+    <ellipse cx="435" cy="337" rx="39" ry="10" transform="rotate(8 435 337)" fill="#f5b016" />
+    <!-- Hat Crown -->
+    <path d="M 410 333 C 412 312, 456 314, 458 338 Z" fill="#d99b16" />
+    <!-- Light Blue Hat Ribbon -->
+    <path d="M 410 331 Q 434 337 458 336 L 457 340 Q 434 341 410 335 Z" fill="#5bc0eb" />
+
+    <!-- Blue Neckerchief / Bandana -->
+    <path d="M 422 378 C 432 374, 452 374, 462 378 C 468 372, 476 376, 472 384 C 465 394, 430 394, 422 378 Z" fill="#2da2dc" />
+
+    <!-- Yellow Shirt -->
+    <path d="M 420 382
+             C 445 378, 482 380, 495 398
+             L 506 485
+             L 414 480
+             L 416 442
+             L 374 424
+             L 398 390
+             C 405 384, 412 383, 420 382 Z" fill="#fcb017" />
+    <!-- Shirt Back Shading -->
+    <path d="M 426 442 L 444 415 L 430 448 L 502 472 L 504 485 L 414 480 Z" fill="#e08e0b" />
+    <!-- Left Sleeve Cuff -->
+    <polygon points="374,424 366,435 412,455 416,442" fill="#fcd34d" />
+
+    <!-- Tied Waist Apron / Wrap -->
+    <path d="M 408 474
+             C 440 472, 485 474, 514 478
+             C 522 486, 516 502, 504 502
+             L 410 496
+             C 402 492, 402 480, 408 474 Z" fill="#6aa0b8" />
+    <!-- Apron Hanging Loops & Straps -->
+    <path d="M 418 492 C 405 518, 406 546, 422 548 C 438 550, 448 522, 452 496" fill="none" stroke="#5489a3" stroke-width="11" stroke-linecap="round" />
+    <path d="M 482 496 C 474 522, 486 550, 504 552 C 518 554, 526 534, 516 510" fill="none" stroke="#5489a3" stroke-width="10" stroke-linecap="round" />
+  </g>
+
+  <!-- ================= 5. MILK BUCKET ================= -->
+  <g id="milk-bucket">
+    <!-- Arched Bucket Handle -->
+    <path d="M 518 518 C 518 474, 594 474, 594 518" fill="none" stroke="#5e504d" stroke-width="5" />
+    <!-- Yellow Handle Grip -->
+    <rect x="543" y="479" width="26" height="9" rx="3" fill="#fcb017" />
+
+    <!-- Bucket Body -->
+    <path d="M 514 514 L 598 514 L 586 592 C 585 597, 580 600, 574 600 L 538 600 C 532 600, 527 597, 526 592 Z" fill="#786865" />
+    <!-- Bucket Left Shadow -->
+    <path d="M 514 514 L 538 514 C 542 548, 558 578, 584 596 C 581 599, 578 600, 574 600 L 538 600 C 532 600, 527 597, 526 592 Z" fill="#5e504d" />
+    <!-- Bucket Rim & Ridges -->
+    <path d="M 515 524 Q 556 529 597 524" fill="none" stroke="#3d3533" stroke-width="2" />
+    <path d="M 523 576 Q 556 581 589 576" fill="none" stroke="#3d3533" stroke-width="2" />
+  </g>
+
+  <!-- ================= 6. GROUND BASELINE ================= -->
+  <rect x="75" y="600" width="660" height="6" rx="2" fill="#df7627" />
+</svg>
+

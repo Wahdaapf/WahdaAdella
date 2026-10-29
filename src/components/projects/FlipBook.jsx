@@ -392,7 +392,7 @@ export default function FlipBook({ projects = [] }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.45 }}
-            className="w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 py-2 sm:py-4"
+            className="w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-10 sm:gap-12 lg:gap-20 xl:gap-24 py-2 sm:py-4"
           >
             {/* ---------------------------------------------------- */}
             {/* LEFT SIDE: 3 WORDS TYPOGRAPHY & CONNECTED MINI BADGE  */}
@@ -407,18 +407,32 @@ export default function FlipBook({ projects = [] }) {
 
               {/* Word 2: PROJECTS */}
               <h1
-                className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#299ee6] via-[#1c8ecc] to-[#055a38] leading-none select-none"
+                className="relative inline-block text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-none select-none"
                 style={{
                   fontFamily: "'Impact', 'Arial Black', sans-serif",
-                  filter: 'drop-shadow(0 4px 12px rgba(41, 158, 230, 0.25))',
+                  filter: 'drop-shadow(0 3px 0px #8d5612) drop-shadow(0 5px 12px rgba(141, 86, 18, 0.3))',
                 }}
               >
-                PROJECTS
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 text-white"
+                  style={{
+                    WebkitTextStroke: '10px #ffffff',
+                    paintOrder: 'stroke fill',
+                  }}
+                >
+                  PROJECTS
+                </span>
+                <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-b from-[#fef08a] via-[#fde047] to-[#facc15]">
+                  PROJECTS
+                </span>
               </h1>
 
               {/* Word 3: Certificates & Achievements */}
-              <div className="text-xl sm:text-xl lg:text-2xl font-black tracking-[0.22em] text-[#055a38] uppercase">
-                Certificates &amp; Achievements
+              <div className="text-xl sm:text-xl lg:text-2xl font-black tracking-[0.22em] text-[#055a38] uppercase leading-snug">
+                Certificates &amp;
+                <br />
+                Achievements
               </div>
 
             </div>
@@ -439,7 +453,7 @@ export default function FlipBook({ projects = [] }) {
                   onOpenBook={() => handleSwitchSection(activeTab, 0)}
                   onSelectTab={(idx) => handleSwitchSection(bookmarkTabs[idx].id, 0)}
                   projects={projects}
-                  tabs={bookmarkTabs.map(tab => ({ ...tab, isActive: activeTab === tab.id }))}
+                  tabs={bookmarkTabs.map(tab => ({ ...tab, isActive: false }))}
                 />
               </div>
             </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { projects } from '../data/projects';
 import FlipBook from './projects/FlipBook';
 
@@ -26,30 +27,31 @@ export default function Projects() {
       {/* BACKGROUND DECORATIONS: GIANT OUTLINED TEXT, HALFTONE DOTS & STRIPES    */}
       {/* ========================================================================= */}
 
-      {/* 1. GIANT HOLLOW OUTLINED TEXT ("PROJECTS") SPANNING ACROSS BACKGROUND */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center -z-0">
-        <svg
-          viewBox="0 0 1400 650"
-          className="w-full h-full opacity-35"
-          preserveAspectRatio="xMidYMid slice"
+      {/* 1. GIANT HOLLOW OUTLINED TEXT ("PROJECTS") INFINITE LEFT MARQUEE */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center -z-0">
+        <motion.div
+          className="flex items-center w-max opacity-35 will-change-transform"
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{
+            duration: 32,
+            repeat: Infinity,
+            ease: 'linear',
+          }}
         >
-          {/* Giant Hollow Outlined Letters */}
-          <text
-            x="50%"
-            y="56%"
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fill="none"
-            stroke="#8ec63f"
-            strokeWidth="3.5"
-            fontFamily="'Impact', 'Arial Black', sans-serif"
-            fontSize="320"
-            letterSpacing="36"
-            fontWeight="900"
-          >
-            PROJECTS
-          </text>
-        </svg>
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className="text-[220px] sm:text-[280px] lg:text-[320px] font-black leading-none tracking-[0.11em] whitespace-nowrap pr-20 sm:pr-28 lg:pr-36 select-none flex-shrink-0"
+              style={{
+                fontFamily: "'Impact', 'Arial Black', sans-serif",
+                color: 'transparent',
+                WebkitTextStroke: '3.5px #8ec63f',
+              }}
+            >
+              PROJECTS
+            </span>
+          ))}
+        </motion.div>
       </div>
 
       {/* 2. HALFTONE POLKA DOT MATRIX PATTERNS (TOP RIGHT & BOTTOM LEFT) */}
