@@ -299,7 +299,7 @@ export default function Contact() {
         </motion.svg>
       </div>
 
-      <div className="w-full max-w-4xl xl:max-w-5xl my-auto relative z-10 flex flex-col justify-center">
+      <div className="w-full max-w-5xl xl:max-w-6xl mx-auto my-auto relative z-10 flex flex-col justify-center">
         {/* Main Split-Card Container */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

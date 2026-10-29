@@ -83,7 +83,7 @@ export default function Navbar() {
             mass: 0.9,
           }}
           style={{ willChange: 'transform' }}
-          className={`rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#bae6fd] shadow-xl shadow-[#0284c7]/10 px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3 pointer-events-auto ${
+          className={`rounded-full bg-white/70 border-[1.5px] border-[#bae6fd] shadow-xl shadow-[#0284c7]/10 px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-3 pointer-events-auto ${
             isProjectsSection
               ? '-ml-0 sm:-ml-8 md:-ml-14 lg:-ml-[76px] xl:-ml-[76px]'
               : '-mr-0 sm:-mr-8 md:-mr-14 lg:-mr-[76px] xl:-mr-[76px]'
@@ -122,7 +122,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
-            className="sm:hidden w-full max-w-xs ml-auto mt-2.5 rounded-3xl bg-white/95 backdrop-blur-md border border-[#c4d6cd] shadow-2xl p-4 pointer-events-auto space-y-2 mr-4"
+            className="sm:hidden w-full max-w-xs ml-auto mt-2.5 rounded-3xl bg-white/70 border border-[#c4d6cd] shadow-2xl p-4 pointer-events-auto space-y-2 mr-4"
           >
             <div className="flex flex-col gap-2">
               {primaryLinks.map((link) => (
