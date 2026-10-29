@@ -96,11 +96,11 @@ export const projects = [
     featured: false
   },
   {
-    id: "lab-ivss",
-    title: "Lab IVSS - Institutional Laboratory Profile & CMS",
+    id: "lab-mmt",
+    title: "Lab MMT - Institutional Laboratory Profile & CMS",
     role: "Web Developer",
     period: "2025",
-    description: "Official institutional web portal for the Intelligent Vision and Smart Systems (IVSS) Laboratory at Politeknik Negeri Malang. Built to showcase scientific research, member achievements, advanced facility listings, and lab equipment reservations. Features a dual-sided architecture with a public portal and a secured administrative CMS.",
+    description: "Official institutional web portal for the Multimedia and Mobile Devices Laboratory at Politeknik Negeri Malang. Built to showcase scientific research, member achievements, advanced facility listings, and lab equipment reservations. Features a dual-sided architecture with a public portal and a secured administrative CMS.",
     technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
     image: "/images/project-lab-ivss.png",
     demoUrl: "https://wahdaadella.vercel.app",

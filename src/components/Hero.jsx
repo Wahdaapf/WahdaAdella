@@ -401,7 +401,7 @@ export default function Hero() {
 
                 {/* Kotak 3: [ CV / Resume ] */}
                 <a
-                  href="https://drive.google.com/file/d/1-h0h21Fv6oIYl4eOVA-ZskrygPM0Hfbq/view?usp=drive_link"
+                  href="https://drive.google.com/file/d/1josWXvcEE4-zyZGHM666vGlIe5UTL0Pd/view?usp=drive_link"
                   target="_blank"
                   rel="noopener noreferrer"
                   title="View Wahda's CV / Resume"
