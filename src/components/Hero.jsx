@@ -383,7 +383,7 @@ export default function Hero() {
 
                 {/* Kotak 2: [ LinkedIn ] */}
                 <a
-                  href="https://www.linkedin.com/in/wahda-adella-putri-febriana/"
+                  href="https://www.linkedin.com/in/wahda-adella/"
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Connect on LinkedIn"
